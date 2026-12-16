@@ -18,16 +18,16 @@ class PopularProductsElement(BaseModel):
     """
     PopularProductsElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of a given link element*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*source URL*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain where a link points*")
-    description: Optional[StrictStr] = Field(default=None, description=r"*link description*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of a given link element*")
+    url: Optional[str] = Field(default=None, description=r"*source URL*")
+    domain: Optional[str] = Field(default=None, description=r"*domain where a link points*")
+    description: Optional[str] = Field(default=None, description=r"*link description*")
     more_sellers: Optional[StrictBool] = Field(default=None, description=r"*indicates whether the product is sold by multiple sellers*")
-    seller: Optional[StrictStr] = Field(default=None, description=r"*seller of the product*")
-    group_title: Optional[StrictStr] = Field(default=None, description=r"*title of the hotel listing's group*")
-    group_source: Optional[StrictStr] = Field(default=None, description=r"*domain or brand name of the hotel listing's group*")
-    image_url: Optional[StrictStr] = Field(default=None, description=r"*URL of the image*. the URL leading to the image on the original resource or DataForSEO storage (in case the original source is not available)")
+    seller: Optional[str] = Field(default=None, description=r"*seller of the product*")
+    group_title: Optional[str] = Field(default=None, description=r"*title of the hotel listing's group*")
+    group_source: Optional[str] = Field(default=None, description=r"*domain or brand name of the hotel listing's group*")
+    image_url: Optional[str] = Field(default=None, description=r"*URL of the image*. the URL leading to the image on the original resource or DataForSEO storage (in case the original source is not available)")
     price: Optional[PriceInfo] = Field(default=None, description=r"*price indicated in the element*")
     rating: Optional[RatingInfo] = Field(default=None, description=r"*the item's rating*. the popularity rate based on reviews and displayed in SERP;. if there is none, equals `null`")
     product_identifiers: Optional[ProductIdentifiers] = Field(default=None, description=r"*identifiers of the product*. can include the following identifiers: `product_id`, `data_docid`, `gid`")
@@ -53,6 +53,7 @@ class PopularProductsElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

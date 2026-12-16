@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**se_type** | **StrictStr** | <em>search engine type</em> |[optional]|
-**domain** | **StrictStr** | <em>domain name of the detected SERP competitor</em> |[optional]|
+**se_type** | **str** | <em>search engine type</em> |[optional]|
+**domain** | **str** | <em>domain name of the detected SERP competitor</em> |[optional]|
 **avg_position** | **StrictFloat** | <em>the average position of the domain for the specified keywords</em><br>the arithmetic mean of values in the <code>keywords_positions</code> array |[optional]|
 **median_position** | **StrictFloat** | <em>the median position of the domain for the specified keywords</em><br>the median of the values in the <code>keywords_positions</code> array |[optional]|
 **rating** | **StrictFloat** | <em>the margin between the greatest possible and actual keyword positions</em><br>represents the relative visibility rate of the domain in SERP for the specified keywords<br>calculated as <em>sum(100-<code>keywords_positions</code>)</em> |[optional]|

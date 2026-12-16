@@ -17,9 +17,11 @@ class AppendixAppendixDaysRatesDataInfo(BaseModel):
     """ # noqa: E501
     user_data: Optional[StrictFloat] = Field(default=None, description=r"")
     errors: Optional[StrictFloat] = Field(default=None, description=r"")
+    goto_url_converter: Optional[StrictFloat] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "user_data", 
         "errors", 
+        "goto_url_converter", 
         ]
 
     additional_properties: Dict[str, Any] = Field(default_factory=dict)
@@ -28,6 +30,7 @@ class AppendixAppendixDaysRatesDataInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:
@@ -48,6 +51,7 @@ class AppendixAppendixDaysRatesDataInfo(BaseModel):
 
         _dict['user_data'] = self.user_data
         _dict['errors'] = self.errors
+        _dict['goto_url_converter'] = self.goto_url_converter
         return _dict
 
 
@@ -62,6 +66,7 @@ class AppendixAppendixDaysRatesDataInfo(BaseModel):
         _obj = cls.model_validate({
             "user_data": obj.get("user_data"),
             "errors": obj.get("errors"),
+            "goto_url_converter": obj.get("goto_url_converter"),
         })
 
         additional_properties = {k: v for k, v in obj.items() if k not in cls.__properties}

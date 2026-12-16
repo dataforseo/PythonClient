@@ -16,9 +16,9 @@ class FoundOnWebElement(BaseModel):
     """
     FoundOnWebElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"title of the row")
-    subtitle: Optional[StrictStr] = Field(default=None, description=r"subtitle of the element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"title of the row")
+    subtitle: Optional[str] = Field(default=None, description=r"subtitle of the element")
     image: Optional[AiModeImagesElementInfo] = Field(default=None, description=r"image of the element")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -33,6 +33,7 @@ class FoundOnWebElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

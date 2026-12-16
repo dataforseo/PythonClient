@@ -15,7 +15,7 @@ class ContententRatingInfo(BaseModel):
     """
     ContententRatingInfo
     """ # noqa: E501
-    name: Optional[StrictStr] = Field(default=None, description=r"rating name. here you can find the following elements: Max5, Percents, CustomMax")
+    name: Optional[str] = Field(default=None, description=r"rating name. here you can find the following elements: Max5, Percents, CustomMax")
     rating_value: Optional[StrictFloat] = Field(default=None, description=r"the value of the rating")
     rating_count: Optional[StrictInt] = Field(default=None, description=r"number of votes")
     max_rating_value: Optional[StrictFloat] = Field(default=None, description=r"maximum value for the rating name")
@@ -34,6 +34,7 @@ class ContententRatingInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

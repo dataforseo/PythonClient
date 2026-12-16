@@ -16,12 +16,12 @@ class TrustpilotSearchOrganic(BaseModel):
     """
     TrustpilotSearchOrganic
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*position within a group of elements with identical `type` values*. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank among all the listed reviews*. absolute position among all reviews on the list")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the establishment*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain of the establishment*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*URL to the establishment*")
+    title: Optional[str] = Field(default=None, description=r"*title of the establishment*")
+    domain: Optional[str] = Field(default=None, description=r"*domain of the establishment*")
+    url: Optional[str] = Field(default=None, description=r"*URL to the establishment*")
     reviews_count: Optional[StrictInt] = Field(default=None, description=r"*the total number of reviews*")
     rating: Optional[RatingInfo] = Field(default=None, description=r"*the rating score of the establishment submitted by reviewers*")
     __properties: ClassVar[List[str]] = [
@@ -41,6 +41,7 @@ class TrustpilotSearchOrganic(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

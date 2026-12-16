@@ -15,13 +15,13 @@ class LinkElement(BaseModel):
     """
     LinkElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"title of a given link element")
-    snippet: Optional[StrictStr] = Field(default=None, description=r"text alongside the link title")
-    description: Optional[StrictStr] = Field(default=None, description=r"description of the results element")
-    url: Optional[StrictStr] = Field(default=None, description=r"URL")
-    domain: Optional[StrictStr] = Field(default=None, description=r"domain where a link points")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"the XPath of the element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"title of a given link element")
+    snippet: Optional[str] = Field(default=None, description=r"text alongside the link title")
+    description: Optional[str] = Field(default=None, description=r"description of the results element")
+    url: Optional[str] = Field(default=None, description=r"URL")
+    domain: Optional[str] = Field(default=None, description=r"domain where a link points")
+    xpath: Optional[str] = Field(default=None, description=r"the XPath of the element")
     __properties: ClassVar[List[str]] = [
         "type", 
         "title", 
@@ -38,6 +38,7 @@ class LinkElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

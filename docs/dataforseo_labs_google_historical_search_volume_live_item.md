@@ -5,10 +5,10 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**se_type** | **StrictStr** | search engine type |[optional]|
-**keyword** | **StrictStr** | keyword<br>keyword is returned with decoded %## (plus character ‘+’ will be decoded to a space character) |[optional]|
+**se_type** | **str** | search engine type |[optional]|
+**keyword** | **str** | keyword<br>keyword is returned with decoded %## (plus character ‘+’ will be decoded to a space character) |[optional]|
 **location_code** | **StrictInt** | location code in a POST array |[optional]|
-**language_code** | **StrictStr** | language code in a POST array |[optional]|
+**language_code** | **str** | language code in a POST array |[optional]|
 **search_partners** | **StrictBool** | indicates data for Google and partner sites<br>if true, the results are returned for owned, operated, and syndicated networks across Google and partner sites that host Google search;<br>if false, the results are returned for Google search sites only |[optional]|
 **keyword_info** | **KeywordInfo** | keyword data for the returned keyword idea |[optional]|
 **keyword_info_normalized_with_bing** | **KeywordInfoNormalizedWithInfo** | contains keyword search volume normalized with Bing search volume |[optional]|

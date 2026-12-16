@@ -15,12 +15,12 @@ class AmazonApplicableVouchersItem(BaseModel):
     """
     AmazonApplicableVouchersItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    text: Optional[StrictStr] = Field(default=None, description=r"*text of the voucher*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    text: Optional[str] = Field(default=None, description=r"*text of the voucher*")
     fixed_discount: Optional[StrictFloat] = Field(default=None, description=r"*value of the fixed discount*")
-    fixed_discount_currency: Optional[StrictStr] = Field(default=None, description=r"*currency code of the fixed discount*")
+    fixed_discount_currency: Optional[str] = Field(default=None, description=r"*currency code of the fixed discount*")
     percentage_discount: Optional[StrictFloat] = Field(default=None, description=r"*value of the percentage discount*. if the discount is fixed, the value will be `null`")
-    important_details: Optional[StrictStr] = Field(default=None, description=r"*important details about the terms of discount vouchers*")
+    important_details: Optional[str] = Field(default=None, description=r"*important details about the terms of discount vouchers*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "text", 
@@ -36,6 +36,7 @@ class AmazonApplicableVouchersItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

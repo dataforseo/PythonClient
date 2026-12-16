@@ -16,9 +16,9 @@ class DomainAnalyticsTechnologiesTechnologyStatsLiveResultInfo(BaseModel):
     """
     DomainAnalyticsTechnologiesTechnologyStatsLiveResultInfo
     """ # noqa: E501
-    technology: Optional[StrictStr] = Field(default=None, description=r"*target technology*")
-    date_from: Optional[StrictStr] = Field(default=None, description=r"*starting date of the time range*")
-    date_to: Optional[StrictStr] = Field(default=None, description=r"*ending date of the time range*")
+    technology: Optional[str] = Field(default=None, description=r"*target technology*")
+    date_from: Optional[str] = Field(default=None, description=r"*starting date of the time range*")
+    date_to: Optional[str] = Field(default=None, description=r"*ending date of the time range*")
     items_count: Optional[StrictInt] = Field(default=None, description=r"")
     items: Optional[List[Optional[DomainAnalyticsTechnologiesTechnologyStatsLiveItem]]] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
@@ -35,6 +35,7 @@ class DomainAnalyticsTechnologiesTechnologyStatsLiveResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

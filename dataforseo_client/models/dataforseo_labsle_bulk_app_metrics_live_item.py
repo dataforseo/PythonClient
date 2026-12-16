@@ -16,8 +16,8 @@ class DataforseoLabsleBulkAppMetricsLiveItem(BaseModel):
     """
     DataforseoLabsleBulkAppMetricsLiveItem
     """ # noqa: E501
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
-    app_id: Optional[StrictStr] = Field(default=None, description=r"*id of the app in a POST array*")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
+    app_id: Optional[str] = Field(default=None, description=r"*id of the app in a POST array*")
     metrics: Optional[Dict[str, Optional[AppMetricsInfo]]] = Field(default=None, description=r"*metrics for the ranking keywords of the app*. ranking data relevant to the keywords that the provided application ranks for on Google Play")
     __properties: ClassVar[List[str]] = [
         "se_type", 
@@ -31,6 +31,7 @@ class DataforseoLabsleBulkAppMetricsLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

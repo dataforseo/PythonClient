@@ -21,27 +21,27 @@ class OnPageHtmlResourceItem(BaseOnPageResourceItem):
     """
     OnPageHtmlResourceItem
     """ # noqa: E501
-    resource_type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    resource_type: Optional[str] = Field(default=None, description=r"type of element")
     status_code: Optional[StrictInt] = Field(default=None, description=r"general status codeyou can find the full list of the response codes hereNote: we strongly recommend designing a necessary system for handling related exceptional or error conditions")
-    location: Optional[StrictStr] = Field(default=None, description=r"location headerindicates the URL to redirect a page to")
-    url: Optional[StrictStr] = Field(default=None, description=r"page URL")
+    location: Optional[str] = Field(default=None, description=r"location headerindicates the URL to redirect a page to")
+    url: Optional[str] = Field(default=None, description=r"page URL")
     resource_errors: Optional[OnPageResourceIssueInfo] = Field(default=None, description=r"resource errors and warnings")
     size: Optional[StrictInt] = Field(default=None, description=r"resource sizeindicates the size of a given page measured in bytes")
     encoded_size: Optional[StrictInt] = Field(default=None, description=r"page size after encodingindicates the size of the encoded page measured in bytes")
     total_transfer_size: Optional[StrictInt] = Field(default=None, description=r"compressed page sizeindicates the compressed size of a given page")
-    fetch_time: Optional[StrictStr] = Field(default=None, description=r"date and time when a resource was fetchedin the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”example:2019-11-15 12:57:46 +00:00")
+    fetch_time: Optional[str] = Field(default=None, description=r"date and time when a resource was fetchedin the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”example:2019-11-15 12:57:46 +00:00")
     cache_control: Optional[CacheControl] = Field(default=None, description=r"instructions for caching")
     checks: Optional[Dict[str, Optional[StrictBool]]] = Field(default=None, description=r"website checkson-page check-ups related to the page")
-    content_encoding: Optional[StrictStr] = Field(default=None, description=r"type of encoding")
-    media_type: Optional[StrictStr] = Field(default=None, description=r"types of media used to display a page")
-    server: Optional[StrictStr] = Field(default=None, description=r"server version")
+    content_encoding: Optional[str] = Field(default=None, description=r"type of encoding")
+    media_type: Optional[str] = Field(default=None, description=r"types of media used to display a page")
+    server: Optional[str] = Field(default=None, description=r"server version")
     last_modified: Optional[LastModified] = Field(default=None, description=r"contains data on changes related to the resourceif there is no data, the value will be null")
     meta: Optional[PageMetaInfo] = Field(default=None, description=r"page propertiesthe value depends on the resource_type")
     page_timing: Optional[PageTiming] = Field(default=None, description=r"object of page load metrics")
     onpage_score: Optional[StrictFloat] = Field(default=None, description=r"shows how page is optimized on a 100-point scalethis field shows how page is optimized considering critical on-page issues and warnings detected;100 is the highest possible score that means the page does not have any critical on-page issues and important warnings;learn more about how the metric is calculated in this help center article")
     total_dom_size: Optional[StrictInt] = Field(default=None, description=r"total DOM size of a page")
     custom_js_response: Optional[Any] = Field(default=None, description=r"the result of executing a specified JS scriptnote that you should specify a custom_js field when setting a task to receive this data and the field type and its value will totally depend on the script you specified;you can also filter the results by this value specifying filters in the following way:['custom_js_response.url', 'like', 'pixel']")
-    custom_js_client_exception: Optional[StrictStr] = Field(default=None, description=r"error when executing a custom jsif the error occurred when executing the script you specified in the custom_js field, the error message would be displayed here")
+    custom_js_client_exception: Optional[str] = Field(default=None, description=r"error when executing a custom jsif the error occurred when executing the script you specified in the custom_js field, the error message would be displayed here")
     broken_resources: Optional[StrictBool] = Field(default=None, description=r"indicates whether a page contains broken resources")
     broken_links: Optional[StrictBool] = Field(default=None, description=r"indicates whether a page contains broken links")
     duplicate_title: Optional[StrictBool] = Field(default=None, description=r"indicates whether a page has duplicate title tags")
@@ -90,6 +90,7 @@ class OnPageHtmlResourceItem(BaseOnPageResourceItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

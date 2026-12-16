@@ -22,23 +22,23 @@ class BaseMerchantGoogleShoppingSellersElementItem(BaseModel):
     """
     BaseMerchantGoogleShoppingSellersElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*position within a group of elements with identical `type` values*. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in SERP*. absolute position among all the elements found in Google Shopping SERP")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in Google Shopping SERP*. possible values:. `left`, `right`")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*[XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain in SERP*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*product title*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*Google Shopping URL forwarding to the product page on the seller’s website*. if you want to obtain a URL of the advertisement forwarding to the product page on the seller's website, please refer to the [Google Shopping Sellers Ad URL](/v3/merchant/google/sellers/ad_url/) endpoint")
-    details: Optional[StrictStr] = Field(default=None, description=r"*details and special offers*. if there are no details, the value will be `null`")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in Google Shopping SERP*. possible values:. `left`, `right`")
+    xpath: Optional[str] = Field(default=None, description=r"*[XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    domain: Optional[str] = Field(default=None, description=r"*domain in SERP*")
+    title: Optional[str] = Field(default=None, description=r"*product title*")
+    url: Optional[str] = Field(default=None, description=r"*Google Shopping URL forwarding to the product page on the seller’s website*. if you want to obtain a URL of the advertisement forwarding to the product page on the seller's website, please refer to the [Google Shopping Sellers Ad URL](/v3/merchant/google/sellers/ad_url/) endpoint")
+    details: Optional[str] = Field(default=None, description=r"*details and special offers*. if there are no details, the value will be `null`")
     base_price: Optional[StrictFloat] = Field(default=None, description=r"*product price without tax and shipping*")
     tax: Optional[StrictFloat] = Field(default=None, description=r"*the amount of tax*. tax is specified as the actual amount of money, not as the percentage")
     shipping_price: Optional[StrictFloat] = Field(default=None, description=r"*product shipping price*")
     total_price: Optional[StrictFloat] = Field(default=None, description=r"*product price including tax and shipping*")
-    currency: Optional[StrictStr] = Field(default=None, description=r"*currency in the [ISO](https://en.wikipedia.org/wiki/ISO_4217) format*. example:. `USD`")
-    seller_name: Optional[StrictStr] = Field(default=None, description=r"*name of the seller*. the name of the company that placed a corresponding product on Google Shopping")
+    currency: Optional[str] = Field(default=None, description=r"*currency in the [ISO](https://en.wikipedia.org/wiki/ISO_4217) format*. example:. `USD`")
+    seller_name: Optional[str] = Field(default=None, description=r"*name of the seller*. the name of the company that placed a corresponding product on Google Shopping")
     rating: Optional[RatingElement] = Field(default=None, description=r"*shop rating*. the shop popularity rate based on product reviews")
-    shop_ad_aclk: Optional[StrictStr] = Field(default=None, description=r"*unique ad click referral parameter*. using this parameter you can get a URL of the advertisement in [Google Shopping Sellers Ad URL](/v3/merchant/google/sellers/ad_url/)")
+    shop_ad_aclk: Optional[str] = Field(default=None, description=r"*unique ad click referral parameter*. using this parameter you can get a URL of the advertisement in [Google Shopping Sellers Ad URL](/v3/merchant/google/sellers/ad_url/)")
     __properties: ClassVar[List[str]] = [
         "type", 
         "rank_group", 
@@ -70,6 +70,7 @@ class BaseMerchantGoogleShoppingSellersElementItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

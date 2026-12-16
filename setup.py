@@ -4,12 +4,12 @@ from pathlib import Path
 this_directory = Path(__file__).parent
 long_description = (this_directory / "README.md").read_text()
 NAME = "dataforseo-client"
-VERSION = "2.1.14"
+VERSION = "2.1.15"
 PYTHON_REQUIRES = ">=3.7"
 REQUIRES = [
-    "urllib3 >= 1.25.3, < 2.2.3",
+    "urllib3 >= 1.25.3",
     "python-dateutil",
-    "pydantic >= 2",
+    "pydantic >= 2.5",
     "typing-extensions >= 4.7.1",
 ]
 

@@ -66,6 +66,7 @@ if TYPE_CHECKING:
     from dataforseo_client.models.knowledge_graph_ai_overview_item_serp_element_item import KnowledgeGraphAiOverviewItemSerpElementItem;
     from dataforseo_client.models.ai_overview_serp_element_item import AiOverviewSerpElementItem;
     from dataforseo_client.models.third_party_reviews_serp_element_item import ThirdPartyReviewsSerpElementItem;
+    from dataforseo_client.models.results_container_serp_element_item import ResultsContainerSerpElementItem;
     from dataforseo_client.models.dictionary_serp_element_item import DictionarySerpElementItem;
     from dataforseo_client.models.google_posts_serp_element_item import GooglePostsSerpElementItem;
     from dataforseo_client.models.mention_carousel_serp_element_item import MentionCarouselSerpElementItem;
@@ -81,14 +82,12 @@ class BaseSerpApiElementItem(BaseModel):
     """
     BaseSerpApiElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    page: Optional[StrictInt] = Field(default=None, description=r"*search results page number*. indicates the number of the SERP page on which the element is located")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
+    xpath: Optional[str] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
     rectangle: Optional[AiModeRectangleInfo] = Field(default=None, description=r"*rectangle parameters*. contains cartesian coordinates and pixel dimensions of the result's snippet in SERP. equals `null` if `calculate_rectangles` in the POST request is not set to `true`")
     __properties: ClassVar[List[str]] = [
         "type", 
-        "page", 
         "position", 
         "xpath", 
         "rectangle", 
@@ -148,6 +147,7 @@ class BaseSerpApiElementItem(BaseModel):
         'knowledge_graph_ai_overview_item': 'KnowledgeGraphAiOverviewItemSerpElementItem',
         'ai_overview': 'AiOverviewSerpElementItem',
         'third_party_reviews': 'ThirdPartyReviewsSerpElementItem',
+        'results_container': 'ResultsContainerSerpElementItem',
         'dictionary': 'DictionarySerpElementItem',
         'google_posts': 'GooglePostsSerpElementItem',
         'mention_carousel': 'MentionCarouselSerpElementItem',
@@ -164,6 +164,7 @@ class BaseSerpApiElementItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:
@@ -183,7 +184,6 @@ class BaseSerpApiElementItem(BaseModel):
         _dict = {}
 
         _dict['type'] = self.type
-        _dict['page'] = self.page
         _dict['position'] = self.position
         _dict['xpath'] = self.xpath
         _dict['rectangle'] = self.rectangle.to_dict() if self.rectangle else None
@@ -253,6 +253,7 @@ class BaseSerpApiElementItem(BaseModel):
         KnowledgeGraphAiOverviewItemSerpElementItem, 
         AiOverviewSerpElementItem, 
         ThirdPartyReviewsSerpElementItem, 
+        ResultsContainerSerpElementItem, 
         DictionarySerpElementItem, 
         GooglePostsSerpElementItem, 
         MentionCarouselSerpElementItem, 
@@ -371,6 +372,8 @@ class BaseSerpApiElementItem(BaseModel):
             return import_module("dataforseo_client.models.ai_overview_serp_element_item").AiOverviewSerpElementItem.from_dict(obj)
         if object_type == 'ThirdPartyReviewsSerpElementItem':
             return import_module("dataforseo_client.models.third_party_reviews_serp_element_item").ThirdPartyReviewsSerpElementItem.from_dict(obj)
+        if object_type == 'ResultsContainerSerpElementItem':
+            return import_module("dataforseo_client.models.results_container_serp_element_item").ResultsContainerSerpElementItem.from_dict(obj)
         if object_type == 'DictionarySerpElementItem':
             return import_module("dataforseo_client.models.dictionary_serp_element_item").DictionarySerpElementItem.from_dict(obj)
         if object_type == 'GooglePostsSerpElementItem':

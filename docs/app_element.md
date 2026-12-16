@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**type** | **StrictStr** | type of element |[optional]|
-**title** | **StrictStr** | <em>title of a given link element</em> |[optional]|
-**description** | **StrictStr** | <em>link description</em> |[optional]|
-**url** | **StrictStr** | <em>source URL</em> |[optional]|
+**type** | **str** | type of element |[optional]|
+**title** | **str** | <em>title of a given link element</em> |[optional]|
+**description** | **str** | <em>link description</em> |[optional]|
+**url** | **str** | <em>source URL</em> |[optional]|
 **price** | **PriceInfo** | <em>price indicated in the element</em> |[optional]|

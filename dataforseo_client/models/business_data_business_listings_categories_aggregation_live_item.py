@@ -16,8 +16,8 @@ class BusinessDataBusinessListingsCategoriesAggregationLiveItem(BaseModel):
     """
     BusinessDataBusinessListingsCategoriesAggregationLiveItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    categories: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*business categories*. Google My Business general category that best describes the cluster of related categories")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    categories: Optional[List[Optional[str]]] = Field(default=None, description=r"*business categories*. Google My Business general category that best describes the cluster of related categories")
     aggregation: Optional[BusinessListingAggregationInfo] = Field(default=None, description=r"*aggregation of the category*")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -31,6 +31,7 @@ class BusinessDataBusinessListingsCategoriesAggregationLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

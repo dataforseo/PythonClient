@@ -15,11 +15,11 @@ class ReviewResponseItemInfo(BaseModel):
     """
     ReviewResponseItemInfo
     """ # noqa: E501
-    title: Optional[StrictStr] = Field(default=None, description=r"the title of response")
-    text: Optional[StrictStr] = Field(default=None, description=r"the content of response")
-    language: Optional[StrictStr] = Field(default=None, description=r"language of the response")
-    response_id: Optional[StrictStr] = Field(default=None, description=r"ID of the response")
-    timestamp: Optional[StrictStr] = Field(default=None, description=r"the time of publication")
+    title: Optional[str] = Field(default=None, description=r"the title of response")
+    text: Optional[str] = Field(default=None, description=r"the content of response")
+    language: Optional[str] = Field(default=None, description=r"language of the response")
+    response_id: Optional[str] = Field(default=None, description=r"ID of the response")
+    timestamp: Optional[str] = Field(default=None, description=r"the time of publication")
     __properties: ClassVar[List[str]] = [
         "title", 
         "text", 
@@ -34,6 +34,7 @@ class ReviewResponseItemInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

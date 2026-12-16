@@ -15,7 +15,7 @@ class TopDomainInfo(BaseModel):
     """
     TopDomainInfo
     """ # noqa: E501
-    domain: Optional[StrictStr] = Field(default=None, description=r"")
+    domain: Optional[str] = Field(default=None, description=r"")
     count: Optional[StrictInt] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "domain", 
@@ -28,6 +28,7 @@ class TopDomainInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

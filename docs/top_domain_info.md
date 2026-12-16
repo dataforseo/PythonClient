@@ -5,5 +5,5 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**domain** | **StrictStr** |  |[optional]|
+**domain** | **str** |  |[optional]|
 **count** | **StrictInt** |  |[optional]|

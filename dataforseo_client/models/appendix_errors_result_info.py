@@ -16,7 +16,7 @@ class AppendixErrorsResultInfo(BaseModel):
     AppendixErrorsResultInfo
     """ # noqa: E501
     code: Optional[StrictInt] = Field(default=None, description=r"*code*")
-    message: Optional[StrictStr] = Field(default=None, description=r"*message*")
+    message: Optional[str] = Field(default=None, description=r"*message*")
     __properties: ClassVar[List[str]] = [
         "code", 
         "message", 
@@ -28,6 +28,7 @@ class AppendixErrorsResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

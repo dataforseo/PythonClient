@@ -8,7 +8,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set, Any, Dict, List
 from typing_extensions import Self
 
-from dataforseo_client.models.base_ai_optimization_llm_response_element_item import BaseAiOptimizationLlmResponseElementItem
+from dataforseo_client.models.message_ai_optimization_llm_response_element_item import MessageAiOptimizationLlmResponseElementItem
 
 
 
@@ -16,15 +16,15 @@ class AiOptimizationGeminiLlmResponsesLiveResultInfo(BaseModel):
     """
     AiOptimizationGeminiLlmResponsesLiveResultInfo
     """ # noqa: E501
-    model_name: Optional[StrictStr] = Field(default=None, description=r"*name of the AI model used*")
+    model_name: Optional[str] = Field(default=None, description=r"*name of the AI model used*")
     input_tokens: Optional[StrictInt] = Field(default=None, description=r"*number of tokens in the input*. total count of tokens processed")
     output_tokens: Optional[StrictInt] = Field(default=None, description=r"*number of tokens in the output*. total count of tokens generated in the AI response")
     reasoning_tokens: Optional[StrictInt] = Field(default=None, description=r"*number of reasoning tokens*. total count of tokens used to generate reasoning content")
     web_search: Optional[StrictBool] = Field(default=None, description=r"*indicates if web search was used*")
     money_spent: Optional[StrictFloat] = Field(default=None, description=r"*cost of AI tokens, USD*. the price charged by the third-party AI model provider for according to its [Pricing](https://ai.google.dev/gemini-api/docs/pricing)")
-    datetime: Optional[StrictStr] = Field(default=None, description=r"*date and time when the result was received*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. `2019-11-15 12:57:46 +00:00`")
-    items: Optional[List[Optional[BaseAiOptimizationLlmResponseElementItem]]] = Field(default=None, description=r"*array of response items*. contains structured AI response data")
-    fan_out_queries: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*array of fan-out queries*. contains related search queries derived from the main query to provide a more comprehensive response")
+    datetime: Optional[str] = Field(default=None, description=r"*date and time when the result was received*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. `2019-11-15 12:57:46 +00:00`")
+    items: Optional[List[Optional[MessageAiOptimizationLlmResponseElementItem]]] = Field(default=None, description=r"*array of response items*. contains structured AI response data")
+    fan_out_queries: Optional[List[Optional[str]]] = Field(default=None, description=r"*array of fan-out queries*. contains related search queries derived from the main query to provide a more comprehensive response")
     __properties: ClassVar[List[str]] = [
         "model_name", 
         "input_tokens", 
@@ -43,6 +43,7 @@ class AiOptimizationGeminiLlmResponsesLiveResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:
@@ -94,7 +95,7 @@ class AiOptimizationGeminiLlmResponsesLiveResultInfo(BaseModel):
             "web_search": obj.get("web_search"),
             "money_spent": obj.get("money_spent"),
             "datetime": obj.get("datetime"),
-            "items": [BaseAiOptimizationLlmResponseElementItem.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None,
+            "items": [MessageAiOptimizationLlmResponseElementItem.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None,
             "fan_out_queries": obj.get("fan_out_queries"),
         })
 

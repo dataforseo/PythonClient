@@ -15,8 +15,8 @@ class AppUserProfileInfo(BaseModel):
     """
     AppUserProfileInfo
     """ # noqa: E501
-    profile_name: Optional[StrictStr] = Field(default=None, description=r"*profile name of the reviewer*")
-    profile_image_url: Optional[StrictStr] = Field(default=None, description=r"*URL to the reviewer's profile image*")
+    profile_name: Optional[str] = Field(default=None, description=r"*profile name of the reviewer*")
+    profile_image_url: Optional[str] = Field(default=None, description=r"*URL to the reviewer's profile image*")
     __properties: ClassVar[List[str]] = [
         "profile_name", 
         "profile_image_url", 
@@ -28,6 +28,7 @@ class AppUserProfileInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

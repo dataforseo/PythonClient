@@ -17,18 +17,18 @@ class MerchantGoogleSellersTaskGetAdvancedResultInfo(BaseModel):
     """
     MerchantGoogleSellersTaskGetAdvancedResultInfo
     """ # noqa: E501
-    product_id: Optional[StrictStr] = Field(default=None, description=r"*`product_id` received in a POST array*. learn more about the parameter in [this help center guide](https://dataforseo.com/help-center/product-id-google-shopping)")
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    se_domain: Optional[StrictStr] = Field(default=None, description=r"*search engine domain in a POST array*")
+    product_id: Optional[str] = Field(default=None, description=r"*`product_id` received in a POST array*. learn more about the parameter in [this help center guide](https://dataforseo.com/help-center/product-id-google-shopping)")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    se_domain: Optional[str] = Field(default=None, description=r"*search engine domain in a POST array*")
     location_code: Optional[StrictInt] = Field(default=None, description=r"*location code in a POST array*")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"*language code in a POST array*")
-    check_url: Optional[StrictStr] = Field(default=None, description=r"*direct URL to Google Shopping results*. you can use it to make sure that we provided accurate results")
-    datetime: Optional[StrictStr] = Field(default=None, description=r"*date and time when the result was received*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. `2019-11-15 12:57:46 +00:00`")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the product*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*URL to the product page*")
-    image_url: Optional[StrictStr] = Field(default=None, description=r"*URL to the product image*")
+    language_code: Optional[str] = Field(default=None, description=r"*language code in a POST array*")
+    check_url: Optional[str] = Field(default=None, description=r"*direct URL to Google Shopping results*. you can use it to make sure that we provided accurate results")
+    datetime: Optional[str] = Field(default=None, description=r"*date and time when the result was received*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. `2019-11-15 12:57:46 +00:00`")
+    title: Optional[str] = Field(default=None, description=r"*title of the product*")
+    url: Optional[str] = Field(default=None, description=r"*URL to the product page*")
+    image_url: Optional[str] = Field(default=None, description=r"*URL to the product image*")
     rating: Optional[RatingInfo] = Field(default=None, description=r"*product rating*. the product popularity rate based on product reviews")
-    item_types: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*types of search results found in Google Shopping SERP*. contains types of all search results (`items`) found in the returned SERP. possible item types:. `shops_list`, `buy_on_google`")
+    item_types: Optional[List[Optional[str]]] = Field(default=None, description=r"*types of search results found in Google Shopping SERP*. contains types of all search results (`items`) found in the returned SERP. possible item types:. `shops_list`, `buy_on_google`")
     items_count: Optional[StrictInt] = Field(default=None, description=r"*the number of results returned in the **`items`** array*")
     items: Optional[List[Optional[BaseMerchantGoogleShoppingSellersElementItem]]] = Field(default=None, description=r"*items in SERP*")
     __properties: ClassVar[List[str]] = [
@@ -54,6 +54,7 @@ class MerchantGoogleSellersTaskGetAdvancedResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

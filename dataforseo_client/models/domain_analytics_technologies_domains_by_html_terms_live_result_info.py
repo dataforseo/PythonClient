@@ -19,7 +19,7 @@ class DomainAnalyticsTechnologiesDomainsByHtmlTermsLiveResultInfo(BaseModel):
     total_count: Optional[StrictInt] = Field(default=None, description=r"*total number of relevant items in the database*")
     items_count: Optional[StrictInt] = Field(default=None, description=r"*number of items in the results array*")
     offset: Optional[StrictInt] = Field(default=None, description=r"*specified offset value*")
-    offset_token: Optional[StrictStr] = Field(default=None, description=r"*token for subsequent requests*. by specifying the unique `offset_token` when setting a new task, you will get the subsequent results of the initial task;. `offset_token` values are unique for each subsequent task")
+    offset_token: Optional[str] = Field(default=None, description=r"*token for subsequent requests*. by specifying the unique `offset_token` when setting a new task, you will get the subsequent results of the initial task;. `offset_token` values are unique for each subsequent task")
     items: Optional[List[Optional[DomainAnalyticsTechnologiesDomainsByLiveItem]]] = Field(default=None, description=r"*items array*")
     __properties: ClassVar[List[str]] = [
         "total_count", 
@@ -35,6 +35,7 @@ class DomainAnalyticsTechnologiesDomainsByHtmlTermsLiveResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

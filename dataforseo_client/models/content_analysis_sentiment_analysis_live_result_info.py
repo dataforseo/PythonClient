@@ -17,7 +17,7 @@ class ContentAnalysisSentimentAnalysisLiveResultInfo(BaseModel):
     """
     ContentAnalysisSentimentAnalysisLiveResultInfo
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     positive_connotation_distribution: Optional[PositiveConnotationDistribution] = Field(default=None, description=r"citation distribution by sentiment connotation types. contains objects with citation counts and relevant data distributed by types of sentiments (sentiment polarity);. possible sentiment connotation types: positive, negative, neutral")
     sentiment_connotation_distribution: Optional[SentimentConnotationDistribution] = Field(default=None, description=r"citation distribution by sentiment connotations. contains objects with citation counts and relevant data distributed by sentiments (emotional reactions);. possible sentiment connotation types: anger, happiness, love, sadness, share, fun")
     __properties: ClassVar[List[str]] = [
@@ -32,6 +32,7 @@ class ContentAnalysisSentimentAnalysisLiveResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

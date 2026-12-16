@@ -17,10 +17,10 @@ class GoogleTrendsGoogleTrendsGraphElementItem(BaseKeywordDataGoogleTrendsItem):
     """
     GoogleTrendsGoogleTrendsGraphElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     position: Optional[StrictInt] = Field(default=None, description=r"*the alignment of the element in Google Trends*. can take the following values: `1`, `2`, `3`, `4`, etc.")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the element in Google Trends*")
-    keywords: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*relevant keywords*. the data included in the `google_trends_graph` element is based on the keywords listed in this array")
+    title: Optional[str] = Field(default=None, description=r"*title of the element in Google Trends*")
+    keywords: Optional[List[Optional[str]]] = Field(default=None, description=r"*relevant keywords*. the data included in the `google_trends_graph` element is based on the keywords listed in this array")
     data: Optional[List[Optional[TrendsGraphDataInfo]]] = Field(default=None, description=r"*Google Trends data for the specified parameters*")
     averages: Optional[List[Optional[StrictFloat]]] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
@@ -38,6 +38,7 @@ class GoogleTrendsGoogleTrendsGraphElementItem(BaseKeywordDataGoogleTrendsItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

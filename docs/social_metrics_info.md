@@ -5,5 +5,5 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**type** | **StrictStr** | type of element |[optional]|
+**type** | **str** | type of element |[optional]|
 **like_count** | **StrictInt** | likes count |[optional]|

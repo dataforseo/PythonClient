@@ -15,12 +15,12 @@ class QuestionsAndAnswersElement(BaseModel):
     """
     QuestionsAndAnswersElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    url: Optional[StrictStr] = Field(default=None, description=r"*source URL*")
-    question_text: Optional[StrictStr] = Field(default=None, description=r"*question included in the item*")
-    answer_text: Optional[StrictStr] = Field(default=None, description=r"*answer included in the item*")
-    source: Optional[StrictStr] = Field(default=None, description=r"*reference source name or title*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain where a link points*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    url: Optional[str] = Field(default=None, description=r"*source URL*")
+    question_text: Optional[str] = Field(default=None, description=r"*question included in the item*")
+    answer_text: Optional[str] = Field(default=None, description=r"*answer included in the item*")
+    source: Optional[str] = Field(default=None, description=r"*reference source name or title*")
+    domain: Optional[str] = Field(default=None, description=r"*domain where a link points*")
     votes: Optional[StrictInt] = Field(default=None, description=r"*answer upvotes from the source*")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -38,6 +38,7 @@ class QuestionsAndAnswersElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

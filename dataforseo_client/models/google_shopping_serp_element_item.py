@@ -19,33 +19,33 @@ class GoogleShoppingSerpElementItem(BaseMerchantGoogleShoppingProductsElementIte
     """
     GoogleShoppingSerpElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*position within a group of elements with identical `type` values*. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in SERP*. absolute position among all the elements found in Google Shopping SERP")
-    position: Optional[StrictStr] = Field(default=None, description=r"*alignment of the element in SERP*. can take the following values:. `left`, `right`")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*[XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain of the URL*. domain of the URL where a special offer is posted. **Note:** this field is deprecated and will return `null`")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the element*")
-    description: Optional[StrictStr] = Field(default=None, description=r"*description of the product in Google Shopping SERP*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*URL pointing at special offer page*. URL where a special offer is posted. **Note:** this field is deprecated and will return `null`")
-    shopping_url: Optional[StrictStr] = Field(default=None, description=r"*URL to the product page on Google Shopping*")
-    tags: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*tags assigned to the product*")
+    position: Optional[str] = Field(default=None, description=r"*alignment of the element in SERP*. can take the following values:. `left`, `right`")
+    xpath: Optional[str] = Field(default=None, description=r"*[XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    domain: Optional[str] = Field(default=None, description=r"*domain of the URL*. domain of the URL where a special offer is posted. **Note:** this field is deprecated and will return `null`")
+    title: Optional[str] = Field(default=None, description=r"*title of the element*")
+    description: Optional[str] = Field(default=None, description=r"*description of the product in Google Shopping SERP*")
+    url: Optional[str] = Field(default=None, description=r"*URL pointing at special offer page*. URL where a special offer is posted. **Note:** this field is deprecated and will return `null`")
+    shopping_url: Optional[str] = Field(default=None, description=r"*URL to the product page on Google Shopping*")
+    tags: Optional[List[Optional[str]]] = Field(default=None, description=r"*tags assigned to the product*")
     price: Optional[StrictFloat] = Field(default=None, description=r"*product price*. example:. `384.99`")
     price_multiplier: Optional[StrictInt] = Field(default=None, description=r"*price multiplier for instalment plan*. indicates the number of months covered by the monthly payment for the product")
     old_price: Optional[StrictFloat] = Field(default=None, description=r"*product old price*. displayed if the product price has been changed. example:. `499`")
-    currency: Optional[StrictStr] = Field(default=None, description=r"*currency in the [ISO](https://en.wikipedia.org/wiki/ISO_4217) format*. example:. `USD`")
-    product_id: Optional[StrictStr] = Field(default=None, description=r"*unique product identifier on Google Shopping*. note that there is no full list of possible values as the `product_id` is a dynamic value assigned by Google. if there are no values, you will get `null`. example:. `4485466949985702538`. learn more about the parameter in [this help center guide](https://dataforseo.com/help-center/product-id-google-shopping)")
-    data_docid: Optional[StrictStr] = Field(default=None, description=r"*unique identifier of the SERP data element*. note that there is no full list of possible values as the `data_docid` is a dynamic value assigned by Google. example:. `17363035694596624076`")
-    seller: Optional[StrictStr] = Field(default=None, description=r"*name of the seller*. the name of the company that placed a corresponding product on Google Shopping")
-    snippet: Optional[StrictStr] = Field(default=None, description=r"*additional information about the result*")
-    additional_specifications: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"*object containing additional url parameters*. you can get more details about the product by using this object in the POST request to the [Google Shopping Product Specification](/v3/merchant/google/products/task_post/?php) and [Google Shopping Sellers](/v3/merchant/google/sellers/task_post/?php) endpoint")
+    currency: Optional[str] = Field(default=None, description=r"*currency in the [ISO](https://en.wikipedia.org/wiki/ISO_4217) format*. example:. `USD`")
+    product_id: Optional[str] = Field(default=None, description=r"*unique product identifier on Google Shopping*. note that there is no full list of possible values as the `product_id` is a dynamic value assigned by Google. if there are no values, you will get `null`. example:. `4485466949985702538`. learn more about the parameter in [this help center guide](https://dataforseo.com/help-center/product-id-google-shopping)")
+    data_docid: Optional[str] = Field(default=None, description=r"*unique identifier of the SERP data element*. note that there is no full list of possible values as the `data_docid` is a dynamic value assigned by Google. example:. `17363035694596624076`")
+    seller: Optional[str] = Field(default=None, description=r"*name of the seller*. the name of the company that placed a corresponding product on Google Shopping")
+    snippet: Optional[str] = Field(default=None, description=r"*additional information about the result*")
+    additional_specifications: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"*object containing additional url parameters*. you can get more details about the product by using this object in the POST request to the [Google Shopping Product Specification](/v3/merchant/google/products/task_post/?php) and [Google Shopping Sellers](/v3/merchant/google/sellers/task_post/?php) endpoint")
     reviews_count: Optional[StrictInt] = Field(default=None, description=r"*number of product reviews*. indicates the number of reviews left by users on Google Shopping. if there are no values, you will get `null`")
     is_best_match: Optional[StrictBool] = Field(default=None, description=r"*'best match' label*. if the value is `true`, the product is marked with the 'best match' label. if there are no values, you will get `null`")
     product_rating: Optional[RatingElement] = Field(default=None, description=r"*product rating*. the product popularity rate based on product reviews")
     shop_rating: Optional[RatingElement] = Field(default=None, description=r"*shop rating*. the popularity rate of the seller based on user reviews")
-    product_images: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*URLs to the images of the product*. the first URL in the array is the featured image of the product")
-    shop_ad_aclk: Optional[StrictStr] = Field(default=None, description=r"*unique ad click referral parameter*. using this parameter you can get a URL of the advertisement in [Google Shopping Sellers Ad URL](/v3/merchant/google/sellers/ad_url/)")
-    gid: Optional[StrictStr] = Field(default=None, description=r"*global product identifier on Google Shopping*. note that there is no full list of possible values as the `gid` is a dynamic value assigned by Google. if there are no values, you will get `null`. example:. `4702526954592161872`. learn more about `gid` parameter in [this help center guide](https://dataforseo.com/help-center/whats-a-gid-in-google-shopping-api)")
+    product_images: Optional[List[Optional[str]]] = Field(default=None, description=r"*URLs to the images of the product*. the first URL in the array is the featured image of the product")
+    shop_ad_aclk: Optional[str] = Field(default=None, description=r"*unique ad click referral parameter*. using this parameter you can get a URL of the advertisement in [Google Shopping Sellers Ad URL](/v3/merchant/google/sellers/ad_url/)")
+    gid: Optional[str] = Field(default=None, description=r"*global product identifier on Google Shopping*. note that there is no full list of possible values as the `gid` is a dynamic value assigned by Google. if there are no values, you will get `null`. example:. `4702526954592161872`. learn more about `gid` parameter in [this help center guide](https://dataforseo.com/help-center/whats-a-gid-in-google-shopping-api)")
     delivery_info: Optional[DeliveryInfo] = Field(default=None, description=r"*delivery information*. delivery information including free and fast delivery date ranges")
     stores_count_info: Optional[StoresCountInfo] = Field(default=None, description=r"*stores count information*. contains information about the number of stores that offer the same product")
     __properties: ClassVar[List[str]] = [
@@ -86,6 +86,7 @@ class GoogleShoppingSerpElementItem(BaseMerchantGoogleShoppingProductsElementIte
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

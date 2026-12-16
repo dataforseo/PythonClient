@@ -16,8 +16,8 @@ class Groups(BaseModel):
     """
     Groups
     """ # noqa: E501
-    id: Optional[StrictStr] = Field(default=None, description=r"*id of the technology group*. example:. `marketing`, `sales`")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the technology group*")
+    id: Optional[str] = Field(default=None, description=r"*id of the technology group*. example:. `marketing`, `sales`")
+    title: Optional[str] = Field(default=None, description=r"*title of the technology group*")
     categories: Optional[List[Optional[TechnologyCategoryInfo]]] = Field(default=None, description=r"*technology categories in this group*")
     __properties: ClassVar[List[str]] = [
         "id", 
@@ -31,6 +31,7 @@ class Groups(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

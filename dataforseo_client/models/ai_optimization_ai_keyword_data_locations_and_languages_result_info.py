@@ -17,7 +17,7 @@ class AiOptimizationAiKeywordDataLocationsAndLanguagesResultInfo(BaseModel):
     AiOptimizationAiKeywordDataLocationsAndLanguagesResultInfo
     """ # noqa: E501
     location_code: Optional[StrictInt] = Field(default=None, description=r"*location code*")
-    location_name: Optional[StrictStr] = Field(default=None, description=r"*full name of the location*")
+    location_name: Optional[str] = Field(default=None, description=r"*full name of the location*")
     available_languages: Optional[List[Optional[AvailableLanguages]]] = Field(default=None, description=r"*supported languages*. contains the languages which are supported for a specific location")
     __properties: ClassVar[List[str]] = [
         "location_code", 
@@ -31,6 +31,7 @@ class AiOptimizationAiKeywordDataLocationsAndLanguagesResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

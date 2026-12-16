@@ -15,10 +15,10 @@ class BusinessDataUserProfileInfo(BaseModel):
     """
     BusinessDataUserProfileInfo
     """ # noqa: E501
-    name: Optional[StrictStr] = Field(default=None, description=r"")
-    url: Optional[StrictStr] = Field(default=None, description=r"")
-    image_url: Optional[StrictStr] = Field(default=None, description=r"")
-    location: Optional[StrictStr] = Field(default=None, description=r"")
+    name: Optional[str] = Field(default=None, description=r"")
+    url: Optional[str] = Field(default=None, description=r"")
+    image_url: Optional[str] = Field(default=None, description=r"")
+    location: Optional[str] = Field(default=None, description=r"")
     reviews_count: Optional[StrictInt] = Field(default=None, description=r"*total number of reviews submitted by the reviewer*")
     __properties: ClassVar[List[str]] = [
         "name", 
@@ -34,6 +34,7 @@ class BusinessDataUserProfileInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

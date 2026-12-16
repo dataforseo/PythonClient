@@ -5,5 +5,5 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**code_type** | **StrictStr** |  |[optional]|
-**text** | **StrictStr** | <em>additional text of the element in SERP</em> |[optional]|
+**code_type** | **str** |  |[optional]|
+**text** | **str** | <em>additional text of the element in SERP</em> |[optional]|

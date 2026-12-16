@@ -15,14 +15,14 @@ class PerspectivesElement(BaseModel):
     """
     PerspectivesElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of a given link element*")
-    description: Optional[StrictStr] = Field(default=None, description=r"*link description*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*source URL*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain where a link points*")
-    date: Optional[StrictStr] = Field(default=None, description=r"*the date when the page source of the element was published*")
-    source: Optional[StrictStr] = Field(default=None, description=r"*reference source name or title*")
-    timestamp: Optional[StrictStr] = Field(default=None, description=r"*date and time when the result was published*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. `2019-11-15 12:57:46 +00:00`")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of a given link element*")
+    description: Optional[str] = Field(default=None, description=r"*link description*")
+    url: Optional[str] = Field(default=None, description=r"*source URL*")
+    domain: Optional[str] = Field(default=None, description=r"*domain where a link points*")
+    date: Optional[str] = Field(default=None, description=r"*the date when the page source of the element was published*")
+    source: Optional[str] = Field(default=None, description=r"*reference source name or title*")
+    timestamp: Optional[str] = Field(default=None, description=r"*date and time when the result was published*. in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'. example:. `2019-11-15 12:57:46 +00:00`")
     __properties: ClassVar[List[str]] = [
         "type", 
         "title", 
@@ -40,6 +40,7 @@ class PerspectivesElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

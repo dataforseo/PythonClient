@@ -15,13 +15,13 @@ class KeywordsDataBingKeywordPerformanceTasksReadyResultInfo(BaseModel):
     """
     KeywordsDataBingKeywordPerformanceTasksReadyResultInfo
     """ # noqa: E501
-    id: Optional[StrictStr] = Field(default=None, description=r"*task identifier of the completed task*. **unique task identifier in our system in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format**")
-    se: Optional[StrictStr] = Field(default=None, description=r"*search engine specified when setting the task*")
-    se_type: Optional[StrictStr] = Field(default=None, description=r"")
-    date_posted: Optional[StrictStr] = Field(default=None, description=r"*date when the task was posted (in the UTC format)*")
-    tag: Optional[StrictStr] = Field(default=None, description=r"")
-    endpoint: Optional[StrictStr] = Field(default=None, description=r"*URL for collecting the results of the task*")
-    function: Optional[StrictStr] = Field(default=None, description=r"")
+    id: Optional[str] = Field(default=None, description=r"*task identifier of the completed task*. **unique task identifier in our system in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format**")
+    se: Optional[str] = Field(default=None, description=r"*search engine specified when setting the task*")
+    se_type: Optional[str] = Field(default=None, description=r"")
+    date_posted: Optional[str] = Field(default=None, description=r"*date when the task was posted (in the UTC format)*")
+    tag: Optional[str] = Field(default=None, description=r"")
+    endpoint: Optional[str] = Field(default=None, description=r"*URL for collecting the results of the task*")
+    function: Optional[str] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "id", 
         "se", 
@@ -38,6 +38,7 @@ class KeywordsDataBingKeywordPerformanceTasksReadyResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

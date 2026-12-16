@@ -33,7 +33,6 @@ if TYPE_CHECKING:
     from dataforseo_client.models.keywords_data_google_ads_keywords_for_keywords_live_response_info import KeywordsDataGoogleAdsKeywordsForKeywordsLiveResponseInfo
     from dataforseo_client.models.keywords_data_google_ads_ad_traffic_by_keywords_task_post_request_info import KeywordsDataGoogleAdsAdTrafficByKeywordsTaskPostRequestInfo
     from dataforseo_client.models.keywords_data_google_ads_ad_traffic_by_keywords_task_post_response_info import KeywordsDataGoogleAdsAdTrafficByKeywordsTaskPostResponseInfo
-    from dataforseo_client.models.keywords_data_google_ads_ad_traffic_by_keywords_tasks_ready_response_info import KeywordsDataGoogleAdsAdTrafficByKeywordsTasksReadyResponseInfo
     from dataforseo_client.models.keywords_data_google_ads_ad_traffic_by_keywords_task_get_response_info import KeywordsDataGoogleAdsAdTrafficByKeywordsTaskGetResponseInfo
     from dataforseo_client.models.keywords_data_google_ads_ad_traffic_by_keywords_live_request_info import KeywordsDataGoogleAdsAdTrafficByKeywordsLiveRequestInfo
     from dataforseo_client.models.keywords_data_google_ads_ad_traffic_by_keywords_live_response_info import KeywordsDataGoogleAdsAdTrafficByKeywordsLiveResponseInfo
@@ -61,7 +60,7 @@ if TYPE_CHECKING:
     from dataforseo_client.models.keywords_data_bing_languages_response_info import KeywordsDataBingLanguagesResponseInfo
     from dataforseo_client.models.keywords_data_bing_search_volume_task_post_request_info import KeywordsDataBingSearchVolumeTaskPostRequestInfo
     from dataforseo_client.models.keywords_data_bing_search_volume_task_post_response_info import KeywordsDataBingSearchVolumeTaskPostResponseInfo
-    from dataforseo_client.models.keywords_data_bing_search_volume_tasks_ready_response_info import KeywordsDataBingSearchVolumeTasksReadyResponseInfo
+    from dataforseo_client.models.keywords_data_bing_keyword_performance_tasks_ready_response_info import KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo
     from dataforseo_client.models.keywords_data_bing_search_volume_task_get_response_info import KeywordsDataBingSearchVolumeTaskGetResponseInfo
     from dataforseo_client.models.keywords_data_bing_search_volume_live_request_info import KeywordsDataBingSearchVolumeLiveRequestInfo
     from dataforseo_client.models.keywords_data_bing_search_volume_live_response_info import KeywordsDataBingSearchVolumeLiveResponseInfo
@@ -75,20 +74,17 @@ if TYPE_CHECKING:
     from dataforseo_client.models.keywords_data_bing_audience_estimation_live_response_info import KeywordsDataBingAudienceEstimationLiveResponseInfo
     from dataforseo_client.models.keywords_data_bing_keywords_for_site_task_post_request_info import KeywordsDataBingKeywordsForSiteTaskPostRequestInfo
     from dataforseo_client.models.keywords_data_bing_keywords_for_site_task_post_response_info import KeywordsDataBingKeywordsForSiteTaskPostResponseInfo
-    from dataforseo_client.models.keywords_data_bing_keywords_for_site_tasks_ready_response_info import KeywordsDataBingKeywordsForSiteTasksReadyResponseInfo
     from dataforseo_client.models.keywords_data_bing_keywords_for_site_task_get_response_info import KeywordsDataBingKeywordsForSiteTaskGetResponseInfo
     from dataforseo_client.models.keywords_data_bing_keywords_for_site_live_request_info import KeywordsDataBingKeywordsForSiteLiveRequestInfo
     from dataforseo_client.models.keywords_data_bing_keywords_for_site_live_response_info import KeywordsDataBingKeywordsForSiteLiveResponseInfo
     from dataforseo_client.models.keywords_data_bing_keywords_for_keywords_task_post_request_info import KeywordsDataBingKeywordsForKeywordsTaskPostRequestInfo
     from dataforseo_client.models.keywords_data_bing_keywords_for_keywords_task_post_response_info import KeywordsDataBingKeywordsForKeywordsTaskPostResponseInfo
-    from dataforseo_client.models.keywords_data_bing_keywords_for_keywords_tasks_ready_response_info import KeywordsDataBingKeywordsForKeywordsTasksReadyResponseInfo
     from dataforseo_client.models.keywords_data_bing_keywords_for_keywords_task_get_response_info import KeywordsDataBingKeywordsForKeywordsTaskGetResponseInfo
     from dataforseo_client.models.keywords_data_bing_keywords_for_keywords_live_request_info import KeywordsDataBingKeywordsForKeywordsLiveRequestInfo
     from dataforseo_client.models.keywords_data_bing_keywords_for_keywords_live_response_info import KeywordsDataBingKeywordsForKeywordsLiveResponseInfo
     from dataforseo_client.models.keywords_data_bing_keyword_performance_locations_and_languages_response_info import KeywordsDataBingKeywordPerformanceLocationsAndLanguagesResponseInfo
     from dataforseo_client.models.keywords_data_bing_keyword_performance_task_post_request_info import KeywordsDataBingKeywordPerformanceTaskPostRequestInfo
     from dataforseo_client.models.keywords_data_bing_keyword_performance_task_post_response_info import KeywordsDataBingKeywordPerformanceTaskPostResponseInfo
-    from dataforseo_client.models.keywords_data_bing_keyword_performance_tasks_ready_response_info import KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo
     from dataforseo_client.models.keywords_data_bing_keyword_performance_task_get_response_info import KeywordsDataBingKeywordPerformanceTaskGetResponseInfo
     from dataforseo_client.models.keywords_data_bing_keyword_performance_live_request_info import KeywordsDataBingKeywordPerformanceLiveRequestInfo
     from dataforseo_client.models.keywords_data_bing_keyword_performance_live_response_info import KeywordsDataBingKeywordPerformanceLiveResponseInfo
@@ -820,7 +816,7 @@ class KeywordsDataApi:
     @validate_call
     def google_ads_locations_country(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -859,7 +855,7 @@ class KeywordsDataApi:
     @validate_call
     def google_ads_locations_country_with_http_info(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -898,7 +894,7 @@ class KeywordsDataApi:
     @validate_call
     def google_ads_locations_country_without_preload_content(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1489,7 +1485,7 @@ class KeywordsDataApi:
     @validate_call
     def google_ads_search_volume_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1528,7 +1524,7 @@ class KeywordsDataApi:
     @validate_call
     def google_ads_search_volume_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1567,7 +1563,7 @@ class KeywordsDataApi:
     @validate_call
     def google_ads_search_volume_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2194,7 +2190,7 @@ class KeywordsDataApi:
     @validate_call
     def google_ads_keywords_for_site_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2233,7 +2229,7 @@ class KeywordsDataApi:
     @validate_call
     def google_ads_keywords_for_site_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2272,7 +2268,7 @@ class KeywordsDataApi:
     @validate_call
     def google_ads_keywords_for_site_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2899,7 +2895,7 @@ class KeywordsDataApi:
     @validate_call
     def google_ads_keywords_for_keywords_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2938,7 +2934,7 @@ class KeywordsDataApi:
     @validate_call
     def google_ads_keywords_for_keywords_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2977,7 +2973,7 @@ class KeywordsDataApi:
     @validate_call
     def google_ads_keywords_for_keywords_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3444,167 +3440,11 @@ class KeywordsDataApi:
             _request_auth=_request_auth
         )
 
-    from dataforseo_client.models.keywords_data_google_ads_ad_traffic_by_keywords_tasks_ready_response_info import KeywordsDataGoogleAdsAdTrafficByKeywordsTasksReadyResponseInfo
-    @validate_call
-    def google_ads_ad_traffic_by_keywords_tasks_ready(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> KeywordsDataGoogleAdsAdTrafficByKeywordsTasksReadyResponseInfo:
-
-        _param = self._google_ads_ad_traffic_by_keywords_tasks_ready_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "KeywordsDataGoogleAdsAdTrafficByKeywordsTasksReadyResponseInfo",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-    @validate_call
-    def google_ads_ad_traffic_by_keywords_tasks_ready_with_http_info(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> 'ApiResponse[KeywordsDataGoogleAdsAdTrafficByKeywordsTasksReadyResponseInfo]':
-
-        _param = self._google_ads_ad_traffic_by_keywords_tasks_ready_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "KeywordsDataGoogleAdsAdTrafficByKeywordsTasksReadyResponseInfo",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-    @validate_call
-    def google_ads_ad_traffic_by_keywords_tasks_ready_without_preload_content(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-
-        _param = self._google_ads_ad_traffic_by_keywords_tasks_ready_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "KeywordsDataGoogleAdsAdTrafficByKeywordsTasksReadyResponseInfo",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _google_ads_ad_traffic_by_keywords_tasks_ready_serialize(
-        self,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
-
-
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        _auth_settings: List[str] = [
-            'basicAuth'
-        ]
-
-        return self.api_client.param_serialize(
-            method='GET',
-            resource_path='/v3/keywords_data/google_ads/ad_traffic_by_keywords/tasks_ready',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
     from dataforseo_client.models.keywords_data_google_ads_ad_traffic_by_keywords_task_get_response_info import KeywordsDataGoogleAdsAdTrafficByKeywordsTaskGetResponseInfo
     @validate_call
     def google_ads_ad_traffic_by_keywords_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3643,7 +3483,7 @@ class KeywordsDataApi:
     @validate_call
     def google_ads_ad_traffic_by_keywords_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3682,7 +3522,7 @@ class KeywordsDataApi:
     @validate_call
     def google_ads_ad_traffic_by_keywords_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4117,7 +3957,7 @@ class KeywordsDataApi:
     @validate_call
     def google_trends_locations_country(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4156,7 +3996,7 @@ class KeywordsDataApi:
     @validate_call
     def google_trends_locations_country_with_http_info(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4195,7 +4035,7 @@ class KeywordsDataApi:
     @validate_call
     def google_trends_locations_country_without_preload_content(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4942,7 +4782,7 @@ class KeywordsDataApi:
     @validate_call
     def google_trends_explore_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4981,7 +4821,7 @@ class KeywordsDataApi:
     @validate_call
     def google_trends_explore_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5020,7 +4860,7 @@ class KeywordsDataApi:
     @validate_call
     def google_trends_explore_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5455,7 +5295,7 @@ class KeywordsDataApi:
     @validate_call
     def dataforseo_trends_locations_country(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5494,7 +5334,7 @@ class KeywordsDataApi:
     @validate_call
     def dataforseo_trends_locations_country_with_http_info(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5533,7 +5373,7 @@ class KeywordsDataApi:
     @validate_call
     def dataforseo_trends_locations_country_without_preload_content(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6888,9 +6728,9 @@ class KeywordsDataApi:
             _request_auth=_request_auth
         )
 
-    from dataforseo_client.models.keywords_data_bing_search_volume_tasks_ready_response_info import KeywordsDataBingSearchVolumeTasksReadyResponseInfo
+    from dataforseo_client.models.keywords_data_bing_keyword_performance_tasks_ready_response_info import KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo
     @validate_call
-    def bing_search_volume_tasks_ready(
+    def bing_keyword_performance_tasks_ready(
         self,
         _request_timeout: Union[
             None,
@@ -6904,9 +6744,9 @@ class KeywordsDataApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> KeywordsDataBingSearchVolumeTasksReadyResponseInfo:
+    ) -> KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo:
 
-        _param = self._bing_search_volume_tasks_ready_serialize(
+        _param = self._bing_keyword_performance_tasks_ready_serialize(
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6914,7 +6754,7 @@ class KeywordsDataApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "KeywordsDataBingSearchVolumeTasksReadyResponseInfo",
+            '200': "KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6927,7 +6767,7 @@ class KeywordsDataApi:
         ).data
 
     @validate_call
-    def bing_search_volume_tasks_ready_with_http_info(
+    def bing_keyword_performance_tasks_ready_with_http_info(
         self,
         _request_timeout: Union[
             None,
@@ -6941,9 +6781,9 @@ class KeywordsDataApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> 'ApiResponse[KeywordsDataBingSearchVolumeTasksReadyResponseInfo]':
+    ) -> 'ApiResponse[KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo]':
 
-        _param = self._bing_search_volume_tasks_ready_serialize(
+        _param = self._bing_keyword_performance_tasks_ready_serialize(
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6951,7 +6791,7 @@ class KeywordsDataApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "KeywordsDataBingSearchVolumeTasksReadyResponseInfo",
+            '200': "KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6964,7 +6804,7 @@ class KeywordsDataApi:
         )
 
     @validate_call
-    def bing_search_volume_tasks_ready_without_preload_content(
+    def bing_keyword_performance_tasks_ready_without_preload_content(
         self,
         _request_timeout: Union[
             None,
@@ -6980,7 +6820,7 @@ class KeywordsDataApi:
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
 
-        _param = self._bing_search_volume_tasks_ready_serialize(
+        _param = self._bing_keyword_performance_tasks_ready_serialize(
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6988,7 +6828,7 @@ class KeywordsDataApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "KeywordsDataBingSearchVolumeTasksReadyResponseInfo",
+            '200': "KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6997,7 +6837,7 @@ class KeywordsDataApi:
         return response_data.response
 
 
-    def _bing_search_volume_tasks_ready_serialize(
+    def _bing_keyword_performance_tasks_ready_serialize(
         self,
         _request_auth,
         _content_type,
@@ -7031,7 +6871,7 @@ class KeywordsDataApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/v3/keywords_data/bing/search_volume/tasks_ready',
+            resource_path='/v3/keywords_data/bing/keyword_performance/tasks_ready',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -7048,7 +6888,7 @@ class KeywordsDataApi:
     @validate_call
     def bing_search_volume_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7087,7 +6927,7 @@ class KeywordsDataApi:
     @validate_call
     def bing_search_volume_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7126,7 +6966,7 @@ class KeywordsDataApi:
     @validate_call
     def bing_search_volume_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8065,7 +7905,7 @@ class KeywordsDataApi:
     @validate_call
     def bing_audience_estimation_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8104,7 +7944,7 @@ class KeywordsDataApi:
     @validate_call
     def bing_audience_estimation_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8143,7 +7983,7 @@ class KeywordsDataApi:
     @validate_call
     def bing_audience_estimation_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8610,167 +8450,11 @@ class KeywordsDataApi:
             _request_auth=_request_auth
         )
 
-    from dataforseo_client.models.keywords_data_bing_keywords_for_site_tasks_ready_response_info import KeywordsDataBingKeywordsForSiteTasksReadyResponseInfo
-    @validate_call
-    def bing_keywords_for_site_tasks_ready(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> KeywordsDataBingKeywordsForSiteTasksReadyResponseInfo:
-
-        _param = self._bing_keywords_for_site_tasks_ready_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "KeywordsDataBingKeywordsForSiteTasksReadyResponseInfo",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-    @validate_call
-    def bing_keywords_for_site_tasks_ready_with_http_info(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> 'ApiResponse[KeywordsDataBingKeywordsForSiteTasksReadyResponseInfo]':
-
-        _param = self._bing_keywords_for_site_tasks_ready_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "KeywordsDataBingKeywordsForSiteTasksReadyResponseInfo",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-    @validate_call
-    def bing_keywords_for_site_tasks_ready_without_preload_content(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-
-        _param = self._bing_keywords_for_site_tasks_ready_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "KeywordsDataBingKeywordsForSiteTasksReadyResponseInfo",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _bing_keywords_for_site_tasks_ready_serialize(
-        self,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
-
-
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        _auth_settings: List[str] = [
-            'basicAuth'
-        ]
-
-        return self.api_client.param_serialize(
-            method='GET',
-            resource_path='/v3/keywords_data/bing/keywords_for_site/tasks_ready',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
     from dataforseo_client.models.keywords_data_bing_keywords_for_site_task_get_response_info import KeywordsDataBingKeywordsForSiteTaskGetResponseInfo
     @validate_call
     def bing_keywords_for_site_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8809,7 +8493,7 @@ class KeywordsDataApi:
     @validate_call
     def bing_keywords_for_site_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8848,7 +8532,7 @@ class KeywordsDataApi:
     @validate_call
     def bing_keywords_for_site_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -9315,167 +8999,11 @@ class KeywordsDataApi:
             _request_auth=_request_auth
         )
 
-    from dataforseo_client.models.keywords_data_bing_keywords_for_keywords_tasks_ready_response_info import KeywordsDataBingKeywordsForKeywordsTasksReadyResponseInfo
-    @validate_call
-    def bing_keywords_for_keywords_tasks_ready(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> KeywordsDataBingKeywordsForKeywordsTasksReadyResponseInfo:
-
-        _param = self._bing_keywords_for_keywords_tasks_ready_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "KeywordsDataBingKeywordsForKeywordsTasksReadyResponseInfo",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-    @validate_call
-    def bing_keywords_for_keywords_tasks_ready_with_http_info(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> 'ApiResponse[KeywordsDataBingKeywordsForKeywordsTasksReadyResponseInfo]':
-
-        _param = self._bing_keywords_for_keywords_tasks_ready_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "KeywordsDataBingKeywordsForKeywordsTasksReadyResponseInfo",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-    @validate_call
-    def bing_keywords_for_keywords_tasks_ready_without_preload_content(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-
-        _param = self._bing_keywords_for_keywords_tasks_ready_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "KeywordsDataBingKeywordsForKeywordsTasksReadyResponseInfo",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _bing_keywords_for_keywords_tasks_ready_serialize(
-        self,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
-
-
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        _auth_settings: List[str] = [
-            'basicAuth'
-        ]
-
-        return self.api_client.param_serialize(
-            method='GET',
-            resource_path='/v3/keywords_data/bing/keywords_for_keywords/tasks_ready',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
     from dataforseo_client.models.keywords_data_bing_keywords_for_keywords_task_get_response_info import KeywordsDataBingKeywordsForKeywordsTaskGetResponseInfo
     @validate_call
     def bing_keywords_for_keywords_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -9514,7 +9042,7 @@ class KeywordsDataApi:
     @validate_call
     def bing_keywords_for_keywords_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -9553,7 +9081,7 @@ class KeywordsDataApi:
     @validate_call
     def bing_keywords_for_keywords_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -10176,167 +9704,11 @@ class KeywordsDataApi:
             _request_auth=_request_auth
         )
 
-    from dataforseo_client.models.keywords_data_bing_keyword_performance_tasks_ready_response_info import KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo
-    @validate_call
-    def bing_keyword_performance_tasks_ready(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo:
-
-        _param = self._bing_keyword_performance_tasks_ready_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-    @validate_call
-    def bing_keyword_performance_tasks_ready_with_http_info(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> 'ApiResponse[KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo]':
-
-        _param = self._bing_keyword_performance_tasks_ready_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-    @validate_call
-    def bing_keyword_performance_tasks_ready_without_preload_content(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-
-        _param = self._bing_keyword_performance_tasks_ready_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _bing_keyword_performance_tasks_ready_serialize(
-        self,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
-
-
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        _auth_settings: List[str] = [
-            'basicAuth'
-        ]
-
-        return self.api_client.param_serialize(
-            method='GET',
-            resource_path='/v3/keywords_data/bing/keyword_performance/tasks_ready',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
     from dataforseo_client.models.keywords_data_bing_keyword_performance_task_get_response_info import KeywordsDataBingKeywordPerformanceTaskGetResponseInfo
     @validate_call
     def bing_keyword_performance_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -10375,7 +9747,7 @@ class KeywordsDataApi:
     @validate_call
     def bing_keyword_performance_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -10414,7 +9786,7 @@ class KeywordsDataApi:
     @validate_call
     def bing_keyword_performance_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -11197,7 +10569,7 @@ class KeywordsDataApi:
     @validate_call
     def bing_search_volume_history_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -11236,7 +10608,7 @@ class KeywordsDataApi:
     @validate_call
     def bing_search_volume_history_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -11275,7 +10647,7 @@ class KeywordsDataApi:
     @validate_call
     def bing_search_volume_history_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],

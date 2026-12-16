@@ -15,9 +15,9 @@ class BusinessDataContactInfo(BaseModel):
     """
     BusinessDataContactInfo
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    value: Optional[StrictStr] = Field(default=None, description=r"*the value of the rating*")
-    source: Optional[StrictStr] = Field(default=None, description=r"*data source*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    value: Optional[str] = Field(default=None, description=r"*the value of the rating*")
+    source: Optional[str] = Field(default=None, description=r"*data source*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "value", 
@@ -30,6 +30,7 @@ class BusinessDataContactInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

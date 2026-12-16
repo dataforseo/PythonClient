@@ -15,14 +15,14 @@ class HotelInfoPriceOffer(BaseModel):
     """
     HotelInfoPriceOffer
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the hotel*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of the hotel*")
     price: Optional[StrictFloat] = Field(default=None, description=r"*price per night*")
-    currency: Optional[StrictStr] = Field(default=None, description=r"*price currency*. `USD` is applied by default, unless specified in the POST array")
-    url: Optional[StrictStr] = Field(default=None, description=r"url of the price offer. URL to the page of the website where price offer appears")
+    currency: Optional[str] = Field(default=None, description=r"*price currency*. `USD` is applied by default, unless specified in the POST array")
+    url: Optional[str] = Field(default=None, description=r"url of the price offer. URL to the page of the website where price offer appears")
     max_visitors: Optional[StrictInt] = Field(default=None, description=r"the maximal number of visitors. the maximum number of visitors for which the price offer is valid")
-    offer_images: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"price offer images. URLs of the images featured in the price offer")
-    free_cancellation_until: Optional[StrictStr] = Field(default=None, description=r"date until free cancellation is available. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. equals null if free cancellation is not available for the selected dates")
+    offer_images: Optional[List[Optional[str]]] = Field(default=None, description=r"price offer images. URLs of the images featured in the price offer")
+    free_cancellation_until: Optional[str] = Field(default=None, description=r"date until free cancellation is available. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. equals null if free cancellation is not available for the selected dates")
     __properties: ClassVar[List[str]] = [
         "type", 
         "title", 
@@ -40,6 +40,7 @@ class HotelInfoPriceOffer(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

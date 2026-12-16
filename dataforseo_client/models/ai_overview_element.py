@@ -17,9 +17,9 @@ class AiOverviewElement(BaseModel):
     """
     AiOverviewElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of a given link element*")
-    text: Optional[StrictStr] = Field(default=None, description=r"*content within the item*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of a given link element*")
+    text: Optional[str] = Field(default=None, description=r"*content within the item*")
     images: Optional[List[Optional[AiModeImagesElementInfo]]] = Field(default=None, description=r"*images of the element*")
     references: Optional[List[Optional[AiModeAiOverviewReferenceInfo]]] = Field(default=None, description=r"*references relevant to the element*. includes references to webpages that were used to generate the `ai_overview_element`")
     __properties: ClassVar[List[str]] = [
@@ -36,6 +36,7 @@ class AiOverviewElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

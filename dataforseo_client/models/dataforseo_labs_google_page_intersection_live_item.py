@@ -17,7 +17,7 @@ class DataforseoLabsGooglePageIntersectionLiveItem(BaseModel):
     """
     DataforseoLabsGooglePageIntersectionLiveItem
     """ # noqa: E501
-    se_type: Optional[StrictStr] = Field(default=None, description=r"search engine type")
+    se_type: Optional[str] = Field(default=None, description=r"search engine type")
     keyword_data: Optional[KeywordDataInfo] = Field(default=None, description=r"keyword data for the returned keyword")
     intersection_result: Optional[Dict[str, Optional[BaseDataforseoLabsApiElementItem]]] = Field(default=None, description=r"contains data on the SERP elements found for the returned keyworddata will be provided in separate arrays for each URL you specified in the pages object when setting a task;depending on the number of specified URLs, it can contain from 1 to 20 arrays named respectively")
     __properties: ClassVar[List[str]] = [
@@ -32,6 +32,7 @@ class DataforseoLabsGooglePageIntersectionLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

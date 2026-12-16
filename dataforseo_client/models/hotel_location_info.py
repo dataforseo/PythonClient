@@ -16,9 +16,9 @@ class HotelLocationInfo(BaseModel):
     """
     HotelLocationInfo
     """ # noqa: E501
-    neighborhood: Optional[StrictStr] = Field(default=None, description=r"*name of the neighborhood where the hotel is located*")
-    neighborhood_description: Optional[StrictStr] = Field(default=None, description=r"*description of the neighborhood where the hotel is located*")
-    maps_url: Optional[StrictStr] = Field(default=None, description=r"*url to the location of the hotel in google maps*")
+    neighborhood: Optional[str] = Field(default=None, description=r"*name of the neighborhood where the hotel is located*")
+    neighborhood_description: Optional[str] = Field(default=None, description=r"*description of the neighborhood where the hotel is located*")
+    maps_url: Optional[str] = Field(default=None, description=r"*url to the location of the hotel in google maps*")
     overall_score: Optional[StrictFloat] = Field(default=None, description=r"*overall score of the hotel location*. indicates the overall score of the hotel's location in the range from 1 to 5;. calculated based on data from the hotel's proximity to nearby things to do and restaurants, transportation, and airports;. note that the criteria are not weighted equally in the overall score")
     score_by_categories: Optional[Dict[str, Optional[StrictFloat]]] = Field(default=None, description=r"*category scores of the hotel location*. the scores of the hotel's location tied to the categories that indicate the proximity to nearby things to do, restaurants, transportation, and airports;")
     latitude: Optional[StrictFloat] = Field(default=None, description=r"*hotel latitude*. latitude coordinates of the hotel's location. example:. `39.4806397`")
@@ -41,6 +41,7 @@ class HotelLocationInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

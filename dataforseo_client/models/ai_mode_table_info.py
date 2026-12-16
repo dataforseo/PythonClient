@@ -15,8 +15,8 @@ class AiModeTableInfo(BaseModel):
     """
     AiModeTableInfo
     """ # noqa: E501
-    table_header: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*content in the header of the table*")
-    table_content: Optional[List[Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"*array of contents of the table present in the element*. each array represents the table row")
+    table_header: Optional[List[Optional[str]]] = Field(default=None, description=r"*content in the header of the table*")
+    table_content: Optional[List[Optional[List[Optional[str]]]]] = Field(default=None, description=r"*array of contents of the table present in the element*. each array represents the table row")
     __properties: ClassVar[List[str]] = [
         "table_header", 
         "table_content", 
@@ -28,6 +28,7 @@ class AiModeTableInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

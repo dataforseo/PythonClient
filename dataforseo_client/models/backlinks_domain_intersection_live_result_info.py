@@ -16,7 +16,7 @@ class BacklinksDomainIntersectionLiveResultInfo(BaseModel):
     """
     BacklinksDomainIntersectionLiveResultInfo
     """ # noqa: E501
-    targets: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"*target domains, subdomains or webpages in a POST array*")
+    targets: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"*target domains, subdomains or webpages in a POST array*")
     total_count: Optional[StrictInt] = Field(default=None, description=r"*total amount of results relevant to your request*")
     items_count: Optional[StrictInt] = Field(default=None, description=r"*the number of results returned in the `items` array*")
     items: Optional[List[Optional[BacklinksDomainIntersectionLiveItem]]] = Field(default=None, description=r"*contains domain that link to all `targets` from the POST array*")
@@ -33,6 +33,7 @@ class BacklinksDomainIntersectionLiveResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

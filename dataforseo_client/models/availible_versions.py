@@ -15,7 +15,7 @@ class AvailibleVersions(BaseModel):
     """
     AvailibleVersions
     """ # noqa: E501
-    version: Optional[StrictStr] = Field(default=None, description=r"*lighthouse version*")
+    version: Optional[str] = Field(default=None, description=r"*lighthouse version*")
     default: Optional[StrictBool] = Field(default=None, description=r"*the version is used by default*. if `false`, the version is not used by default and should be specified in the corresponding field of the POST request if necessary")
     __properties: ClassVar[List[str]] = [
         "version", 
@@ -28,6 +28,7 @@ class AvailibleVersions(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

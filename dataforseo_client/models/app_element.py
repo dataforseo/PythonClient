@@ -16,10 +16,10 @@ class AppElement(BaseModel):
     """
     AppElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of a given link element*")
-    description: Optional[StrictStr] = Field(default=None, description=r"*link description*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*source URL*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of a given link element*")
+    description: Optional[str] = Field(default=None, description=r"*link description*")
+    url: Optional[str] = Field(default=None, description=r"*source URL*")
     price: Optional[PriceInfo] = Field(default=None, description=r"*price indicated in the element*")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -35,6 +35,7 @@ class AppElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

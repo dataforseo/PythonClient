@@ -15,9 +15,9 @@ class GoogleFlightsElement(BaseModel):
     """
     GoogleFlightsElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    description: Optional[StrictStr] = Field(default=None, description=r"*link description*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*source URL*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    description: Optional[str] = Field(default=None, description=r"*link description*")
+    url: Optional[str] = Field(default=None, description=r"*source URL*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "description", 
@@ -30,6 +30,7 @@ class GoogleFlightsElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

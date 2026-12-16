@@ -17,17 +17,17 @@ class HotelsPackElement(BaseModel):
     """
     HotelsPackElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     price: Optional[PriceInfo] = Field(default=None, description=r"*price indicated in the element*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of a given link element*")
-    description: Optional[StrictStr] = Field(default=None, description=r"*link description*")
-    hotel_identifier: Optional[StrictStr] = Field(default=None, description=r"*unique hotel identifier*. unique hotel identifier assigned by Google;. example: `'CgoIjaeSlI6CnNpVEAE'`")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain where a link points*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*source URL*")
+    title: Optional[str] = Field(default=None, description=r"*title of a given link element*")
+    description: Optional[str] = Field(default=None, description=r"*link description*")
+    hotel_identifier: Optional[str] = Field(default=None, description=r"*unique hotel identifier*. unique hotel identifier assigned by Google;. example: `'CgoIjaeSlI6CnNpVEAE'`")
+    domain: Optional[str] = Field(default=None, description=r"*domain where a link points*")
+    url: Optional[str] = Field(default=None, description=r"*source URL*")
     is_paid: Optional[StrictBool] = Field(default=None, description=r"*indicates whether the element is an ad*")
     rating: Optional[RatingInfo] = Field(default=None, description=r"*the item's rating*. the popularity rate based on reviews and displayed in SERP;. if there is none, equals `null`")
-    group_title: Optional[StrictStr] = Field(default=None, description=r"*title of the hotel listing's group*")
-    group_source: Optional[StrictStr] = Field(default=None, description=r"*domain or brand name of the hotel listing's group*")
+    group_title: Optional[str] = Field(default=None, description=r"*title of the hotel listing's group*")
+    group_source: Optional[str] = Field(default=None, description=r"*domain or brand name of the hotel listing's group*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "price", 
@@ -48,6 +48,7 @@ class HotelsPackElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

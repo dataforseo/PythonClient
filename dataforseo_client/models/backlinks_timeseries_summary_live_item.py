@@ -15,8 +15,8 @@ class BacklinksTimeseriesSummaryLiveItem(BaseModel):
     """
     BacklinksTimeseriesSummaryLiveItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    date: Optional[StrictStr] = Field(default=None, description=r"*date and time when the data for the target was stored*. in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'. example:. `2019-11-15 12:57:46 +00:00`")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    date: Optional[str] = Field(default=None, description=r"*date and time when the data for the target was stored*. in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'. example:. `2019-11-15 12:57:46 +00:00`")
     rank: Optional[StrictInt] = Field(default=None, description=r"*`target` rank for the given `date`*. learn more about the metric and how it is calculated in [this help center article](https://dataforseo.com/help-center/what_is_rank_in_backlinks_api)")
     backlinks: Optional[StrictInt] = Field(default=None, description=r"*number of backlinks for the given `date`*")
     backlinks_nofollow: Optional[StrictInt] = Field(default=None, description=r"*number of nofollow backlinks for the given `date`*")
@@ -50,6 +50,7 @@ class BacklinksTimeseriesSummaryLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

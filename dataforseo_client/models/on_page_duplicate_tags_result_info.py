@@ -17,7 +17,7 @@ class OnPageDuplicateTagsResultInfo(BaseModel):
     """
     OnPageDuplicateTagsResultInfo
     """ # noqa: E501
-    crawl_progress: Optional[StrictStr] = Field(default=None, description=r"*status of the crawling session*. possible values: `in_progress`, `finished`")
+    crawl_progress: Optional[str] = Field(default=None, description=r"*status of the crawling session*. possible values: `in_progress`, `finished`")
     crawl_status: Optional[CrawlStatusInfo] = Field(default=None, description=r"*details of the crawling session*")
     total_pages_count: Optional[StrictInt] = Field(default=None, description=r"*total number of pages with duplicate tags*. displays the total number of pages with duplicate tags of the target website")
     pages_count: Optional[StrictInt] = Field(default=None, description=r"*number of pages with duplicate tags in the response*. displays the number of pages with duplicate tags returned in the response")
@@ -38,6 +38,7 @@ class OnPageDuplicateTagsResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

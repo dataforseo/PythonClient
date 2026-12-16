@@ -15,12 +15,12 @@ class AddressInfo(BaseModel):
     """
     AddressInfo
     """ # noqa: E501
-    borough: Optional[StrictStr] = Field(default=None, description=r"*administrative unit or district the local establishment belongs to*")
-    address: Optional[StrictStr] = Field(default=None, description=r"*street address of the local establishment*")
-    city: Optional[StrictStr] = Field(default=None, description=r"*name of the city where the local establishment is located*")
-    zip: Optional[StrictStr] = Field(default=None, description=r"*ZIP code of the local establishment*")
-    region: Optional[StrictStr] = Field(default=None, description=r"*DMA region the local establishment belongs to*")
-    country_code: Optional[StrictStr] = Field(default=None, description=r"*ISO country code of the local establishment*")
+    borough: Optional[str] = Field(default=None, description=r"*administrative unit or district the local establishment belongs to*")
+    address: Optional[str] = Field(default=None, description=r"*street address of the local establishment*")
+    city: Optional[str] = Field(default=None, description=r"*name of the city where the local establishment is located*")
+    zip: Optional[str] = Field(default=None, description=r"*ZIP code of the local establishment*")
+    region: Optional[str] = Field(default=None, description=r"*DMA region the local establishment belongs to*")
+    country_code: Optional[str] = Field(default=None, description=r"*ISO country code of the local establishment*")
     __properties: ClassVar[List[str]] = [
         "borough", 
         "address", 
@@ -36,6 +36,7 @@ class AddressInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -19,20 +19,20 @@ class KnowledgeGraphAiOverviewItemSerpElementItem(BaseSerpApiElementItem):
     """
     KnowledgeGraphAiOverviewItemSerpElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    page: Optional[StrictInt] = Field(default=None, description=r"*search results page number*. indicates the number of the SERP page on which the element is located")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
+    xpath: Optional[str] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
     rectangle: Optional[AiModeRectangleInfo] = Field(default=None, description=r"*rectangle parameters*. contains cartesian coordinates and pixel dimensions of the result's snippet in SERP. equals `null` if `calculate_rectangles` in the POST request is not set to `true`")
+    page: Optional[StrictInt] = Field(default=None, description=r"*search results page number*. indicates the number of the SERP page on which the element is located")
     asynchronous_ai_overview: Optional[StrictBool] = Field(default=None, description=r"*indicates whether the element is loaded asynchronously*. if `true`, the `ai_overview` element is loaded asynchronously;. if `false`, the `ai_overview` element is loaded from cache")
     items: Optional[List[Optional[BaseSerpApiAiOverviewElementItem]]] = Field(default=None, description=r"*contains arrays of elements available in the list*")
     references: Optional[List[Optional[AiModeAiOverviewReferenceInfo]]] = Field(default=None, description=r"*references relevant to the element*. includes references to webpages that were used to generate the `ai_overview_element`")
     __properties: ClassVar[List[str]] = [
         "type", 
-        "page", 
         "position", 
         "xpath", 
         "rectangle", 
+        "page", 
         "asynchronous_ai_overview", 
         "items", 
         "references", 
@@ -44,6 +44,7 @@ class KnowledgeGraphAiOverviewItemSerpElementItem(BaseSerpApiElementItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:
@@ -63,10 +64,10 @@ class KnowledgeGraphAiOverviewItemSerpElementItem(BaseSerpApiElementItem):
         _dict = {}
 
         _dict['type'] = self.type
-        _dict['page'] = self.page
         _dict['position'] = self.position
         _dict['xpath'] = self.xpath
         _dict['rectangle'] = self.rectangle.to_dict() if self.rectangle else None
+        _dict['page'] = self.page
         _dict['asynchronous_ai_overview'] = self.asynchronous_ai_overview
         items_items = []
         if self.items:
@@ -93,10 +94,10 @@ class KnowledgeGraphAiOverviewItemSerpElementItem(BaseSerpApiElementItem):
 
         _obj = cls.model_validate({
             "type": obj.get("type"),
-            "page": obj.get("page"),
             "position": obj.get("position"),
             "xpath": obj.get("xpath"),
             "rectangle": AiModeRectangleInfo.from_dict(obj["rectangle"]) if obj.get("rectangle") is not None else None,
+            "page": obj.get("page"),
             "asynchronous_ai_overview": obj.get("asynchronous_ai_overview"),
             "items": [BaseSerpApiAiOverviewElementItem.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None,
             "references": [AiModeAiOverviewReferenceInfo.from_dict(_item) for _item in obj["references"]] if obj.get("references") is not None else None,

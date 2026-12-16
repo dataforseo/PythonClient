@@ -63,8 +63,8 @@ with dfs_api_provider.ApiClient(configuration) as api_client:
     keywords_data_api = KeywordsDataApi(api_client)
 
     response = keywords_data_api.google_trends_explore_task_post([KeywordsDataGoogleTrendsExploreTaskPostRequestInfo(
-        date_from="2026-08-22",
-        date_to="2026-10-22",
+        date_from="2026-09-16",
+        date_to="2026-11-16",
         type="youtube",
         category_code=3,
         keywords=[
@@ -100,7 +100,7 @@ with dfs_api_provider.ApiClient(configuration) as api_client:
             "cheap laptops for sale",
             "purchase laptop",
         ],
-        date_from="2026-08-22",
+        date_from="2026-09-16",
         search_partners=True,
     )]
     )
@@ -156,8 +156,8 @@ with dfs_api_provider.ApiClient(configuration) as api_client:
 
     response = keywords_data_api.google_trends_explore_live([KeywordsDataGoogleTrendsExploreLiveRequestInfo(
         location_name="United States",
-        date_from="2026-08-22",
-        date_to="2026-10-22",
+        date_from="2026-09-16",
+        date_to="2026-11-16",
         type="youtube",
         category_code=3,
         keywords=[
@@ -263,7 +263,6 @@ All methods of `KeywordsDataApi`. Request and response model names are derived f
 | `google_ads_keywords_for_keywords_task_get` | GET | `/v3/keywords_data/google_ads/keywords_for_keywords/task_get/{id}` |
 | `google_ads_keywords_for_keywords_live` | POST | `/v3/keywords_data/google_ads/keywords_for_keywords/live` |
 | `google_ads_ad_traffic_by_keywords_task_post` | POST | `/v3/keywords_data/google_ads/ad_traffic_by_keywords/task_post` |
-| `google_ads_ad_traffic_by_keywords_tasks_ready` | GET | `/v3/keywords_data/google_ads/ad_traffic_by_keywords/tasks_ready` |
 | `google_ads_ad_traffic_by_keywords_task_get` | GET | `/v3/keywords_data/google_ads/ad_traffic_by_keywords/task_get/{id}` |
 | `google_ads_ad_traffic_by_keywords_live` | POST | `/v3/keywords_data/google_ads/ad_traffic_by_keywords/live` |
 | `google_trends_locations` | GET | `/v3/keywords_data/google_trends/locations` |
@@ -283,7 +282,7 @@ All methods of `KeywordsDataApi`. Request and response model names are derived f
 | `keywords_data_bing_locations` | GET | `/v3/keywords_data/bing/locations` |
 | `keywords_data_bing_languages` | GET | `/v3/keywords_data/bing/languages` |
 | `bing_search_volume_task_post` | POST | `/v3/keywords_data/bing/search_volume/task_post` |
-| `bing_search_volume_tasks_ready` | GET | `/v3/keywords_data/bing/search_volume/tasks_ready` |
+| `bing_keyword_performance_tasks_ready` | GET | `/v3/keywords_data/bing/keyword_performance/tasks_ready` |
 | `bing_search_volume_task_get` | GET | `/v3/keywords_data/bing/search_volume/task_get/{id}` |
 | `bing_search_volume_live` | POST | `/v3/keywords_data/bing/search_volume/live` |
 | `bing_audience_estimation_job_functions` | GET | `/v3/keywords_data/bing/audience_estimation/job_functions` |
@@ -293,16 +292,13 @@ All methods of `KeywordsDataApi`. Request and response model names are derived f
 | `bing_audience_estimation_task_get` | GET | `/v3/keywords_data/bing/audience_estimation/task_get/{id}` |
 | `bing_audience_estimation_live` | POST | `/v3/keywords_data/bing/audience_estimation/live` |
 | `bing_keywords_for_site_task_post` | POST | `/v3/keywords_data/bing/keywords_for_site/task_post` |
-| `bing_keywords_for_site_tasks_ready` | GET | `/v3/keywords_data/bing/keywords_for_site/tasks_ready` |
 | `bing_keywords_for_site_task_get` | GET | `/v3/keywords_data/bing/keywords_for_site/task_get/{id}` |
 | `bing_keywords_for_site_live` | POST | `/v3/keywords_data/bing/keywords_for_site/live` |
 | `bing_keywords_for_keywords_task_post` | POST | `/v3/keywords_data/bing/keywords_for_keywords/task_post` |
-| `bing_keywords_for_keywords_tasks_ready` | GET | `/v3/keywords_data/bing/keywords_for_keywords/tasks_ready` |
 | `bing_keywords_for_keywords_task_get` | GET | `/v3/keywords_data/bing/keywords_for_keywords/task_get/{id}` |
 | `bing_keywords_for_keywords_live` | POST | `/v3/keywords_data/bing/keywords_for_keywords/live` |
 | `bing_keyword_performance_locations_and_languages` | GET | `/v3/keywords_data/bing/keyword_performance/locations_and_languages` |
 | `bing_keyword_performance_task_post` | POST | `/v3/keywords_data/bing/keyword_performance/task_post` |
-| `bing_keyword_performance_tasks_ready` | GET | `/v3/keywords_data/bing/keyword_performance/tasks_ready` |
 | `bing_keyword_performance_task_get` | GET | `/v3/keywords_data/bing/keyword_performance/task_get/{id}` |
 | `bing_keyword_performance_live` | POST | `/v3/keywords_data/bing/keyword_performance/live` |
 | `bing_search_volume_history_locations_and_languages` | GET | `/v3/keywords_data/bing/search_volume_history/locations_and_languages` |

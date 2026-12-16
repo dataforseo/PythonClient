@@ -16,8 +16,8 @@ class BacklinksHistoryLiveItem(BaseModel):
     """
     BacklinksHistoryLiveItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    date: Optional[StrictStr] = Field(default=None, description=r"*date and time when the data for the target was stored*. in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'. example:. `2019-11-15 12:57:46 +00:00`")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    date: Optional[str] = Field(default=None, description=r"*date and time when the data for the target was stored*. in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'. example:. `2019-11-15 12:57:46 +00:00`")
     rank: Optional[StrictInt] = Field(default=None, description=r"*domain rank on the given `date`*. learn more about the metric and how it is calculated in [this help center article](https://dataforseo.com/help-center/what_is_rank_in_backlinks_api)")
     backlinks: Optional[StrictInt] = Field(default=None, description=r"*number of backlinks*")
     new_backlinks: Optional[StrictInt] = Field(default=None, description=r"*number of new backlinks for the `target`*. data is provided based in a comparison with the previous period. **Note:** this data is available from May 2021;. if the date range specified in the POST request precedes May 2021, the field will equal `0`")
@@ -81,6 +81,7 @@ class BacklinksHistoryLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

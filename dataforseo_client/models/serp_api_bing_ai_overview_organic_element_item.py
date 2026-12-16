@@ -17,15 +17,15 @@ class SerpApiBingAiOverviewOrganicElementItem(BaseSerpApiBingAiOverviewElementIt
     """
     SerpApiBingAiOverviewOrganicElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the link*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*relevant URL*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain in SERP*")
-    snippet: Optional[StrictStr] = Field(default=None, description=r"*text snippet from the organic result*")
-    breadcrumb: Optional[StrictStr] = Field(default=None, description=r"*breadcrumb in SERP*")
-    website_name: Optional[StrictStr] = Field(default=None, description=r"*website name in SERP*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of the link*")
+    url: Optional[str] = Field(default=None, description=r"*relevant URL*")
+    domain: Optional[str] = Field(default=None, description=r"*domain in SERP*")
+    snippet: Optional[str] = Field(default=None, description=r"*text snippet from the organic result*")
+    breadcrumb: Optional[str] = Field(default=None, description=r"*breadcrumb in SERP*")
+    website_name: Optional[str] = Field(default=None, description=r"*website name in SERP*")
     links: Optional[List[Optional[LinkElement]]] = Field(default=None, description=r"*links featured in the faq_box_element*")
-    highlighted: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*words highlighted in bold within the results `description`*")
+    highlighted: Optional[List[Optional[str]]] = Field(default=None, description=r"*words highlighted in bold within the results `description`*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "title", 
@@ -44,6 +44,7 @@ class SerpApiBingAiOverviewOrganicElementItem(BaseSerpApiBingAiOverviewElementIt
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -15,8 +15,8 @@ class ReviewHighlights(BaseModel):
     """
     ReviewHighlights
     """ # noqa: E501
-    feature: Optional[StrictStr] = Field(default=None, description=r"*reviewed feature*")
-    assessment: Optional[StrictStr] = Field(default=None, description=r"*feature assessment*")
+    feature: Optional[str] = Field(default=None, description=r"*reviewed feature*")
+    assessment: Optional[str] = Field(default=None, description=r"*feature assessment*")
     __properties: ClassVar[List[str]] = [
         "feature", 
         "assessment", 
@@ -28,6 +28,7 @@ class ReviewHighlights(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

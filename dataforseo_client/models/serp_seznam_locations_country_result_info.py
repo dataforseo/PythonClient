@@ -16,10 +16,10 @@ class SerpSeznamLocationsCountryResultInfo(BaseModel):
     SerpSeznamLocationsCountryResultInfo
     """ # noqa: E501
     location_code: Optional[StrictInt] = Field(default=None, description=r"*location code*")
-    location_name: Optional[StrictStr] = Field(default=None, description=r"*full name of the location*")
+    location_name: Optional[str] = Field(default=None, description=r"*full name of the location*")
     location_code_parent: Optional[StrictInt] = Field(default=None, description=r"*the code of the superordinate location*. only `City` `location_type` is supported for all countries except China (where `Country` is also supported);. don't match locations by `location_code_parent` because the results for `Region` and `Country`-level results for most countries are not supported by Baidu SERP API")
-    country_iso_code: Optional[StrictStr] = Field(default=None, description=r"*ISO country code of the location*")
-    location_type: Optional[StrictStr] = Field(default=None, description=r"*location type*")
+    country_iso_code: Optional[str] = Field(default=None, description=r"*ISO country code of the location*")
+    location_type: Optional[str] = Field(default=None, description=r"*location type*")
     __properties: ClassVar[List[str]] = [
         "location_code", 
         "location_name", 
@@ -34,6 +34,7 @@ class SerpSeznamLocationsCountryResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

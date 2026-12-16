@@ -15,7 +15,7 @@ class ContentAnalysisAvailableFiltersResultInfo(BaseModel):
     """
     ContentAnalysisAvailableFiltersResultInfo
     """ # noqa: E501
-    search: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
+    search: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "search", 
         ]
@@ -26,6 +26,7 @@ class ContentAnalysisAvailableFiltersResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

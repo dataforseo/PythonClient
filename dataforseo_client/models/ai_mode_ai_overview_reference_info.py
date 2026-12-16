@@ -15,13 +15,13 @@ class AiModeAiOverviewReferenceInfo(BaseModel):
     """
     AiModeAiOverviewReferenceInfo
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
-    source: Optional[StrictStr] = Field(default=None, description=r"*reference source name or title*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain name of the reference*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*link URL*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*link anchor text*")
-    text: Optional[StrictStr] = Field(default=None, description=r"*text of the component*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
+    source: Optional[str] = Field(default=None, description=r"*reference source name or title*")
+    domain: Optional[str] = Field(default=None, description=r"*domain name of the reference*")
+    url: Optional[str] = Field(default=None, description=r"*link URL*")
+    title: Optional[str] = Field(default=None, description=r"*link anchor text*")
+    text: Optional[str] = Field(default=None, description=r"*text of the component*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "position", 
@@ -38,6 +38,7 @@ class AiModeAiOverviewReferenceInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -17,15 +17,15 @@ class MerchantGoogleProductsTaskGetAdvancedResultInfo(BaseModel):
     """
     MerchantGoogleProductsTaskGetAdvancedResultInfo
     """ # noqa: E501
-    keyword: Optional[StrictStr] = Field(default=None, description=r"*keyword received in a POST array*. **keyword is returned with decoded %## (plus character '+' will be decoded to a space character)**")
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    se_domain: Optional[StrictStr] = Field(default=None, description=r"*search engine domain in a POST array*")
+    keyword: Optional[str] = Field(default=None, description=r"*keyword received in a POST array*. **keyword is returned with decoded %## (plus character '+' will be decoded to a space character)**")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    se_domain: Optional[str] = Field(default=None, description=r"*search engine domain in a POST array*")
     location_code: Optional[StrictInt] = Field(default=None, description=r"*location code in a POST array*")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"*language code in a POST array*")
-    check_url: Optional[StrictStr] = Field(default=None, description=r"*direct URL to Google Shopping results*. you can use it to make sure that we provided accurate results")
-    datetime: Optional[StrictStr] = Field(default=None, description=r"*date and time when the result was received*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. `2019-11-15 12:57:46 +00:00`")
+    language_code: Optional[str] = Field(default=None, description=r"*language code in a POST array*")
+    check_url: Optional[str] = Field(default=None, description=r"*direct URL to Google Shopping results*. you can use it to make sure that we provided accurate results")
+    datetime: Optional[str] = Field(default=None, description=r"*date and time when the result was received*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. `2019-11-15 12:57:46 +00:00`")
     spell: Optional[SpellInfo] = Field(default=None, description=r"*autocorrection of the search engine*. if the search engine provided results for a keyword that was corrected, we will specify the keyword corrected by the search engine and the type of autocorrection")
-    item_types: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*types of search results found in Google Shopping SERP*. contains types of all search results (`items`) found in the returned SERP. possible item types:. `google_shopping_sponsored_carousel`, `google_shopping_paid`, `google_shopping_serp`, `google_shopping_carousel`, `related_searches`")
+    item_types: Optional[List[Optional[str]]] = Field(default=None, description=r"*types of search results found in Google Shopping SERP*. contains types of all search results (`items`) found in the returned SERP. possible item types:. `google_shopping_sponsored_carousel`, `google_shopping_paid`, `google_shopping_serp`, `google_shopping_carousel`, `related_searches`")
     items_count: Optional[StrictInt] = Field(default=None, description=r"*the number of results returned in the **`items`** array*")
     items: Optional[List[Optional[BaseMerchantGoogleShoppingProductsElementItem]]] = Field(default=None, description=r"*additional items present in the element*. contains a list of related keywords;. if there are none, equals `null`")
     __properties: ClassVar[List[str]] = [
@@ -48,6 +48,7 @@ class MerchantGoogleProductsTaskGetAdvancedResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

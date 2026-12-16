@@ -16,14 +16,14 @@ class AiModeAiOverviewPaidElementInfo(BaseModel):
     """
     AiModeAiOverviewPaidElementInfo
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the element in SERP*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*reference page URL*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain name of the reference*")
-    ad_aclk: Optional[StrictStr] = Field(default=None, description=r"*unique ad click referral parameter*. using this parameter you can get a URL of the advertisement in [Google Shopping Sellers Ad URL](https://docs.dataforseo.com/v3/merchant/google/sellers/ad_url/)")
-    website_name: Optional[StrictStr] = Field(default=None, description=r"*displayed name of the advertiser's website*")
-    breadcrumb: Optional[StrictStr] = Field(default=None, description=r"*breadcrumb path displayed in the ad*")
-    snippet: Optional[StrictStr] = Field(default=None, description=r"*description text of the ad*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of the element in SERP*")
+    url: Optional[str] = Field(default=None, description=r"*reference page URL*")
+    domain: Optional[str] = Field(default=None, description=r"*domain name of the reference*")
+    ad_aclk: Optional[str] = Field(default=None, description=r"*unique ad click referral parameter*. using this parameter you can get a URL of the advertisement in [Google Shopping Sellers Ad URL](https://docs.dataforseo.com/v3/merchant/google/sellers/ad_url/)")
+    website_name: Optional[str] = Field(default=None, description=r"*displayed name of the advertiser's website*")
+    breadcrumb: Optional[str] = Field(default=None, description=r"*breadcrumb path displayed in the ad*")
+    snippet: Optional[str] = Field(default=None, description=r"*description text of the ad*")
     images: Optional[List[Optional[AiModeImagesElementInfo]]] = Field(default=None, description=r"*images present in the ad*. if there are none, equals `null`")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -43,6 +43,7 @@ class AiModeAiOverviewPaidElementInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

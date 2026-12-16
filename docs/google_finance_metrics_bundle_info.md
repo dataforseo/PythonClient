@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**type** | **StrictStr** | type of element |[optional]|
-**timestamp** | **StrictStr** | <em>date and time of the value readout</em><br>in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'<br>example:<br><code class='long-string'>2025-02-10 09:40:00 +00:00</code> |[optional]|
+**type** | **str** | type of element |[optional]|
+**timestamp** | **str** | <em>date and time of the value readout</em><br>in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'<br>example:<br><code class='long-string'>2025-02-10 09:40:00 +00:00</code> |[optional]|
 **revenue** | **StrictFloat** | <em>revenue value</em> |[optional]|
 **revenue_delta** | **StrictFloat** | <em>change in revenue</em> |[optional]|
 **operating_expense** | **StrictFloat** | <em>operating expense value</em> |[optional]|

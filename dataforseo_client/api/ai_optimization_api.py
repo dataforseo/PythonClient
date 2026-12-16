@@ -265,7 +265,7 @@ class AiOptimizationApi:
     @validate_call
     def chat_gpt_llm_scraper_locations_country(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -304,7 +304,7 @@ class AiOptimizationApi:
     @validate_call
     def chat_gpt_llm_scraper_locations_country_with_http_info(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -343,7 +343,7 @@ class AiOptimizationApi:
     @validate_call
     def chat_gpt_llm_scraper_locations_country_without_preload_content(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -934,7 +934,7 @@ class AiOptimizationApi:
     @validate_call
     def chat_gpt_llm_scraper_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -973,7 +973,7 @@ class AiOptimizationApi:
     @validate_call
     def chat_gpt_llm_scraper_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1012,7 +1012,7 @@ class AiOptimizationApi:
     @validate_call
     def chat_gpt_llm_scraper_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1099,7 +1099,7 @@ class AiOptimizationApi:
     @validate_call
     def chat_gpt_llm_scraper_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1138,7 +1138,7 @@ class AiOptimizationApi:
     @validate_call
     def chat_gpt_llm_scraper_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1177,7 +1177,7 @@ class AiOptimizationApi:
     @validate_call
     def chat_gpt_llm_scraper_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2344,7 +2344,7 @@ class AiOptimizationApi:
     @validate_call
     def chat_gpt_llm_responses_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2383,7 +2383,7 @@ class AiOptimizationApi:
     @validate_call
     def chat_gpt_llm_responses_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2422,7 +2422,7 @@ class AiOptimizationApi:
     @validate_call
     def chat_gpt_llm_responses_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3205,7 +3205,7 @@ class AiOptimizationApi:
     @validate_call
     def claude_llm_responses_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3244,7 +3244,7 @@ class AiOptimizationApi:
     @validate_call
     def claude_llm_responses_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3283,7 +3283,7 @@ class AiOptimizationApi:
     @validate_call
     def claude_llm_responses_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3874,7 +3874,7 @@ class AiOptimizationApi:
     @validate_call
     def gemini_llm_responses_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3913,7 +3913,7 @@ class AiOptimizationApi:
     @validate_call
     def gemini_llm_responses_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3952,7 +3952,7 @@ class AiOptimizationApi:
     @validate_call
     def gemini_llm_responses_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5239,7 +5239,7 @@ class AiOptimizationApi:
     @validate_call
     def gemini_llm_scraper_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5278,7 +5278,7 @@ class AiOptimizationApi:
     @validate_call
     def gemini_llm_scraper_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5317,7 +5317,7 @@ class AiOptimizationApi:
     @validate_call
     def gemini_llm_scraper_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5404,7 +5404,7 @@ class AiOptimizationApi:
     @validate_call
     def gemini_llm_scraper_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5443,7 +5443,7 @@ class AiOptimizationApi:
     @validate_call
     def gemini_llm_scraper_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5482,7 +5482,7 @@ class AiOptimizationApi:
     @validate_call
     def gemini_llm_scraper_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],

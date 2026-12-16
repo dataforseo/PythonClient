@@ -16,14 +16,14 @@ class CoursesElement(BaseModel):
     """
     CoursesElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"title of the row")
-    url: Optional[StrictStr] = Field(default=None, description=r"URL of element")
-    domain: Optional[StrictStr] = Field(default=None, description=r"domain where a link points")
-    source: Optional[StrictStr] = Field(default=None, description=r"source of the element. indicates the source of information included in the top_stories_element")
-    description: Optional[StrictStr] = Field(default=None, description=r"description of the results element in SERP")
-    date: Optional[StrictStr] = Field(default=None, description=r"the date when the page source of the element was published")
-    image_url: Optional[StrictStr] = Field(default=None, description=r"URL of the image")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"title of the row")
+    url: Optional[str] = Field(default=None, description=r"URL of element")
+    domain: Optional[str] = Field(default=None, description=r"domain where a link points")
+    source: Optional[str] = Field(default=None, description=r"source of the element. indicates the source of information included in the top_stories_element")
+    description: Optional[str] = Field(default=None, description=r"description of the results element in SERP")
+    date: Optional[str] = Field(default=None, description=r"the date when the page source of the element was published")
+    image_url: Optional[str] = Field(default=None, description=r"URL of the image")
     rating: Optional[RatingInfo] = Field(default=None, description=r"the element’s rating . the popularity rate based on reviews and displayed in SERP")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -43,6 +43,7 @@ class CoursesElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

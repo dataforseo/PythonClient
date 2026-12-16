@@ -26,8 +26,8 @@ class BaseSerpApiAiModeAiOverviewElementItem(BaseModel):
     """
     BaseSerpApiAiModeAiOverviewElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
     __properties: ClassVar[List[str]] = [
         "type", 
         "position", 
@@ -49,6 +49,7 @@ class BaseSerpApiAiModeAiOverviewElementItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -15,11 +15,11 @@ class FindResultsOnElement(BaseModel):
     """
     FindResultsOnElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of a given link element*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain where a link points*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*source URL*")
-    source: Optional[StrictStr] = Field(default=None, description=r"*reference source name or title*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of a given link element*")
+    domain: Optional[str] = Field(default=None, description=r"*domain where a link points*")
+    url: Optional[str] = Field(default=None, description=r"*source URL*")
+    source: Optional[str] = Field(default=None, description=r"*reference source name or title*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "title", 
@@ -34,6 +34,7 @@ class FindResultsOnElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

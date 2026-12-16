@@ -5,5 +5,5 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**feature** | **StrictStr** | <em>reviewed feature</em> |[optional]|
-**assessment** | **StrictStr** | <em>feature assessment</em> |[optional]|
+**feature** | **str** | <em>reviewed feature</em> |[optional]|
+**assessment** | **str** | <em>feature assessment</em> |[optional]|

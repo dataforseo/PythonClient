@@ -16,7 +16,7 @@ class RowCellInfo(BaseModel):
     """
     RowCellInfo
     """ # noqa: E501
-    text: Optional[StrictStr] = Field(default=None, description=r"content of the row cells of the header")
+    text: Optional[str] = Field(default=None, description=r"content of the row cells of the header")
     urls: Optional[List[Optional[ContentUrlInfo]]] = Field(default=None, description=r"contains other URLs and anchors found in the content element")
     is_header: Optional[StrictBool] = Field(default=None, description=r"content of the row cells of the header")
     __properties: ClassVar[List[str]] = [
@@ -31,6 +31,7 @@ class RowCellInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

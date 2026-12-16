@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**name** | **StrictStr** |  |[optional]|
-**avatar** | **StrictStr** |  |[optional]|
-**url** | **StrictStr** | <em>relevant url</em> |[optional]|
+**name** | **str** |  |[optional]|
+**avatar** | **str** |  |[optional]|
+**url** | **str** | <em>relevant url</em> |[optional]|
 **reviews_count** | **StrictInt** |  |[optional]|
-**locations** | **StrictStr** |  |[optional]|
+**locations** | **str** |  |[optional]|

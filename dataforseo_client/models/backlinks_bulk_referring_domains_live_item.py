@@ -15,7 +15,7 @@ class BacklinksBulkReferringDomainsLiveItem(BaseModel):
     """
     BacklinksBulkReferringDomainsLiveItem
     """ # noqa: E501
-    target: Optional[StrictStr] = Field(default=None, description=r"*domain, subdomain or webpage from a POST array*")
+    target: Optional[str] = Field(default=None, description=r"*domain, subdomain or webpage from a POST array*")
     referring_domains: Optional[StrictInt] = Field(default=None, description=r"*number of referring domains pointing to the `target`*. note that we calculate main domains (root domains, like `example.com`) and their subdomains (e.g. `blog.example.com`) separately for this metric")
     referring_domains_nofollow: Optional[StrictInt] = Field(default=None, description=r"*number of domains pointing at least one nofollow link to the `target`*")
     referring_main_domains: Optional[StrictInt] = Field(default=None, description=r"*number of referring main domains pointing to the `target`*. the number of primary (root) domains referring to your target")
@@ -34,6 +34,7 @@ class BacklinksBulkReferringDomainsLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -17,9 +17,9 @@ class SerpApiBingAiOverviewImagesElementItem(BaseSerpApiBingAiOverviewElementIte
     """
     SerpApiBingAiOverviewImagesElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    url: Optional[StrictStr] = Field(default=None, description=r"*URL link*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the link element*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    url: Optional[str] = Field(default=None, description=r"*URL link*")
+    title: Optional[str] = Field(default=None, description=r"*title of the link element*")
     items: Optional[List[Optional[AiModeImagesElementInfo]]] = Field(default=None, description=r"*items featured in the faq_box*")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -34,6 +34,7 @@ class SerpApiBingAiOverviewImagesElementItem(BaseSerpApiBingAiOverviewElementIte
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

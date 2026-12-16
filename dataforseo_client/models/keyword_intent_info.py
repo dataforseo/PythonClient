@@ -15,7 +15,7 @@ class KeywordIntentInfo(BaseModel):
     """
     KeywordIntentInfo
     """ # noqa: E501
-    label: Optional[StrictStr] = Field(default=None, description=r"*search intent name*. possible values: `informational`, `navigational`, `commercial`, `transactional`")
+    label: Optional[str] = Field(default=None, description=r"*search intent name*. possible values: `informational`, `navigational`, `commercial`, `transactional`")
     probability: Optional[StrictFloat] = Field(default=None, description=r"*search intent probability*. `1` indicates the highest probability")
     __properties: ClassVar[List[str]] = [
         "label", 
@@ -28,6 +28,7 @@ class KeywordIntentInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -16,12 +16,12 @@ class KeywordsDataGoogleAdsKeywordsForSiteTaskGetResultInfo(BaseModel):
     """
     KeywordsDataGoogleAdsKeywordsForSiteTaskGetResultInfo
     """ # noqa: E501
-    keyword: Optional[StrictStr] = Field(default=None, description=r"*keyword in a POST array*")
-    spell: Optional[StrictStr] = Field(default=None, description=r"")
+    keyword: Optional[str] = Field(default=None, description=r"*keyword in a POST array*")
+    spell: Optional[str] = Field(default=None, description=r"")
     location_code: Optional[StrictInt] = Field(default=None, description=r"*location code in a POST array*. if there is no data, the value is_`null`n")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"*language code in a POST array*. if there is no data, the value is_`null`n")
+    language_code: Optional[str] = Field(default=None, description=r"*language code in a POST array*. if there is no data, the value is_`null`n")
     search_partners: Optional[StrictBool] = Field(default=None, description=r"*include Google search partners*. the value you specified when setting the task. if `true`, the results are returned for owned, operated, and syndicated networks across Google and partner sites that host Google search;. if `false`, the results are returned for Google search sites only")
-    competition: Optional[StrictStr] = Field(default=None, description=r"*competition*. represents the relative level of competition associated with the given keyword in paid SERP only. possible values: `LOW`, `MEDIUM`, `HIGH`. if competition level is unknown, the value is `null`;. learn more about the metric in [this help center article](https://dataforseo.com/help-center/what-is-competition)")
+    competition: Optional[str] = Field(default=None, description=r"*competition*. represents the relative level of competition associated with the given keyword in paid SERP only. possible values: `LOW`, `MEDIUM`, `HIGH`. if competition level is unknown, the value is `null`;. learn more about the metric in [this help center article](https://dataforseo.com/help-center/what-is-competition)")
     competition_index: Optional[StrictInt] = Field(default=None, description=r"*competition index*. the competition index for the query indicating how competitive ad placement is for the keyword. can take values from 0 to 100 . the level of competition from 0 to 100 is determined by the number of ad slots filled divided by the total number of ad slots available . if not enough data is available, the value is `null`;. learn more about the metric in [this help center article](https://dataforseo.com/help-center/what-is-competition)")
     search_volume: Optional[StrictInt] = Field(default=None, description=r"*monthly average search volume rate*. represents the (approximate) number of searches for the given keyword idea either on google.com or google.com and partners, depending on the user’s targeting. if there is no data, the value is `null`")
     low_top_of_page_bid: Optional[StrictFloat] = Field(default=None, description=r"*minimum bid for the ad to be displayed at the top of the first page*. indicates the value greater than about 20% of the lowest bids for which ads were displayed (based on Google Ads statistics for advertisers). the value may differ depending on the location specified in a POST request")
@@ -49,6 +49,7 @@ class KeywordsDataGoogleAdsKeywordsForSiteTaskGetResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

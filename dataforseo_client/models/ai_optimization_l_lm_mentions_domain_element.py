@@ -16,9 +16,9 @@ class AiOptimizationLLmMentionsDomainElement(BaseAiOptimizationLLmMentionsTarget
     """
     AiOptimizationLLmMentionsDomainElement
     """ # noqa: E501
-    search_scope: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"target domain search scope. optional field. possible values:. any, sources, search_results. default value: any")
-    search_filter: Optional[StrictStr] = Field(default=None, description=r"target domain search filter. optional field. possible values:. include, exclude. default value: include")
-    domain: Optional[StrictStr] = Field(default=None, description=r"target domain. required field if you don’t specify keyword. a domain should be specified without https:// and www.")
+    search_scope: Optional[List[Optional[str]]] = Field(default=None, description=r"target domain search scope. optional field. possible values:. any, sources, search_results. default value: any")
+    search_filter: Optional[str] = Field(default=None, description=r"target domain search filter. optional field. possible values:. include, exclude. default value: include")
+    domain: Optional[str] = Field(default=None, description=r"target domain. required field if you don’t specify keyword. a domain should be specified without https:// and www.")
     include_subdomains: Optional[StrictBool] = Field(default=None, description=r"indicates if the subdomains of the target domain will be included in the search. optional field. if set to true, the subdomains will be included in the search. default value: false")
     __properties: ClassVar[List[str]] = [
         "search_scope", 
@@ -33,6 +33,7 @@ class AiOptimizationLLmMentionsDomainElement(BaseAiOptimizationLLmMentionsTarget
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

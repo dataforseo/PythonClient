@@ -22,32 +22,32 @@ class DataLabsOrganicSerpElementItem(BaseDataforseoLabsApiElementItem):
     """
     DataLabsOrganicSerpElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*position within a group of elements with identical `type` values*.             positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in SERP*.             absolute position among all the elements in SERP")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in SERP*.             can take the following values:.             `left`, `right`")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*subdomain in SERP*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the result in SERP*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*relevant URL in SERP*")
-    breadcrumb: Optional[StrictStr] = Field(default=None, description=r"*breadcrumb in SERP*")
-    website_name: Optional[StrictStr] = Field(default=None, description=r"*relevant website name in SERP*")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in SERP*.             can take the following values:.             `left`, `right`")
+    xpath: Optional[str] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    domain: Optional[str] = Field(default=None, description=r"*subdomain in SERP*")
+    title: Optional[str] = Field(default=None, description=r"*title of the result in SERP*")
+    url: Optional[str] = Field(default=None, description=r"*relevant URL in SERP*")
+    breadcrumb: Optional[str] = Field(default=None, description=r"*breadcrumb in SERP*")
+    website_name: Optional[str] = Field(default=None, description=r"*relevant website name in SERP*")
     is_image: Optional[StrictBool] = Field(default=None, description=r"*indicates whether the element contains an `image`*. **Note:** this check no longer appears in SERP")
     is_video: Optional[StrictBool] = Field(default=None, description=r"*indicates whether the element contains a `video`*. **Note:** this check no longer appears in SERP")
     is_featured_snippet: Optional[StrictBool] = Field(default=None, description=r"*indicates whether the element is a `featured_snippet`*. **Note:** this check no longer appears in SERP")
     is_malicious: Optional[StrictBool] = Field(default=None, description=r"*indicates whether the element is marked as malicious*. **Note:** this check no longer appears in SERP")
-    checks: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*array of properties detected for the SERP element*. lists the properties that are true for this element. each value in the array represents a detected property . example:. if `is_image` is present in the array, the element contains an image. possible values in the array:. `is_image`, `is_video`, `is_featured_snippet`, `amp_version`, `is_malicious`, `is_web_story`, `is_highly_cited`. equals `null` if none of the properties are detected for the element. learn more about the `checks` array in [this Help Center article](https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api)")
-    description: Optional[StrictStr] = Field(default=None, description=r"*description of the results element in SERP*")
-    pre_snippet: Optional[StrictStr] = Field(default=None, description=r"*includes additional information appended before the result description in SERP*")
-    extended_snippet: Optional[StrictStr] = Field(default=None, description=r"*includes additional information appended after the result description in SERP*")
+    checks: Optional[List[Optional[str]]] = Field(default=None, description=r"*array of properties detected for the SERP element*. lists the properties that are true for this element. each value in the array represents a detected property . example:. if `is_image` is present in the array, the element contains an image. possible values in the array:. `is_image`, `is_video`, `is_featured_snippet`, `amp_version`, `is_malicious`, `is_web_story`, `is_highly_cited`. equals `null` if none of the properties are detected for the element. learn more about the `checks` array in [this Help Center article](https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api)")
+    description: Optional[str] = Field(default=None, description=r"*description of the results element in SERP*")
+    pre_snippet: Optional[str] = Field(default=None, description=r"*includes additional information appended before the result description in SERP*")
+    extended_snippet: Optional[str] = Field(default=None, description=r"*includes additional information appended after the result description in SERP*")
     amp_version: Optional[StrictBool] = Field(default=None, description=r"*Accelerated Mobile Pages*. indicates whether an item has the Accelerated Mobile Page (AMP) version. **Note:** this check no longer appears in SERP")
     rating: Optional[RatingInfo] = Field(default=None, description=r"*the item's rating*.             the popularity rate based on reviews and displayed in SERP")
-    highlighted: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*words highlighted in bold within the results `description`*")
+    highlighted: Optional[List[Optional[str]]] = Field(default=None, description=r"*words highlighted in bold within the results `description`*")
     links: Optional[List[Optional[LinkElement]]] = Field(default=None, description=r"*sitelinks*.             the links shown below some of Google's search results.             if there are none, equals `null`")
     about_this_result: Optional[AboutThisResultElement] = Field(default=None, description=r"*contains information from the 'About this result' panel*.             ['About this result' panel](https://blog.google/products/search/learn-more-and-get-more-from-search/) provides additional context about why Google returned this result for the given query;.             this feature appears after clicking on the three dots next to most results", deprecated=True)
-    main_domain: Optional[StrictStr] = Field(default=None, description=r"*primary domain name in SERP*")
-    relative_url: Optional[StrictStr] = Field(default=None, description=r"*URL in SERP that does not specify the HTTPs protocol and domain name*")
+    main_domain: Optional[str] = Field(default=None, description=r"*primary domain name in SERP*")
+    relative_url: Optional[str] = Field(default=None, description=r"*URL in SERP that does not specify the HTTPs protocol and domain name*")
     etv: Optional[StrictFloat] = Field(default=None, description=r"*estimated traffic volume*.             estimated organic monthly traffic to the domain or webpage;.             calculated as the product of CTR (click-through-rate) and search volume values of all keywords the domain or webpage rank for;.             learn more about how the metric is calculated in [this help center article](https://dataforseo.com/help-center/how-is-etv-calculated)")
     estimated_paid_traffic_cost: Optional[StrictFloat] = Field(default=None, description=r"*estimated cost of converting organic search traffic into paid*.             represents the estimated monthly cost of running ads for all keywords that a domain or webpage ranks for;.             the metric is calculated as the product of organic `etv` and paid `cpc` values and indicates the cost of driving the estimated volume of monthly organic traffic through PPC advertising in Google Search;.             learn more about how the metric is calculated in [this help center article](https://dataforseo.com/help-center/how-is-traffic-cost-calculated)")
     clickstream_etv: Optional[StrictFloat] = Field(default=None, description=r"*estimated traffic volume based on clickstream data*.             calculated as the product of click-through-rate and clickstream search volume values of all keywords the domain or webpage ranks for;.             to retrieve results for this field, the parameter `include_clickstream_data` must be set to `true`;.             learn more about how the metric is calculated in this [help center article](https://dataforseo.com/help-center/whats-clickstream-estimated-traffic-volume-and-how-is-it-calculated)")
@@ -95,6 +95,7 @@ class DataLabsOrganicSerpElementItem(BaseDataforseoLabsApiElementItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

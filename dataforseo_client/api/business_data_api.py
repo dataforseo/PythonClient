@@ -1488,7 +1488,7 @@ class BusinessDataApi:
     @validate_call
     def business_data_google_locations_country(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1527,7 +1527,7 @@ class BusinessDataApi:
     @validate_call
     def business_data_google_locations_country_with_http_info(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1566,7 +1566,7 @@ class BusinessDataApi:
     @validate_call
     def business_data_google_locations_country_without_preload_content(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2313,7 +2313,7 @@ class BusinessDataApi:
     @validate_call
     def google_my_business_info_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2352,7 +2352,7 @@ class BusinessDataApi:
     @validate_call
     def google_my_business_info_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2391,7 +2391,7 @@ class BusinessDataApi:
     @validate_call
     def google_my_business_info_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3018,7 +3018,7 @@ class BusinessDataApi:
     @validate_call
     def google_my_business_updates_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3057,7 +3057,7 @@ class BusinessDataApi:
     @validate_call
     def google_my_business_updates_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3096,7 +3096,7 @@ class BusinessDataApi:
     @validate_call
     def google_my_business_updates_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3531,7 +3531,7 @@ class BusinessDataApi:
     @validate_call
     def google_hotel_searches_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3570,7 +3570,7 @@ class BusinessDataApi:
     @validate_call
     def google_hotel_searches_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3609,7 +3609,7 @@ class BusinessDataApi:
     @validate_call
     def google_hotel_searches_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4236,7 +4236,7 @@ class BusinessDataApi:
     @validate_call
     def google_hotel_info_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4275,7 +4275,7 @@ class BusinessDataApi:
     @validate_call
     def google_hotel_info_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4314,7 +4314,7 @@ class BusinessDataApi:
     @validate_call
     def google_hotel_info_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4401,7 +4401,7 @@ class BusinessDataApi:
     @validate_call
     def google_hotel_info_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4440,7 +4440,7 @@ class BusinessDataApi:
     @validate_call
     def google_hotel_info_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4479,7 +4479,7 @@ class BusinessDataApi:
     @validate_call
     def google_hotel_info_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5298,7 +5298,7 @@ class BusinessDataApi:
     @validate_call
     def google_reviews_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5337,7 +5337,7 @@ class BusinessDataApi:
     @validate_call
     def google_reviews_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5376,7 +5376,7 @@ class BusinessDataApi:
     @validate_call
     def google_reviews_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5811,7 +5811,7 @@ class BusinessDataApi:
     @validate_call
     def google_extended_reviews_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5850,7 +5850,7 @@ class BusinessDataApi:
     @validate_call
     def google_extended_reviews_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5889,7 +5889,7 @@ class BusinessDataApi:
     @validate_call
     def google_extended_reviews_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6324,7 +6324,7 @@ class BusinessDataApi:
     @validate_call
     def google_questions_and_answers_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6363,7 +6363,7 @@ class BusinessDataApi:
     @validate_call
     def google_questions_and_answers_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6402,7 +6402,7 @@ class BusinessDataApi:
     @validate_call
     def google_questions_and_answers_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7029,7 +7029,7 @@ class BusinessDataApi:
     @validate_call
     def trustpilot_search_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7068,7 +7068,7 @@ class BusinessDataApi:
     @validate_call
     def trustpilot_search_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7107,7 +7107,7 @@ class BusinessDataApi:
     @validate_call
     def trustpilot_search_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7542,7 +7542,7 @@ class BusinessDataApi:
     @validate_call
     def trustpilot_reviews_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7581,7 +7581,7 @@ class BusinessDataApi:
     @validate_call
     def trustpilot_reviews_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7620,7 +7620,7 @@ class BusinessDataApi:
     @validate_call
     def trustpilot_reviews_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7863,7 +7863,7 @@ class BusinessDataApi:
     @validate_call
     def tripadvisor_locations_country(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7902,7 +7902,7 @@ class BusinessDataApi:
     @validate_call
     def tripadvisor_locations_country_with_http_info(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7941,7 +7941,7 @@ class BusinessDataApi:
     @validate_call
     def tripadvisor_locations_country_without_preload_content(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8532,7 +8532,7 @@ class BusinessDataApi:
     @validate_call
     def tripadvisor_search_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8571,7 +8571,7 @@ class BusinessDataApi:
     @validate_call
     def tripadvisor_search_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8610,7 +8610,7 @@ class BusinessDataApi:
     @validate_call
     def tripadvisor_search_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -9045,7 +9045,7 @@ class BusinessDataApi:
     @validate_call
     def tripadvisor_reviews_task_get(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -9084,7 +9084,7 @@ class BusinessDataApi:
     @validate_call
     def tripadvisor_reviews_task_get_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -9123,7 +9123,7 @@ class BusinessDataApi:
     @validate_call
     def tripadvisor_reviews_task_get_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],

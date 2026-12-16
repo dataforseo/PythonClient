@@ -15,7 +15,7 @@ class RatingInfo(BaseModel):
     """
     RatingInfo
     """ # noqa: E501
-    rating_type: Optional[StrictStr] = Field(default=None, description=r"the type of rating. here you can find the following elements: Max5, Percents, CustomMax")
+    rating_type: Optional[str] = Field(default=None, description=r"the type of rating. here you can find the following elements: Max5, Percents, CustomMax")
     value: Optional[StrictFloat] = Field(default=None, description=r"the value of the rating")
     votes_count: Optional[StrictInt] = Field(default=None, description=r"the amount of feedback")
     rating_max: Optional[StrictInt] = Field(default=None, description=r"the maximum value for a rating_type")
@@ -32,6 +32,7 @@ class RatingInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

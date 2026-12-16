@@ -15,8 +15,8 @@ class AmazonKeywordInfo(BaseModel):
     """
     AmazonKeywordInfo
     """ # noqa: E501
-    se_type: Optional[StrictStr] = Field(default=None, description=r"search engine type")
-    last_updated_time: Optional[StrictStr] = Field(default=None, description=r"date and time when keyword data was updated. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:    '2019-11-15 12:57:46 +00:00'")
+    se_type: Optional[str] = Field(default=None, description=r"search engine type")
+    last_updated_time: Optional[str] = Field(default=None, description=r"date and time when keyword data was updated. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:    '2019-11-15 12:57:46 +00:00'")
     search_volume: Optional[StrictInt] = Field(default=None, description=r"average monthly search volume rate. represents the (approximate) number of searches for the provided keyword idea on Amazon")
     __properties: ClassVar[List[str]] = [
         "se_type", 
@@ -30,6 +30,7 @@ class AmazonKeywordInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

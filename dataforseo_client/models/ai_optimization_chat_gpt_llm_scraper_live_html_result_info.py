@@ -16,10 +16,10 @@ class AiOptimizationChatGptLlmScraperLiveHtmlResultInfo(BaseModel):
     """
     AiOptimizationChatGptLlmScraperLiveHtmlResultInfo
     """ # noqa: E501
-    keyword: Optional[StrictStr] = Field(default=None, description=r"*keyword received in a POST array***keyword is returned with decoded %## (plus character '+' will be decoded to a space character)**")
+    keyword: Optional[str] = Field(default=None, description=r"*keyword received in a POST array***keyword is returned with decoded %## (plus character '+' will be decoded to a space character)**")
     location_code: Optional[StrictInt] = Field(default=None, description=r"*location code in a POST array*")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"*language code in a POST array*")
-    datetime: Optional[StrictStr] = Field(default=None, description=r"*date and time when the result was received*. in the UTC format: “yyyy-mm-dd hh:mm:ss +hh:mm”. example:. `2019-11-15 12:57:46 +00:00`")
+    language_code: Optional[str] = Field(default=None, description=r"*language code in a POST array*")
+    datetime: Optional[str] = Field(default=None, description=r"*date and time when the result was received*. in the UTC format: “yyyy-mm-dd hh:mm:ss +hh:mm”. example:. `2019-11-15 12:57:46 +00:00`")
     items_count: Optional[StrictInt] = Field(default=None, description=r"*the number of results returned in the **`items`** array*")
     items: Optional[List[Optional[HtmlItemInfo]]] = Field(default=None, description=r"*elements of search results found*")
     __properties: ClassVar[List[str]] = [
@@ -37,6 +37,7 @@ class AiOptimizationChatGptLlmScraperLiveHtmlResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -5,4 +5,4 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**popular_questions** | **Dict[str, Optional[StrictStr]]** |  |[optional]|
+**popular_questions** | **Dict[str, Optional[str]]** |  |[optional]|

@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**se_type** | **StrictStr** | <em>search engine type</em> |[optional]|
-**asin** | **StrictStr** | <em>ASIN in a POST array</em> |[optional]|
+**se_type** | **str** | <em>search engine type</em> |[optional]|
+**asin** | **str** | <em>ASIN in a POST array</em> |[optional]|
 **avg_position** | **StrictFloat** | <em>average position of the product in Amazon SERP</em><br><strong>Note:</strong> average position is calculated for intersected keywords only;<br>the value for a given product may differ when combined with different target products |[optional]|
 **sum_position** | **StrictInt** | <em>sum of all product positions in Amazon SERP</em><br><strong>Note:</strong> average position is calculated for intersected keywords only;<br>the value for a given product may differ when combined with different target products |[optional]|
 **intersections** | **StrictInt** | <em>number of intersecting keywords</em> |[optional]|

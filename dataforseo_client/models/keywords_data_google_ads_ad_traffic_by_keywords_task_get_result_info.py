@@ -15,13 +15,13 @@ class KeywordsDataGoogleAdsAdTrafficByKeywordsTaskGetResultInfo(BaseModel):
     """
     KeywordsDataGoogleAdsAdTrafficByKeywordsTaskGetResultInfo
     """ # noqa: E501
-    keyword: Optional[StrictStr] = Field(default=None, description=r"*keyword in a POST array*. metrics are provided for all the keywords specified in the POST array")
+    keyword: Optional[str] = Field(default=None, description=r"*keyword in a POST array*. metrics are provided for all the keywords specified in the POST array")
     location_code: Optional[StrictInt] = Field(default=None, description=r"*location code in a POST array*. if there is no data, then the value is_`null`n")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"*language code in a POST array*. if there is no data, then the value is_`null`n")
-    date_interval: Optional[StrictStr] = Field(default=None, description=r"*forecasting date interval in a POST array*")
+    language_code: Optional[str] = Field(default=None, description=r"*language code in a POST array*. if there is no data, then the value is_`null`n")
+    date_interval: Optional[str] = Field(default=None, description=r"*forecasting date interval in a POST array*")
     search_partners: Optional[StrictBool] = Field(default=None, description=r"*include Google search partners*. the value is always `false`")
     bid: Optional[StrictFloat] = Field(default=None, description=r"*the maximum custom bid*. the bid you have specified when setting the task. represents the price you are willing to pay for an ad. the higher value you have specified, the higher metrics and cost you receive in response. learn more in [this help center article](https://dataforseo.com/help-center/configuring-bid)")
-    match: Optional[StrictStr] = Field(default=None, description=r"*keywords match-type*. can take the following values: `exact`, `broad`, `phrase`")
+    match: Optional[str] = Field(default=None, description=r"*keywords match-type*. can take the following values: `exact`, `broad`, `phrase`")
     impressions: Optional[StrictInt] = Field(default=None, description=r"*projected number of ad impressions*. number of impressions an ad is projected to get within the specified time period. **Note:** parameter deprecated, the value is always_`null`n")
     ctr: Optional[StrictFloat] = Field(default=None, description=r"*projected clickthrough rate (CTR) of the advertisement*. number of clicks an ad is projected to receive divided by the number of ad impressions;. **Note:** parameter deprecated, the value is always `null`")
     average_cpc: Optional[StrictFloat] = Field(default=None, description=r"*the average cost-per-click value*. represents the cost-per-click (USD) estimated for a keyword based on the specified time period and historical data;. if there is no data, then the value is_`null`n")
@@ -48,6 +48,7 @@ class KeywordsDataGoogleAdsAdTrafficByKeywordsTaskGetResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

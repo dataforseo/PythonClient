@@ -15,7 +15,6 @@ if TYPE_CHECKING:
     from dataforseo_client.models.data_labs_organic_serp_element_item import DataLabsOrganicSerpElementItem;
     from dataforseo_client.models.data_labs_featured_snippet_serp_element_item import DataLabsFeaturedSnippetSerpElementItem;
     from dataforseo_client.models.data_labs_local_pack_serp_element_item import DataLabsLocalPackSerpElementItem;
-    from dataforseo_client.models.data_labs_paid_serp_element_item import DataLabsPaidSerpElementItem;
     from dataforseo_client.models.data_labs_answer_box_serp_element_item import DataLabsAnswerBoxSerpElementItem;
     from dataforseo_client.models.data_labs_carousel_serp_element_item import DataLabsCarouselSerpElementItem;
     from dataforseo_client.models.data_labs_multi_carousel_serp_element_item import DataLabsMultiCarouselSerpElementItem;
@@ -27,6 +26,7 @@ if TYPE_CHECKING:
     from dataforseo_client.models.data_labs_knowledge_graph_serp_element_item import DataLabsKnowledgeGraphSerpElementItem;
     from dataforseo_client.models.data_labs_hotels_pack_serp_element_item import DataLabsHotelsPackSerpElementItem;
     from dataforseo_client.models.data_labs_map_serp_element_item import DataLabsMapSerpElementItem;
+    from dataforseo_client.models.data_labs_paid_serp_element_item import DataLabsPaidSerpElementItem;
     from dataforseo_client.models.data_labs_people_also_ask_serp_element_item import DataLabsPeopleAlsoAskSerpElementItem;
     from dataforseo_client.models.data_labs_related_searches_serp_element_item import DataLabsRelatedSearchesSerpElementItem;
     from dataforseo_client.models.data_labs_people_also_search_serp_element_item import DataLabsPeopleAlsoSearchSerpElementItem;
@@ -59,12 +59,12 @@ class BaseDataforseoLabsApiElementItem(BaseModel):
     """
     BaseDataforseoLabsApiElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*position within a group of elements with identical `type` values*.             positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in SERP*.             absolute position among all the elements in SERP")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in SERP*.             can take the following values:.             `left`, `right`")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in SERP*.             can take the following values:.             `left`, `right`")
+    xpath: Optional[str] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "se_type", 
@@ -78,7 +78,6 @@ class BaseDataforseoLabsApiElementItem(BaseModel):
         'organic': 'DataLabsOrganicSerpElementItem',
         'featured_snippet': 'DataLabsFeaturedSnippetSerpElementItem',
         'local_pack': 'DataLabsLocalPackSerpElementItem',
-        'paid': 'DataLabsPaidSerpElementItem',
         'answer_box': 'DataLabsAnswerBoxSerpElementItem',
         'carousel': 'DataLabsCarouselSerpElementItem',
         'multi_carousel': 'DataLabsMultiCarouselSerpElementItem',
@@ -90,6 +89,7 @@ class BaseDataforseoLabsApiElementItem(BaseModel):
         'knowledge_graph': 'DataLabsKnowledgeGraphSerpElementItem',
         'hotels_pack': 'DataLabsHotelsPackSerpElementItem',
         'map': 'DataLabsMapSerpElementItem',
+        'paid': 'DataLabsPaidSerpElementItem',
         'people_also_ask': 'DataLabsPeopleAlsoAskSerpElementItem',
         'related_searches': 'DataLabsRelatedSearchesSerpElementItem',
         'people_also_search': 'DataLabsPeopleAlsoSearchSerpElementItem',
@@ -123,6 +123,7 @@ class BaseDataforseoLabsApiElementItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:
@@ -163,7 +164,6 @@ class BaseDataforseoLabsApiElementItem(BaseModel):
         DataLabsOrganicSerpElementItem, 
         DataLabsFeaturedSnippetSerpElementItem, 
         DataLabsLocalPackSerpElementItem, 
-        DataLabsPaidSerpElementItem, 
         DataLabsAnswerBoxSerpElementItem, 
         DataLabsCarouselSerpElementItem, 
         DataLabsMultiCarouselSerpElementItem, 
@@ -175,6 +175,7 @@ class BaseDataforseoLabsApiElementItem(BaseModel):
         DataLabsKnowledgeGraphSerpElementItem, 
         DataLabsHotelsPackSerpElementItem, 
         DataLabsMapSerpElementItem, 
+        DataLabsPaidSerpElementItem, 
         DataLabsPeopleAlsoAskSerpElementItem, 
         DataLabsRelatedSearchesSerpElementItem, 
         DataLabsPeopleAlsoSearchSerpElementItem, 
@@ -210,8 +211,6 @@ class BaseDataforseoLabsApiElementItem(BaseModel):
             return import_module("dataforseo_client.models.data_labs_featured_snippet_serp_element_item").DataLabsFeaturedSnippetSerpElementItem.from_dict(obj)
         if object_type == 'DataLabsLocalPackSerpElementItem':
             return import_module("dataforseo_client.models.data_labs_local_pack_serp_element_item").DataLabsLocalPackSerpElementItem.from_dict(obj)
-        if object_type == 'DataLabsPaidSerpElementItem':
-            return import_module("dataforseo_client.models.data_labs_paid_serp_element_item").DataLabsPaidSerpElementItem.from_dict(obj)
         if object_type == 'DataLabsAnswerBoxSerpElementItem':
             return import_module("dataforseo_client.models.data_labs_answer_box_serp_element_item").DataLabsAnswerBoxSerpElementItem.from_dict(obj)
         if object_type == 'DataLabsCarouselSerpElementItem':
@@ -234,6 +233,8 @@ class BaseDataforseoLabsApiElementItem(BaseModel):
             return import_module("dataforseo_client.models.data_labs_hotels_pack_serp_element_item").DataLabsHotelsPackSerpElementItem.from_dict(obj)
         if object_type == 'DataLabsMapSerpElementItem':
             return import_module("dataforseo_client.models.data_labs_map_serp_element_item").DataLabsMapSerpElementItem.from_dict(obj)
+        if object_type == 'DataLabsPaidSerpElementItem':
+            return import_module("dataforseo_client.models.data_labs_paid_serp_element_item").DataLabsPaidSerpElementItem.from_dict(obj)
         if object_type == 'DataLabsPeopleAlsoAskSerpElementItem':
             return import_module("dataforseo_client.models.data_labs_people_also_ask_serp_element_item").DataLabsPeopleAlsoAskSerpElementItem.from_dict(obj)
         if object_type == 'DataLabsRelatedSearchesSerpElementItem':

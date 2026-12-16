@@ -17,7 +17,7 @@ class AiOptimizationLLmMentionsMultiTargetMetricsRequestInfo(BaseModel):
     AiOptimizationLLmMentionsMultiTargetMetricsRequestInfo
     """ # noqa: E501
     target: Optional[List[Optional[BaseAiOptimizationLLmMentionsTargetElement]]] = Field(default=None, description=r"")
-    key: Optional[StrictStr] = Field(default=None, description=r"key for grouping the results. required field. groups results for comparison and serves as a label for the group;. you can specify up to 250 characters in the key field")
+    key: Optional[str] = Field(default=None, description=r"key for grouping the results. required field. groups results for comparison and serves as a label for the group;. you can specify up to 250 characters in the key field")
     __properties: ClassVar[List[str]] = [
         "target", 
         "key", 
@@ -29,6 +29,7 @@ class AiOptimizationLLmMentionsMultiTargetMetricsRequestInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

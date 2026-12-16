@@ -19,21 +19,21 @@ class AmazonReviewItem(BaseModel):
     """
     AmazonReviewItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*position within a group of elements with identical `type` values*. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank among all the listed reviews*. absolute position among all reviews on the list")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the review in SERP*. can take the following values: `right`")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the review in SERP*. can take the following values: `right`")
+    xpath: Optional[str] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
     verified: Optional[StrictBool] = Field(default=None, description=r"*indicates whether the review has the 'Verified Purchase' mark*")
-    subtitle: Optional[StrictStr] = Field(default=None, description=r"*subtitle of the review*")
-    helpful_votes: Optional[StrictStr] = Field(default=None, description=r"*helpful votes count*. number of users who clicked on the 'Helpful' button under the review text")
+    subtitle: Optional[str] = Field(default=None, description=r"*subtitle of the review*")
+    helpful_votes: Optional[str] = Field(default=None, description=r"*helpful votes count*. number of users who clicked on the 'Helpful' button under the review text")
     images: Optional[List[Optional[AiModeImagesElementInfo]]] = Field(default=None, description=r"*images of the product submitted by the reviewer*")
     videos: Optional[List[Optional[VideoElement]]] = Field(default=None, description=r"*videos of the product submitted by the reviewer*")
     user_profile: Optional[UserProfileInfo] = Field(default=None, description=r"*user profile of the reviewer*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the review*")
-    url: Optional[StrictStr] = Field(default=None, description=r"")
-    review_text: Optional[StrictStr] = Field(default=None, description=r"*content of the review*")
-    publication_date: Optional[StrictStr] = Field(default=None, description=r"*date and time when the review was published*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”;. example:. `2019-11-15 12:57:46 +00:00`")
+    title: Optional[str] = Field(default=None, description=r"*title of the review*")
+    url: Optional[str] = Field(default=None, description=r"")
+    review_text: Optional[str] = Field(default=None, description=r"*content of the review*")
+    publication_date: Optional[str] = Field(default=None, description=r"*date and time when the review was published*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”;. example:. `2019-11-15 12:57:46 +00:00`")
     rating: Optional[RatingInfo] = Field(default=None, description=r"*the rating score submitted by the reviewer*")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -60,6 +60,7 @@ class AmazonReviewItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

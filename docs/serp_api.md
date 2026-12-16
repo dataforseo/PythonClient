@@ -21,6 +21,14 @@ All URIs are relative to *https://api.dataforseo.com*
 [**googleOrganicLiveRegular**](SerpApi.md#googleOrganicLiveRegular) | **POST**  /v3/serp/google/organic/live/regular  |
 [**googleOrganicLiveAdvanced**](SerpApi.md#googleOrganicLiveAdvanced) | **POST**  /v3/serp/google/organic/live/advanced  |
 [**googleOrganicLiveHtml**](SerpApi.md#googleOrganicLiveHtml) | **POST**  /v3/serp/google/organic/live/html  |
+[**googleWebModeTaskPost**](SerpApi.md#googleWebModeTaskPost) | **POST**  /v3/serp/google/web_mode/task_post  |
+[**googleWebModeTasksReady**](SerpApi.md#googleWebModeTasksReady) | **GET**  /v3/serp/google/web_mode/tasks_ready  |
+[**googleWebModeTaskGetAdvanced**](SerpApi.md#googleWebModeTaskGetAdvanced) | **GET**  /v3/serp/google/web_mode/task_get/advanced/{id}  |
+[**googleWebModeTaskGetRegular**](SerpApi.md#googleWebModeTaskGetRegular) | **GET**  /v3/serp/google/web_mode/task_get/regular/{id}  |
+[**googleWebModeTaskGetHtml**](SerpApi.md#googleWebModeTaskGetHtml) | **GET**  /v3/serp/google/web_mode/task_get/html/{id}  |
+[**googleWebModeLiveAdvanced**](SerpApi.md#googleWebModeLiveAdvanced) | **POST**  /v3/serp/google/web_mode/live/advanced  |
+[**googleWebModeLiveRegular**](SerpApi.md#googleWebModeLiveRegular) | **POST**  /v3/serp/google/web_mode/live/regular  |
+[**googleWebModeLiveHtml**](SerpApi.md#googleWebModeLiveHtml) | **POST**  /v3/serp/google/web_mode/live/html  |
 [**googleAiModeLanguages**](SerpApi.md#googleAiModeLanguages) | **GET**  /v3/serp/google/ai_mode/languages  |
 [**googleAiModeTaskPost**](SerpApi.md#googleAiModeTaskPost) | **POST**  /v3/serp/google/ai_mode/task_post  |
 [**googleAiModeTasksReady**](SerpApi.md#googleAiModeTasksReady) | **GET**  /v3/serp/google/ai_mode/tasks_ready  |
@@ -204,8 +212,8 @@ try:
         serp_api = SerpApi(api_client)
 
         response = serp_api.id_list([SerpIdListRequestInfo(
-            datetime_from="2026-11-19 16:16:03 +00:00",
-            datetime_to="2026-11-21 16:16:03 +00:00",
+            datetime_from="2026-12-13 08:33:21 +00:00",
+            datetime_to="2026-12-15 08:33:21 +00:00",
             limit=10,
             offset=0,
             sort="desc",
@@ -1122,6 +1130,465 @@ except ApiException as e:
 ### Return type
 
 [**SerpGoogleOrganicLiveHtmlResponseInfo**](SerpGoogleOrganicLiveHtmlResponseInfo.md)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful operation |  -  |
+
+<a id="googleWebModeTaskPost"></a>
+# **googleWebModeTaskPost**
+> SerpGoogleWebModeTaskPostResponseInfo googleWebModeTaskPost()
+
+
+### Example
+```python
+from dataforseo_client import configuration as dfs_config, api_client as dfs_api_provider
+from dataforseo_client.api.serp_api import SerpApi
+from dataforseo_client.rest import ApiException
+from dataforseo_client.models.list_optional_serp_google_web_mode_task_post_request_info import List[Optional[SerpGoogleWebModeTaskPostRequestInfo]]
+
+from pprint import pprint
+try:
+    # Configure HTTP basic authorization: basicAuth
+    configuration = dfs_config.Configuration(username='USERNAME',password='PASSWORD')
+
+
+
+    with dfs_api_provider.ApiClient(configuration) as api_client:
+        # Create an instance of the API class
+        serp_api = SerpApi(api_client)
+
+        response = serp_api.google_web_mode_task_post([SerpGoogleWebModeTaskPostRequestInfo(
+            language_code="en",
+            location_code=2840,
+            keyword="albert einstein",
+            device="desktop",
+            resolve_goto_urls=True,
+            priority=2,
+            tag="some_string_123",
+            postback_url="https://your-server.com/postbackscript.php",
+            postback_data="advanced",
+        )]
+        )
+except ApiException as e:
+    print("Exception: %s\n" % e)
+```
+
+### Parameters
+
+    | Name | Type | Description  | Notes |
+    |------------- | ------------- | ------------- | -------------|
+    | **** | [**List&lt;List[Optional[SerpGoogleWebModeTaskPostRequestInfo]]&gt;**](List[Optional[SerpGoogleWebModeTaskPostRequestInfo]].md)|  | [optional] |
+
+
+
+### Return type
+
+[**SerpGoogleWebModeTaskPostResponseInfo**](SerpGoogleWebModeTaskPostResponseInfo.md)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful operation |  -  |
+
+<a id="googleWebModeTasksReady"></a>
+# **googleWebModeTasksReady**
+> SerpGoogleWebModeTasksReadyResponseInfo googleWebModeTasksReady()
+
+
+### Example
+```python
+from dataforseo_client import configuration as dfs_config, api_client as dfs_api_provider
+from dataforseo_client.api.serp_api import SerpApi
+from dataforseo_client.rest import ApiException
+
+from pprint import pprint
+try:
+    # Configure HTTP basic authorization: basicAuth
+    configuration = dfs_config.Configuration(username='USERNAME',password='PASSWORD')
+
+
+
+    with dfs_api_provider.ApiClient(configuration) as api_client:
+        # Create an instance of the API class
+        serp_api = SerpApi(api_client)
+
+        response = serp_api.google_web_mode_tasks_ready()
+except ApiException as e:
+    print("Exception: %s\n" % e)
+```
+
+### Parameters
+
+
+    
+        This endpoint does not need any parameter.
+    
+
+
+### Return type
+
+[**SerpGoogleWebModeTasksReadyResponseInfo**](SerpGoogleWebModeTasksReadyResponseInfo.md)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful operation |  -  |
+
+<a id="googleWebModeTaskGetAdvanced"></a>
+# **googleWebModeTaskGetAdvanced**
+> SerpGoogleWebModeTaskGetAdvancedResponseInfo googleWebModeTaskGetAdvanced()
+
+
+### Example
+```python
+from dataforseo_client import configuration as dfs_config, api_client as dfs_api_provider
+from dataforseo_client.api.serp_api import SerpApi
+from dataforseo_client.rest import ApiException
+
+from pprint import pprint
+try:
+    # Configure HTTP basic authorization: basicAuth
+    configuration = dfs_config.Configuration(username='USERNAME',password='PASSWORD')
+
+
+
+    with dfs_api_provider.ApiClient(configuration) as api_client:
+        # Create an instance of the API class
+        serp_api = SerpApi(api_client)
+
+        id = "00000000-0000-0000-0000-000000000000"
+        response = serp_api.google_web_mode_task_get_advanced(id)
+except ApiException as e:
+    print("Exception: %s\n" % e)
+```
+
+### Parameters
+
+
+    
+        This endpoint does not need any parameter.
+    
+
+
+### Return type
+
+[**SerpGoogleWebModeTaskGetAdvancedResponseInfo**](SerpGoogleWebModeTaskGetAdvancedResponseInfo.md)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful operation |  -  |
+
+<a id="googleWebModeTaskGetRegular"></a>
+# **googleWebModeTaskGetRegular**
+> SerpGoogleWebModeTaskGetRegularResponseInfo googleWebModeTaskGetRegular()
+
+
+### Example
+```python
+from dataforseo_client import configuration as dfs_config, api_client as dfs_api_provider
+from dataforseo_client.api.serp_api import SerpApi
+from dataforseo_client.rest import ApiException
+
+from pprint import pprint
+try:
+    # Configure HTTP basic authorization: basicAuth
+    configuration = dfs_config.Configuration(username='USERNAME',password='PASSWORD')
+
+
+
+    with dfs_api_provider.ApiClient(configuration) as api_client:
+        # Create an instance of the API class
+        serp_api = SerpApi(api_client)
+
+        id = "00000000-0000-0000-0000-000000000000"
+        response = serp_api.google_web_mode_task_get_regular(id)
+except ApiException as e:
+    print("Exception: %s\n" % e)
+```
+
+### Parameters
+
+
+    
+        This endpoint does not need any parameter.
+    
+
+
+### Return type
+
+[**SerpGoogleWebModeTaskGetRegularResponseInfo**](SerpGoogleWebModeTaskGetRegularResponseInfo.md)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful operation |  -  |
+
+<a id="googleWebModeTaskGetHtml"></a>
+# **googleWebModeTaskGetHtml**
+> SerpGoogleWebModeTaskGetHtmlResponseInfo googleWebModeTaskGetHtml()
+
+
+### Example
+```python
+from dataforseo_client import configuration as dfs_config, api_client as dfs_api_provider
+from dataforseo_client.api.serp_api import SerpApi
+from dataforseo_client.rest import ApiException
+
+from pprint import pprint
+try:
+    # Configure HTTP basic authorization: basicAuth
+    configuration = dfs_config.Configuration(username='USERNAME',password='PASSWORD')
+
+
+
+    with dfs_api_provider.ApiClient(configuration) as api_client:
+        # Create an instance of the API class
+        serp_api = SerpApi(api_client)
+
+        id = "00000000-0000-0000-0000-000000000000"
+        response = serp_api.google_web_mode_task_get_html(id)
+except ApiException as e:
+    print("Exception: %s\n" % e)
+```
+
+### Parameters
+
+
+    
+        This endpoint does not need any parameter.
+    
+
+
+### Return type
+
+[**SerpGoogleWebModeTaskGetHtmlResponseInfo**](SerpGoogleWebModeTaskGetHtmlResponseInfo.md)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful operation |  -  |
+
+<a id="googleWebModeLiveAdvanced"></a>
+# **googleWebModeLiveAdvanced**
+> SerpGoogleWebModeLiveAdvancedResponseInfo googleWebModeLiveAdvanced()
+
+
+### Example
+```python
+from dataforseo_client import configuration as dfs_config, api_client as dfs_api_provider
+from dataforseo_client.api.serp_api import SerpApi
+from dataforseo_client.rest import ApiException
+from dataforseo_client.models.list_optional_serp_google_web_mode_live_advanced_request_info import List[Optional[SerpGoogleWebModeLiveAdvancedRequestInfo]]
+
+from pprint import pprint
+try:
+    # Configure HTTP basic authorization: basicAuth
+    configuration = dfs_config.Configuration(username='USERNAME',password='PASSWORD')
+
+
+
+    with dfs_api_provider.ApiClient(configuration) as api_client:
+        # Create an instance of the API class
+        serp_api = SerpApi(api_client)
+
+        response = serp_api.google_web_mode_live_advanced([SerpGoogleWebModeLiveAdvancedRequestInfo(
+            language_code="en",
+            location_code=2840,
+            keyword="albert einstein",
+            resolve_goto_urls=True,
+        )]
+        )
+except ApiException as e:
+    print("Exception: %s\n" % e)
+```
+
+### Parameters
+
+    | Name | Type | Description  | Notes |
+    |------------- | ------------- | ------------- | -------------|
+    | **** | [**List&lt;List[Optional[SerpGoogleWebModeLiveAdvancedRequestInfo]]&gt;**](List[Optional[SerpGoogleWebModeLiveAdvancedRequestInfo]].md)|  | [optional] |
+
+
+
+### Return type
+
+[**SerpGoogleWebModeLiveAdvancedResponseInfo**](SerpGoogleWebModeLiveAdvancedResponseInfo.md)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful operation |  -  |
+
+<a id="googleWebModeLiveRegular"></a>
+# **googleWebModeLiveRegular**
+> SerpGoogleWebModeLiveRegularResponseInfo googleWebModeLiveRegular()
+
+
+### Example
+```python
+from dataforseo_client import configuration as dfs_config, api_client as dfs_api_provider
+from dataforseo_client.api.serp_api import SerpApi
+from dataforseo_client.rest import ApiException
+from dataforseo_client.models.list_optional_serp_google_web_mode_live_regular_request_info import List[Optional[SerpGoogleWebModeLiveRegularRequestInfo]]
+
+from pprint import pprint
+try:
+    # Configure HTTP basic authorization: basicAuth
+    configuration = dfs_config.Configuration(username='USERNAME',password='PASSWORD')
+
+
+
+    with dfs_api_provider.ApiClient(configuration) as api_client:
+        # Create an instance of the API class
+        serp_api = SerpApi(api_client)
+
+        response = serp_api.google_web_mode_live_regular([SerpGoogleWebModeLiveRegularRequestInfo(
+            language_code="en",
+            location_code=2840,
+            keyword="albert einstein",
+            resolve_goto_urls=True,
+        )]
+        )
+except ApiException as e:
+    print("Exception: %s\n" % e)
+```
+
+### Parameters
+
+    | Name | Type | Description  | Notes |
+    |------------- | ------------- | ------------- | -------------|
+    | **** | [**List&lt;List[Optional[SerpGoogleWebModeLiveRegularRequestInfo]]&gt;**](List[Optional[SerpGoogleWebModeLiveRegularRequestInfo]].md)|  | [optional] |
+
+
+
+### Return type
+
+[**SerpGoogleWebModeLiveRegularResponseInfo**](SerpGoogleWebModeLiveRegularResponseInfo.md)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful operation |  -  |
+
+<a id="googleWebModeLiveHtml"></a>
+# **googleWebModeLiveHtml**
+> SerpGoogleWebModeLiveHtmlResponseInfo googleWebModeLiveHtml()
+
+
+### Example
+```python
+from dataforseo_client import configuration as dfs_config, api_client as dfs_api_provider
+from dataforseo_client.api.serp_api import SerpApi
+from dataforseo_client.rest import ApiException
+from dataforseo_client.models.list_optional_serp_google_web_mode_live_html_request_info import List[Optional[SerpGoogleWebModeLiveHtmlRequestInfo]]
+
+from pprint import pprint
+try:
+    # Configure HTTP basic authorization: basicAuth
+    configuration = dfs_config.Configuration(username='USERNAME',password='PASSWORD')
+
+
+
+    with dfs_api_provider.ApiClient(configuration) as api_client:
+        # Create an instance of the API class
+        serp_api = SerpApi(api_client)
+
+        response = serp_api.google_web_mode_live_html([SerpGoogleWebModeLiveHtmlRequestInfo(
+            language_code="en",
+            location_code=2840,
+            keyword="albert einstein",
+        )]
+        )
+except ApiException as e:
+    print("Exception: %s\n" % e)
+```
+
+### Parameters
+
+    | Name | Type | Description  | Notes |
+    |------------- | ------------- | ------------- | -------------|
+    | **** | [**List&lt;List[Optional[SerpGoogleWebModeLiveHtmlRequestInfo]]&gt;**](List[Optional[SerpGoogleWebModeLiveHtmlRequestInfo]].md)|  | [optional] |
+
+
+
+### Return type
+
+[**SerpGoogleWebModeLiveHtmlResponseInfo**](SerpGoogleWebModeLiveHtmlResponseInfo.md)
 
 ### Authorization
 

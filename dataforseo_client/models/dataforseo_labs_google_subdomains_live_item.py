@@ -16,8 +16,8 @@ class DataforseoLabsGoogleSubdomainsLiveItem(BaseModel):
     """
     DataforseoLabsGoogleSubdomainsLiveItem
     """ # noqa: E501
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
-    subdomain: Optional[StrictStr] = Field(default=None, description=r"*returned subdomain*")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
+    subdomain: Optional[str] = Field(default=None, description=r"*returned subdomain*")
     metrics: Optional[Dict[str, Optional[DataforseoLabsMetricsInfo]]] = Field(default=None, description=r"*ranking data relevant to subdomain*")
     __properties: ClassVar[List[str]] = [
         "se_type", 
@@ -31,6 +31,7 @@ class DataforseoLabsGoogleSubdomainsLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

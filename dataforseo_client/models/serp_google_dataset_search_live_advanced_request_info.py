@@ -15,18 +15,18 @@ class SerpGoogleDatasetSearchLiveAdvancedRequestInfo(BaseModel):
     """
     SerpGoogleDatasetSearchLiveAdvancedRequestInfo
     """ # noqa: E501
-    keyword: Optional[StrictStr] = Field(default=None, description=r"*keyword*. **required field**. you can specify **up to 700 characters** in the `keyword` field. all %## will be decoded (plus character ‘+’ will be decoded to a space character). if you need to use the “%” character for your `keyword`, please specify it as “%25”;. if you need to use the “+” character for your `keyword`, please specify it as “%2B”;. learn more about rules and limitations of `keyword` and `keywords` fields in DataForSEO APIs in this [Help Center article](https://dataforseo.com/help-center/rules-and-limitations-of-keyword-and-keywords-fields-in-dataforseo-apis)")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"*search engine language code*. optional field if you don't specify `language_name`. if you use this field, you don't need to specify `language_name`. possible value:. `en`")
+    keyword: Optional[str] = Field(default=None, description=r"*keyword*. **required field**. you can specify **up to 700 characters** in the `keyword` field. all %## will be decoded (plus character ‘+’ will be decoded to a space character). if you need to use the “%” character for your `keyword`, please specify it as “%25”;. if you need to use the “+” character for your `keyword`, please specify it as “%2B”;. learn more about rules and limitations of `keyword` and `keywords` fields in DataForSEO APIs in this [Help Center article](https://dataforseo.com/help-center/rules-and-limitations-of-keyword-and-keywords-fields-in-dataforseo-apis)")
+    language_code: Optional[str] = Field(default=None, description=r"*search engine language code*. optional field if you don't specify `language_name`. if you use this field, you don't need to specify `language_name`. possible value:. `en`")
     depth: Optional[StrictInt] = Field(default=None, description=r"*parsing depth*. optional field. number of results in SERP. default value: `20`. max value: `200`. **Your account will be billed per each SERP containing up to 20 results;**. Setting depth above 20 may result in additional charges if the search engine returns more than 20 results;. If the specified depth is higher than the number of results in the response, the difference will be refunded to your account balance automatically.")
-    device: Optional[StrictStr] = Field(default=None, description=r"*device type*. optional field. return results for a specific device type. possible value: `desktop`")
-    language_name: Optional[StrictStr] = Field(default=None, description=r"*full name of search engine language*. optional field. if you use this field, you don't need to specify `language_code`. possible value:. `English`")
-    os: Optional[StrictStr] = Field(default=None, description=r"*device operating system*. optional field. choose from the following values: `windows`, `macos`. default value: `windows`")
-    tag: Optional[StrictStr] = Field(default=None, description=r"*user-defined task identifier*. optional field. *the character limit is 255*. you can use this parameter to identify the task and match it with the result. you will find the specified `tag` value in the `data` object of the response")
-    last_updated: Optional[StrictStr] = Field(default=None, description=r"*last time the dataset was updated*. optional field. possible values: `1m`, `1y`, `3y`")
-    file_formats: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*file formats of the dataset*. optional field. possible values: `other`, `archive`, `text`, `image`, `document`, `tabular`")
-    usage_rights: Optional[StrictStr] = Field(default=None, description=r"*usage rights of the dataset*. optional field. possible values: `commercial`, `noncommercial`")
+    device: Optional[str] = Field(default=None, description=r"*device type*. optional field. return results for a specific device type. possible value: `desktop`")
+    language_name: Optional[str] = Field(default=None, description=r"*full name of search engine language*. optional field. if you use this field, you don't need to specify `language_code`. possible value:. `English`")
+    os: Optional[str] = Field(default=None, description=r"*device operating system*. optional field. choose from the following values: `windows`, `macos`. default value: `windows`")
+    tag: Optional[str] = Field(default=None, description=r"*user-defined task identifier*. optional field. *the character limit is 255*. you can use this parameter to identify the task and match it with the result. you will find the specified `tag` value in the `data` object of the response")
+    last_updated: Optional[str] = Field(default=None, description=r"*last time the dataset was updated*. optional field. possible values: `1m`, `1y`, `3y`")
+    file_formats: Optional[List[Optional[str]]] = Field(default=None, description=r"*file formats of the dataset*. optional field. possible values: `other`, `archive`, `text`, `image`, `document`, `tabular`")
+    usage_rights: Optional[str] = Field(default=None, description=r"*usage rights of the dataset*. optional field. possible values: `commercial`, `noncommercial`")
     is_free: Optional[StrictBool] = Field(default=None, description=r"*indicates whether displayed datasets are free*. optional field. possible values: `true`, `false`")
-    topics: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*dataset topics*. optional field. possible values: `humanities`, `social_sciences`, `life_sciences`, `agriculture`, `natural_sciences`, `geo`, `computer`, `architecture_and_urban_planning`, `engineering`")
+    topics: Optional[List[Optional[str]]] = Field(default=None, description=r"*dataset topics*. optional field. possible values: `humanities`, `social_sciences`, `life_sciences`, `agriculture`, `natural_sciences`, `geo`, `computer`, `architecture_and_urban_planning`, `engineering`")
     __properties: ClassVar[List[str]] = [
         "keyword", 
         "language_code", 
@@ -48,6 +48,7 @@ class SerpGoogleDatasetSearchLiveAdvancedRequestInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

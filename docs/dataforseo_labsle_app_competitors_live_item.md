@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**se_type** | **StrictStr** | <em>search engine type</em> |[optional]|
-**app_id** | **StrictStr** | <em>id of the app in a POST array</em> |[optional]|
+**se_type** | **str** | <em>search engine type</em> |[optional]|
+**app_id** | **str** | <em>id of the app in a POST array</em> |[optional]|
 **avg_position** | **StrictFloat** | <em>average position of the app in Google Play SERP</em><br><strong>Note:</strong> average position is calculated for intersected keywords only;<br>the value for a given application may differ when combined with different target applications |[optional]|
 **sum_position** | **StrictInt** | <em>sum of all app positions in Google Play SERP</em><br><strong>Note:</strong> sum position is calculated for intersected keywords only;<br>the value for a given application may differ when combined with different target applications |[optional]|
 **intersections** | **StrictInt** | <em>number of intersecting keywords</em> |[optional]|

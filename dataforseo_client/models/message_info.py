@@ -15,8 +15,8 @@ class MessageInfo(BaseModel):
     """
     MessageInfo
     """ # noqa: E501
-    level: Optional[StrictStr] = Field(default=None, description=r"level of error. can take the following values: fatal, error, warning, info")
-    message: Optional[StrictStr] = Field(default=None, description=r"message associated with an error. message providing the details of the detected error")
+    level: Optional[str] = Field(default=None, description=r"level of error. can take the following values: fatal, error, warning, info")
+    message: Optional[str] = Field(default=None, description=r"message associated with an error. message providing the details of the detected error")
     __properties: ClassVar[List[str]] = [
         "level", 
         "message", 
@@ -28,6 +28,7 @@ class MessageInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -18,8 +18,8 @@ class MentionCarouselElement(BaseModel):
     """
     MentionCarouselElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"title of the row")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"title of the row")
     price: Optional[PriceInfo] = Field(default=None, description=r"price of the app element")
     rating: Optional[RatingInfo] = Field(default=None, description=r"the element’s rating . the popularity rate based on reviews and displayed in SERP")
     mentioned_in: Optional[List[Optional[LinkElement]]] = Field(default=None, description=r"additional elements in the mention_carousel item")
@@ -37,6 +37,7 @@ class MentionCarouselElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

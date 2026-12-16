@@ -15,7 +15,7 @@ class ChannelSubscribersCount(BaseModel):
     """
     ChannelSubscribersCount
     """ # noqa: E501
-    displayed_count: Optional[StrictStr] = Field(default=None, description=r"*displayed subscriber count*.             subscriber count as displayed on YouTube")
+    displayed_count: Optional[str] = Field(default=None, description=r"*displayed subscriber count*.             subscriber count as displayed on YouTube")
     count: Optional[StrictInt] = Field(default=None, description=r"*subscriber count*")
     __properties: ClassVar[List[str]] = [
         "displayed_count", 
@@ -28,6 +28,7 @@ class ChannelSubscribersCount(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

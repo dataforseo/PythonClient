@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**type** | **StrictStr** | type of element |[optional]|
-**date** | **StrictStr** | <em>date for which the data is provided</em> |[optional]|
+**type** | **str** | type of element |[optional]|
+**date** | **str** | <em>date for which the data is provided</em> |[optional]|
 **total_count** | **StrictInt** | <em>total number of results in our database relevant to your request</em> |[optional]|
 **rank** | **StrictInt** | <em>rank of all URLs citing the <code>keyword</code></em><br>normalized sum of ranks of all URLs citing the target <code>keyword</code> for the given date |[optional]|
 **top_domains** | **List[Optional[TopDomainInfo]]** | <em>top domains citing the target keyword</em><br>contains objects with top domains citing the target category and citation count per each domain |[optional]|

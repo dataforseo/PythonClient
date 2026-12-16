@@ -15,19 +15,19 @@ class AiOptimizationLlmMentionsAvailableFiltersResultInfo(BaseModel):
     """
     AiOptimizationLlmMentionsAvailableFiltersResultInfo
     """ # noqa: E501
-    search: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    search_mentions: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    target_metrics: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    multi_target_metrics: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    top_mentioned_domains: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    top_mentioned_pages: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    top_mentioned_brands: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    top_mentioned_brand_categories: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    target_metrics_lite: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    top_mentioned_domains_lite: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    top_mentioned_pages_lite: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    top_mentioned_brands_lite: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    top_mentioned_brand_categories_lite: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
+    search: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    search_mentions: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    target_metrics: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    multi_target_metrics: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    top_mentioned_domains: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    top_mentioned_pages: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    top_mentioned_brands: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    top_mentioned_brand_categories: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    target_metrics_lite: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    top_mentioned_domains_lite: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    top_mentioned_pages_lite: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    top_mentioned_brands_lite: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    top_mentioned_brand_categories_lite: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "search", 
         "search_mentions", 
@@ -50,6 +50,7 @@ class AiOptimizationLlmMentionsAvailableFiltersResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

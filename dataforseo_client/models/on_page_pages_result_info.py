@@ -17,9 +17,9 @@ class OnPagePagesResultInfo(BaseModel):
     """
     OnPagePagesResultInfo
     """ # noqa: E501
-    crawl_progress: Optional[StrictStr] = Field(default=None, description=r"status of the crawling sessionpossible values: in_progress, finished")
+    crawl_progress: Optional[str] = Field(default=None, description=r"status of the crawling sessionpossible values: in_progress, finished")
     crawl_status: Optional[CrawlStatusInfo] = Field(default=None, description=r"details of the crawling session")
-    search_after_token: Optional[StrictStr] = Field(default=None, description=r"")
+    search_after_token: Optional[str] = Field(default=None, description=r"")
     current_offset: Optional[StrictInt] = Field(default=None, description=r"")
     total_items_count: Optional[StrictInt] = Field(default=None, description=r"total number of relevant items in the database")
     items_count: Optional[StrictInt] = Field(default=None, description=r"number of items in the results array")
@@ -40,6 +40,7 @@ class OnPagePagesResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

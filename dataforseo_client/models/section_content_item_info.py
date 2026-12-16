@@ -16,8 +16,8 @@ class SectionContentItemInfo(BaseModel):
     """
     SectionContentItemInfo
     """ # noqa: E501
-    text: Optional[StrictStr] = Field(default=None, description=r"secondary content on the page. you can find more information about content priority calculation in this help center article")
-    url: Optional[StrictStr] = Field(default=None, description=r"page URL.. displayed in case the text is a link anchor")
+    text: Optional[str] = Field(default=None, description=r"secondary content on the page. you can find more information about content priority calculation in this help center article")
+    url: Optional[str] = Field(default=None, description=r"page URL.. displayed in case the text is a link anchor")
     urls: Optional[List[Optional[ContentUrlInfo]]] = Field(default=None, description=r"contains other URLs and anchors found in the content element")
     __properties: ClassVar[List[str]] = [
         "text", 
@@ -31,6 +31,7 @@ class SectionContentItemInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

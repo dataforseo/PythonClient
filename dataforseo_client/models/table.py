@@ -15,9 +15,9 @@ class Table(BaseModel):
     """
     Table
     """ # noqa: E501
-    table_element: Optional[StrictStr] = Field(default=None, description=r"name assigned to the table element. possible values:. table_element")
-    table_header: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"column names")
-    table_content: Optional[List[Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"the content of the table. one line of the table in this element of the array")
+    table_element: Optional[str] = Field(default=None, description=r"name assigned to the table element. possible values:. table_element")
+    table_header: Optional[List[Optional[str]]] = Field(default=None, description=r"column names")
+    table_content: Optional[List[Optional[List[Optional[str]]]]] = Field(default=None, description=r"the content of the table. one line of the table in this element of the array")
     __properties: ClassVar[List[str]] = [
         "table_element", 
         "table_header", 
@@ -30,6 +30,7 @@ class Table(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

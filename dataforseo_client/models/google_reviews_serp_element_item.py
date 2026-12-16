@@ -18,26 +18,26 @@ class GoogleReviewsSerpElementItem(BaseSerpApiElementItem):
     """
     GoogleReviewsSerpElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    page: Optional[StrictInt] = Field(default=None, description=r"*search results page number*. indicates the number of the SERP page on which the element is located")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
+    xpath: Optional[str] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
     rectangle: Optional[AiModeRectangleInfo] = Field(default=None, description=r"*rectangle parameters*. contains cartesian coordinates and pixel dimensions of the result's snippet in SERP. equals `null` if `calculate_rectangles` in the POST request is not set to `true`")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*group rank in SERP*. position within a group of elements with identical `type` values;. positions of elements with different `type` values are omitted from `rank_group`;. always equals `0` for `desktop`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in SERP*. absolute position among all the elements in SERP. always equals `0` for `desktop`")
+    page: Optional[StrictInt] = Field(default=None, description=r"*search results page number*. indicates the number of the SERP page on which the element is located")
     reviews_count: Optional[StrictInt] = Field(default=None, description=r"*the number of reviews*")
     rating: Optional[RatingInfo] = Field(default=None, description=r"*the element's rating*. the popularity rate based on reviews and displayed in SERP;. if there is none, equals `null`")
-    place_id: Optional[StrictStr] = Field(default=None, description=r"*the identifier of a place*")
-    feature: Optional[StrictStr] = Field(default=None, description=r"*the additional feature of the review*")
-    cid: Optional[StrictStr] = Field(default=None, description=r"*google-defined client id*")
+    place_id: Optional[str] = Field(default=None, description=r"*the identifier of a place*")
+    feature: Optional[str] = Field(default=None, description=r"*the additional feature of the review*")
+    cid: Optional[str] = Field(default=None, description=r"*google-defined client id*")
     __properties: ClassVar[List[str]] = [
         "type", 
-        "page", 
         "position", 
         "xpath", 
         "rectangle", 
         "rank_group", 
         "rank_absolute", 
+        "page", 
         "reviews_count", 
         "rating", 
         "place_id", 
@@ -51,6 +51,7 @@ class GoogleReviewsSerpElementItem(BaseSerpApiElementItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:
@@ -70,12 +71,12 @@ class GoogleReviewsSerpElementItem(BaseSerpApiElementItem):
         _dict = {}
 
         _dict['type'] = self.type
-        _dict['page'] = self.page
         _dict['position'] = self.position
         _dict['xpath'] = self.xpath
         _dict['rectangle'] = self.rectangle.to_dict() if self.rectangle else None
         _dict['rank_group'] = self.rank_group
         _dict['rank_absolute'] = self.rank_absolute
+        _dict['page'] = self.page
         _dict['reviews_count'] = self.reviews_count
         _dict['rating'] = self.rating.to_dict() if self.rating else None
         _dict['place_id'] = self.place_id
@@ -94,12 +95,12 @@ class GoogleReviewsSerpElementItem(BaseSerpApiElementItem):
 
         _obj = cls.model_validate({
             "type": obj.get("type"),
-            "page": obj.get("page"),
             "position": obj.get("position"),
             "xpath": obj.get("xpath"),
             "rectangle": AiModeRectangleInfo.from_dict(obj["rectangle"]) if obj.get("rectangle") is not None else None,
             "rank_group": obj.get("rank_group"),
             "rank_absolute": obj.get("rank_absolute"),
+            "page": obj.get("page"),
             "reviews_count": obj.get("reviews_count"),
             "rating": RatingInfo.from_dict(obj["rating"]) if obj.get("rating") is not None else None,
             "place_id": obj.get("place_id"),

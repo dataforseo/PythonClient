@@ -18,9 +18,9 @@ class PriceInfo(BaseModel):
     current: Optional[StrictFloat] = Field(default=None, description=r"current price. indicates the current price of the product or service featured in the result")
     regular: Optional[StrictFloat] = Field(default=None, description=r"regular price. indicates the regular price of the product or service with no discounts applied")
     max_value: Optional[StrictFloat] = Field(default=None, description=r"the maximum price. the maximum price of the product or service as indicated in the result")
-    currency: Optional[StrictStr] = Field(default=None, description=r"currency of the listed price. ISO code of the currency applied to the price")
+    currency: Optional[str] = Field(default=None, description=r"currency of the listed price. ISO code of the currency applied to the price")
     is_price_range: Optional[StrictBool] = Field(default=None, description=r"price is provided as a range. indicates whether a price is provided in a range")
-    displayed_price: Optional[StrictStr] = Field(default=None, description=r"price string in the result. raw price string as provided in the result")
+    displayed_price: Optional[str] = Field(default=None, description=r"price string in the result. raw price string as provided in the result")
     __properties: ClassVar[List[str]] = [
         "current", 
         "regular", 
@@ -36,6 +36,7 @@ class PriceInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -18,10 +18,10 @@ class ChatGptTextElementItem(BaseChatGptLlmScraperElementItem):
     """
     ChatGptTextElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*group rank in a ChatGPT result*. position within a group of elements with identical `type` values. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in a ChatGPT result*. absolute position among all the elements")
-    markdown: Optional[StrictStr] = Field(default=None, description=r"*content of the element in markdown format*. content of the result formatted in the [markdown markup language](https://en.wikipedia.org/wiki/Markdown)")
+    markdown: Optional[str] = Field(default=None, description=r"*content of the element in markdown format*. content of the result formatted in the [markdown markup language](https://en.wikipedia.org/wiki/Markdown)")
     sources: Optional[List[Optional[SourceInfo]]] = Field(default=None, description=r"*array of sources*")
     brand_entities: Optional[List[Optional[ChatGptBrandEntity]]] = Field(default=None, description=r"*array of brand entities*. contains information on brands mentioned in the text")
     __properties: ClassVar[List[str]] = [
@@ -39,6 +39,7 @@ class ChatGptTextElementItem(BaseChatGptLlmScraperElementItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

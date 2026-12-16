@@ -16,8 +16,8 @@ class AiOptimizationLlmMentionsTimeseriesDeltaLiveResultInfo(BaseModel):
     """
     AiOptimizationLlmMentionsTimeseriesDeltaLiveResultInfo
     """ # noqa: E501
-    items_count: Optional[StrictInt] = Field(default=None, description=r"*the number of results returned in the `items` array*")
-    items: Optional[List[Optional[AiOptimizationLlmMentionsTimeseriesDeltaLiveItem]]] = Field(default=None, description=r"*contains relevant LLM mentions timeseries data*")
+    items_count: Optional[StrictInt] = Field(default=None, description=r"the number of results returned in the items array")
+    items: Optional[List[Optional[AiOptimizationLlmMentionsTimeseriesDeltaLiveItem]]] = Field(default=None, description=r"contains relevant LLM mentions timeseries data")
     __properties: ClassVar[List[str]] = [
         "items_count", 
         "items", 
@@ -29,6 +29,7 @@ class AiOptimizationLlmMentionsTimeseriesDeltaLiveResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

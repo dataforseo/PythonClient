@@ -16,8 +16,8 @@ class HtmlItemInfo(BaseModel):
     HtmlItemInfo
     """ # noqa: E501
     page: Optional[StrictInt] = Field(default=None, description=r"*serial number of the returned HTML page*")
-    date: Optional[StrictStr] = Field(default=None, description=r"*date and time when the HTML page was scanned*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. `2019-11-15 12:57:46 +00:00`")
-    html: Optional[StrictStr] = Field(default=None, description=r"*HTML* *page*")
+    date: Optional[str] = Field(default=None, description=r"*date and time when the HTML page was scanned*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. `2019-11-15 12:57:46 +00:00`")
+    html: Optional[str] = Field(default=None, description=r"*HTML* *page*")
     __properties: ClassVar[List[str]] = [
         "page", 
         "date", 
@@ -30,6 +30,7 @@ class HtmlItemInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

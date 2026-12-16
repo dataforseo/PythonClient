@@ -22,7 +22,7 @@ class BaseLocalBusinessLink(BaseModel):
     """
     BaseLocalBusinessLink
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     __properties: ClassVar[List[str]] = [
         "type", 
         ]
@@ -39,6 +39,7 @@ class BaseLocalBusinessLink(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

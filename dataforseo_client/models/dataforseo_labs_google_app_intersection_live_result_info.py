@@ -16,10 +16,10 @@ class DataforseoLabsGoogleAppIntersectionLiveResultInfo(BaseModel):
     """
     DataforseoLabsGoogleAppIntersectionLiveResultInfo
     """ # noqa: E501
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
-    app_ids: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"*ids of the apps in a POST array*")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
+    app_ids: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"*ids of the apps in a POST array*")
     location_code: Optional[StrictInt] = Field(default=None, description=r"*location code in a POST array*")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"*language code in a POST array*")
+    language_code: Optional[str] = Field(default=None, description=r"*language code in a POST array*")
     total_count: Optional[StrictInt] = Field(default=None, description=r"*total amount of results in our database relevant to your request*")
     items_count: Optional[StrictInt] = Field(default=None, description=r"*the number of results returned in the `items` array*")
     items: Optional[List[Optional[DataforseoLabsleAppIntersectionLiveItem]]] = Field(default=None, description=r"*contains data related to the ranking keywords for the app specified in the `app_id` field*")
@@ -39,6 +39,7 @@ class DataforseoLabsGoogleAppIntersectionLiveResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

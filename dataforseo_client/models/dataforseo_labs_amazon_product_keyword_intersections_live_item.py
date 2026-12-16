@@ -17,7 +17,7 @@ class DataforseoLabsAmazonProductKeywordIntersectionsLiveItem(BaseModel):
     """
     DataforseoLabsAmazonProductKeywordIntersectionsLiveItem
     """ # noqa: E501
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
     keyword_data: Optional[AmazonKeywordData] = Field(default=None, description=r"*keyword data for the returned keyword*")
     intersection_result: Optional[Dict[str, Optional[AmazonInfo]]] = Field(default=None, description=r"*data on the intersection*")
     __properties: ClassVar[List[str]] = [
@@ -32,6 +32,7 @@ class DataforseoLabsAmazonProductKeywordIntersectionsLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

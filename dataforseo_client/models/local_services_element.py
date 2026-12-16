@@ -16,13 +16,13 @@ class LocalServicesElement(BaseModel):
     """
     LocalServicesElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of a given link element*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*source URL*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain where a link points*")
-    description: Optional[StrictStr] = Field(default=None, description=r"*link description*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of a given link element*")
+    url: Optional[str] = Field(default=None, description=r"*source URL*")
+    domain: Optional[str] = Field(default=None, description=r"*domain where a link points*")
+    description: Optional[str] = Field(default=None, description=r"*link description*")
     rating: Optional[RatingInfo] = Field(default=None, description=r"*the item's rating*. the popularity rate based on reviews and displayed in SERP;. if there is none, equals `null`")
-    profile_image_url: Optional[StrictStr] = Field(default=None, description=r"*URL of the image featured in the element*")
+    profile_image_url: Optional[str] = Field(default=None, description=r"*URL of the image featured in the element*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "title", 
@@ -39,6 +39,7 @@ class LocalServicesElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

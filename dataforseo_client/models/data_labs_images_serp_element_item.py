@@ -18,16 +18,16 @@ class DataLabsImagesSerpElementItem(BaseDataforseoLabsApiElementItem):
     """
     DataLabsImagesSerpElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*position within a group of elements with identical `type` values*.             positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in SERP*.             absolute position among all the elements in SERP")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in SERP*.             can take the following values:.             `left`, `right`")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the result in SERP*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*relevant URL in SERP*")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in SERP*.             can take the following values:.             `left`, `right`")
+    xpath: Optional[str] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    title: Optional[str] = Field(default=None, description=r"*title of the result in SERP*")
+    url: Optional[str] = Field(default=None, description=r"*relevant URL in SERP*")
     items: Optional[List[Optional[AiModeImagesElementInfo]]] = Field(default=None, description=r"*historical SERPs and related data found in the database*")
-    related_image_searches: Optional[RelatedImageSearchesElement] = Field(default=None, description=r"*contains keywords and images related to the specified search term*.             if there are none, equals `null`", deprecated=True)
+    related_image_searches: Optional[List[Optional[RelatedImageSearchesElement]]] = Field(default=None, description=r"*contains keywords and images related to the specified search term*.             if there are none, equals `null`", deprecated=True)
     __properties: ClassVar[List[str]] = [
         "type", 
         "se_type", 
@@ -47,6 +47,7 @@ class DataLabsImagesSerpElementItem(BaseDataforseoLabsApiElementItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:
@@ -79,7 +80,12 @@ class DataLabsImagesSerpElementItem(BaseDataforseoLabsApiElementItem):
                 if _item:
                     items_items.append(_item.to_dict())
             _dict['items'] = items_items
-        _dict['related_image_searches'] = self.related_image_searches.to_dict() if self.related_image_searches else None
+        related_image_searches_items = []
+        if self.related_image_searches:
+            for _item in self.related_image_searches:
+                if _item:
+                    related_image_searches_items.append(_item.to_dict())
+            _dict['related_image_searches'] = related_image_searches_items
         return _dict
 
 
@@ -101,7 +107,7 @@ class DataLabsImagesSerpElementItem(BaseDataforseoLabsApiElementItem):
             "title": obj.get("title"),
             "url": obj.get("url"),
             "items": [AiModeImagesElementInfo.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None,
-            "related_image_searches": RelatedImageSearchesElement.from_dict(obj["related_image_searches"]) if obj.get("related_image_searches") is not None else None,
+            "related_image_searches": [RelatedImageSearchesElement.from_dict(_item) for _item in obj["related_image_searches"]] if obj.get("related_image_searches") is not None else None,
         })
 
         additional_properties = {k: v for k, v in obj.items() if k not in cls.__properties}

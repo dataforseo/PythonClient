@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**title** | **StrictStr** | the title of response |[optional]|
-**text** | **StrictStr** | the content of response |[optional]|
-**language** | **StrictStr** | language of the response |[optional]|
-**response_id** | **StrictStr** | ID of the response |[optional]|
-**timestamp** | **StrictStr** | the time of publication |[optional]|
+**title** | **str** | the title of response |[optional]|
+**text** | **str** | the content of response |[optional]|
+**language** | **str** | language of the response |[optional]|
+**response_id** | **str** | ID of the response |[optional]|
+**timestamp** | **str** | the time of publication |[optional]|

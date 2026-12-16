@@ -16,9 +16,9 @@ class PricesByDates(BaseModel):
     PricesByDates
     """ # noqa: E501
     price: Optional[StrictFloat] = Field(default=None, description=r"*price per night*")
-    currency: Optional[StrictStr] = Field(default=None, description=r"*price currency*. `USD` is applied by default, unless specified in the POST array")
-    check_in_date: Optional[StrictStr] = Field(default=None, description=r"")
-    check_out_date: Optional[StrictStr] = Field(default=None, description=r"")
+    currency: Optional[str] = Field(default=None, description=r"*price currency*. `USD` is applied by default, unless specified in the POST array")
+    check_in_date: Optional[str] = Field(default=None, description=r"")
+    check_out_date: Optional[str] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "price", 
         "currency", 
@@ -32,6 +32,7 @@ class PricesByDates(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

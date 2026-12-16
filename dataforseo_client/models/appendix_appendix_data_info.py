@@ -17,11 +17,13 @@ class AppendixAppendixDataInfo(BaseModel):
     """ # noqa: E501
     user_data: Optional[StrictFloat] = Field(default=None, description=r"")
     errors: Optional[StrictFloat] = Field(default=None, description=r"")
+    goto_url_converter: Optional[StrictFloat] = Field(default=None, description=r"")
     status: Optional[StrictFloat] = Field(default=None, description=r"")
     test: Optional[StrictFloat] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "user_data", 
         "errors", 
+        "goto_url_converter", 
         "status", 
         "test", 
         ]
@@ -32,6 +34,7 @@ class AppendixAppendixDataInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:
@@ -52,6 +55,7 @@ class AppendixAppendixDataInfo(BaseModel):
 
         _dict['user_data'] = self.user_data
         _dict['errors'] = self.errors
+        _dict['goto_url_converter'] = self.goto_url_converter
         _dict['status'] = self.status
         _dict['test'] = self.test
         return _dict
@@ -68,6 +72,7 @@ class AppendixAppendixDataInfo(BaseModel):
         _obj = cls.model_validate({
             "user_data": obj.get("user_data"),
             "errors": obj.get("errors"),
+            "goto_url_converter": obj.get("goto_url_converter"),
             "status": obj.get("status"),
             "test": obj.get("test"),
         })

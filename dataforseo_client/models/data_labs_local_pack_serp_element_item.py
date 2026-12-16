@@ -20,27 +20,27 @@ class DataLabsLocalPackSerpElementItem(BaseDataforseoLabsApiElementItem):
     """
     DataLabsLocalPackSerpElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*position within a group of elements with identical `type` values*.             positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in SERP*.             absolute position among all the elements in SERP")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in SERP*.             can take the following values:.             `left`, `right`")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the result in SERP*")
-    description: Optional[StrictStr] = Field(default=None, description=r"*description of the results element in SERP*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*subdomain in SERP*")
-    phone: Optional[StrictStr] = Field(default=None, description=r"*phone number*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*relevant URL in SERP*")
-    is_paid: Optional[StrictBool] = Field(default=None, description=r"*indicates whether the element is an ad*")
-    rating: Optional[RatingInfo] = Field(default=None, description=r"*the item's rating*.             the popularity rate based on reviews and displayed in SERP")
-    main_domain: Optional[StrictStr] = Field(default=None, description=r"*primary domain name in SERP*")
-    relative_url: Optional[StrictStr] = Field(default=None, description=r"*URL in SERP that does not specify the HTTPs protocol and domain name*")
-    etv: Optional[StrictFloat] = Field(default=None, description=r"*estimated traffic volume*.             estimated organic monthly traffic to the domain or webpage;.             calculated as the product of CTR (click-through-rate) and search volume values of all keywords the domain or webpage rank for;.             learn more about how the metric is calculated in [this help center article](https://dataforseo.com/help-center/how-is-etv-calculated)")
-    estimated_paid_traffic_cost: Optional[StrictFloat] = Field(default=None, description=r"*estimated cost of converting organic search traffic into paid*.             represents the estimated monthly cost of running ads for all keywords that a domain or webpage ranks for;.             the metric is calculated as the product of organic `etv` and paid `cpc` values and indicates the cost of driving the estimated volume of monthly organic traffic through PPC advertising in Google Search;.             learn more about how the metric is calculated in [this help center article](https://dataforseo.com/help-center/how-is-traffic-cost-calculated)")
-    clickstream_etv: Optional[StrictFloat] = Field(default=None, description=r"*estimated traffic volume based on clickstream data*.             calculated as the product of click-through-rate and clickstream search volume values of all keywords the domain or webpage ranks for;.             to retrieve results for this field, the parameter `include_clickstream_data` must be set to `true`;.             learn more about how the metric is calculated in this [help center article](https://dataforseo.com/help-center/whats-clickstream-estimated-traffic-volume-and-how-is-it-calculated)")
-    rank_changes: Optional[RankChanges] = Field(default=None, description=r"*changes in rankings*.             contains information about the ranking changes of the SERP element since the `previous_updated_time`")
-    backlinks_info: Optional[BacklinksInfo] = Field(default=None, description=r"*backlinks information for the relevant page URL*")
-    rank_info: Optional[RankInfo] = Field(default=None, description=r"*page and domain rank information*")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in SERP*.             can take the following values:.             `left`, `right`")
+    xpath: Optional[str] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    title: Optional[str] = Field(default=None, description=r"title of the result in SERP")
+    description: Optional[str] = Field(default=None, description=r"description of the results element in SERP")
+    domain: Optional[str] = Field(default=None, description=r"subdomain in SERP")
+    phone: Optional[str] = Field(default=None, description=r"phone number")
+    url: Optional[str] = Field(default=None, description=r"relevant URL in SERP")
+    is_paid: Optional[StrictBool] = Field(default=None, description=r"indicates whether the element is an ad")
+    rating: Optional[RatingInfo] = Field(default=None, description=r"the item's rating             the popularity rate based on reviews and displayed in SERP")
+    main_domain: Optional[str] = Field(default=None, description=r"primary domain name in SERP")
+    relative_url: Optional[str] = Field(default=None, description=r"URL in SERP that does not specify the HTTPs protocol and domain name")
+    etv: Optional[StrictFloat] = Field(default=None, description=r"estimated traffic volume            estimated organic monthly traffic to the domain            calculated as the product of CTR (click-through-rate) and search volume values of the returned keyword            learn more about how the metric is calculated in this help center article")
+    estimated_paid_traffic_cost: Optional[StrictFloat] = Field(default=None, description=r"estimated cost of paid monthly search traffic            represents the estimated cost of paid monthly traffic (USD) based on etv and cpc values            learn more about how the metric is calculated in this help center article")
+    clickstream_etv: Optional[StrictFloat] = Field(default=None, description=r"estimated traffic volume based on clickstream data            calculated as the product of click-through-rate and clickstream search volume values of all keywords the domain ranks for            to retrieve results for this field, the parameter include_clickstream_data must be set to true            learn more about how the metric is calculated in this help center article")
+    rank_changes: Optional[RankChanges] = Field(default=None, description=r"changes in rankings            contains information about the ranking changes of the SERP element since the previous_updated_time")
+    backlinks_info: Optional[BacklinksInfo] = Field(default=None, description=r"backlinks information for the ranked website")
+    rank_info: Optional[RankInfo] = Field(default=None, description=r"page and domain rank information")
     __properties: ClassVar[List[str]] = [
         "type", 
         "se_type", 
@@ -71,6 +71,7 @@ class DataLabsLocalPackSerpElementItem(BaseDataforseoLabsApiElementItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

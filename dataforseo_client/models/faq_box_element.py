@@ -19,9 +19,9 @@ class FaqBoxElement(BaseModel):
     .. deprecated::
     
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the link*")
-    description: Optional[StrictStr] = Field(default=None, description=r"*description of the hotel booking element*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of the link*")
+    description: Optional[str] = Field(default=None, description=r"*description of the hotel booking element*")
     links: Optional[List[Optional[LinkElement]]] = Field(default=None, description=r"*link of the element*")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -36,6 +36,7 @@ class FaqBoxElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

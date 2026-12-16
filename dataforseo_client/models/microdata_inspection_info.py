@@ -16,7 +16,7 @@ class MicrodataInspectionInfo(BaseModel):
     """
     MicrodataInspectionInfo
     """ # noqa: E501
-    types: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*parent microdata types*. for a full list of available types, please visit [schema.org](https://schema.org/docs/full.html)")
+    types: Optional[List[Optional[str]]] = Field(default=None, description=r"*parent microdata types*. for a full list of available types, please visit [schema.org](https://schema.org/docs/full.html)")
     fields: Optional[List[Optional[MicrodataFieldsInfo]]] = Field(default=None, description=r"*microdata fields*. an array of objects containing data fields related to the certain microdata type")
     __properties: ClassVar[List[str]] = [
         "types", 
@@ -29,6 +29,7 @@ class MicrodataInspectionInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

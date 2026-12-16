@@ -16,9 +16,9 @@ class BusinessDataServiceInfo(BaseModel):
     """
     BusinessDataServiceInfo
     """ # noqa: E501
-    category: Optional[StrictStr] = Field(default=None, description=r"*business category*. Google My Business general category that best describes the services provided by the business entity")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the element in SERP*. the name of the business entity for which the results are collected")
-    snippet: Optional[StrictStr] = Field(default=None, description=r"*additional information on the business entity*")
+    category: Optional[str] = Field(default=None, description=r"*business category*. Google My Business general category that best describes the services provided by the business entity")
+    title: Optional[str] = Field(default=None, description=r"*title of the element in SERP*. the name of the business entity for which the results are collected")
+    snippet: Optional[str] = Field(default=None, description=r"*additional information on the business entity*")
     price: Optional[PriceInfo] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "category", 
@@ -33,6 +33,7 @@ class BusinessDataServiceInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

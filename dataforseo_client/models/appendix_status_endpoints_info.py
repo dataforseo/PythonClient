@@ -15,8 +15,8 @@ class AppendixStatusEndpointsInfo(BaseModel):
     """
     AppendixStatusEndpointsInfo
     """ # noqa: E501
-    endpoint: Optional[StrictStr] = Field(default=None, description=r"*name of the endpoint*. the list of possible endpoints:. `task_get`. `task_post`. `live`. `postback/pingback`")
-    status: Optional[StrictStr] = Field(default=None, description=r"*current status*. you can find all information about your API statuses for the last 60 days [here](https://status.dataforseo.com/). the list of possible current statuses:. `major_outage`. `partial_outage`. `long_response_time`. `long_execution_time`. `webhook_delay`. `send_delay`")
+    endpoint: Optional[str] = Field(default=None, description=r"*name of the endpoint*. the list of possible endpoints:. `task_get`. `task_post`. `live`. `postback/pingback`")
+    status: Optional[str] = Field(default=None, description=r"*current status*. you can find all information about your API statuses for the last 60 days [here](https://status.dataforseo.com/). the list of possible current statuses:. `major_outage`. `partial_outage`. `long_response_time`. `long_execution_time`. `webhook_delay`. `send_delay`")
     __properties: ClassVar[List[str]] = [
         "endpoint", 
         "status", 
@@ -28,6 +28,7 @@ class AppendixStatusEndpointsInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -16,7 +16,7 @@ class OnPageWaterfallItem(BaseModel):
     """
     OnPageWaterfallItem
     """ # noqa: E501
-    page_url: Optional[StrictStr] = Field(default=None, description=r"*URL of the page*")
+    page_url: Optional[str] = Field(default=None, description=r"*URL of the page*")
     time_to_interactive: Optional[StrictInt] = Field(default=None, description=r"*[Time To Interactive (TTI)](https://web.dev/interactive/) metric*. the time it takes until the user can interact with a page (in milliseconds)")
     dom_complete: Optional[StrictInt] = Field(default=None, description=r"*time to load resources*. the time it takes until the page and all of its subresources are downloaded (in milliseconds)")
     connection_time: Optional[StrictInt] = Field(default=None, description=r"*time to connect to a server*. the time it takes until the connection with a server is established (in milliseconds)")
@@ -49,6 +49,7 @@ class OnPageWaterfallItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

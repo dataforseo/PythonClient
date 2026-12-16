@@ -15,7 +15,7 @@ class BacklinksBulkNewLostBacklinksLiveItem(BaseModel):
     """
     BacklinksBulkNewLostBacklinksLiveItem
     """ # noqa: E501
-    target: Optional[StrictStr] = Field(default=None, description=r"*domain, subdomain or webpage from a POST array*")
+    target: Optional[str] = Field(default=None, description=r"*domain, subdomain or webpage from a POST array*")
     new_backlinks: Optional[StrictInt] = Field(default=None, description=r"*number of new backlinks*. number of new backlinks pointing to the `target`")
     lost_backlinks: Optional[StrictInt] = Field(default=None, description=r"*number of lost backlinks*. number of lost backlinks of the `target`")
     __properties: ClassVar[List[str]] = [
@@ -30,6 +30,7 @@ class BacklinksBulkNewLostBacklinksLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -17,14 +17,14 @@ class AppStoreSearchOrganic(BaseModel):
     """
     AppStoreSearchOrganic
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*position within a group of elements with identical `type` values*. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in SERP*. absolute position among all the elements in SERP")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
-    app_id: Optional[StrictStr] = Field(default=None, description=r"*id of the app in a POST array*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the app*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*URL to the app page on App Store*")
-    icon: Optional[StrictStr] = Field(default=None, description=r"*URL to the app icon*")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
+    app_id: Optional[str] = Field(default=None, description=r"*id of the app in a POST array*")
+    title: Optional[str] = Field(default=None, description=r"*title of the app*")
+    url: Optional[str] = Field(default=None, description=r"*URL to the app page on App Store*")
+    icon: Optional[str] = Field(default=None, description=r"*URL to the app icon*")
     reviews_count: Optional[StrictInt] = Field(default=None, description=r"*the total number of reviews of the app*")
     rating: Optional[RatingInfo] = Field(default=None, description=r"*average rating of the app*")
     is_free: Optional[StrictBool] = Field(default=None, description=r"*indicates whether the app is free*")
@@ -50,6 +50,7 @@ class AppStoreSearchOrganic(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

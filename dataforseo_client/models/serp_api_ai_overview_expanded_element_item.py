@@ -18,10 +18,10 @@ class SerpApiAiOverviewExpandedElementItem(BaseSerpApiAiOverviewElementItem):
     """
     SerpApiAiOverviewExpandedElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the element*")
-    text: Optional[StrictStr] = Field(default=None, description=r"*additional text of the element in SERP*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
+    title: Optional[str] = Field(default=None, description=r"*title of the element*")
+    text: Optional[str] = Field(default=None, description=r"*additional text of the element in SERP*")
     components: Optional[List[Optional[AiOverviewExpandedComponent]]] = Field(default=None, description=r"*array of components of the element*")
     references: Optional[List[Optional[AiModeAiOverviewReferenceInfo]]] = Field(default=None, description=r"*references relevant to the element*. includes references to webpages that were used to generate the `ai_overview_element`")
     __properties: ClassVar[List[str]] = [
@@ -39,6 +39,7 @@ class SerpApiAiOverviewExpandedElementItem(BaseSerpApiAiOverviewElementItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

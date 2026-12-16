@@ -5,12 +5,12 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**type** | **StrictStr** | type of element |[optional]|
-**network_address** | **StrictStr** | <em>address of the referring subnetwork or IP</em> |[optional]|
+**type** | **str** | type of element |[optional]|
+**network_address** | **str** | <em>address of the referring subnetwork or IP</em> |[optional]|
 **rank** | **StrictInt** | <em>network rank</em><br>rank volume that a referring network passes to the <code>target</code><br><code>rank</code> is calculated based on the method for node ranking in a linked database - a principle used in the original Google PageRank algorithm<br>learn more about the metric and how it is calculated in <a href='https://dataforseo.com/help-center/what_is_rank_in_backlinks_api' rel='noopener noreferrer' target='_blank'>this help center article</a> |[optional]|
 **backlinks** | **StrictInt** | <em>indicates the number of backlinks pointing to the <code>target</code></em> |[optional]|
-**first_seen** | **StrictStr** | <em>date and time when our crawler found the backlink for the first time</em><br>in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”<br>example:<br><code>2019-11-15 12:57:46 +00:00</code> |[optional]|
-**lost_date** | **StrictStr** | <em>date and time when the last backlink from this domain was lost</em><br>indicates the date and time when our crawler visited the page and it responded with 4xx or 5xx status code or the last backlink was removed<br>in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”<br>example:<br><code>2017-01-24 13:20:59 +00:00</code> |[optional]|
+**first_seen** | **str** | <em>date and time when our crawler found the backlink for the first time</em><br>in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”<br>example:<br><code>2019-11-15 12:57:46 +00:00</code> |[optional]|
+**lost_date** | **str** | <em>date and time when the last backlink from this domain was lost</em><br>indicates the date and time when our crawler visited the page and it responded with 4xx or 5xx status code or the last backlink was removed<br>in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”<br>example:<br><code>2017-01-24 13:20:59 +00:00</code> |[optional]|
 **broken_backlinks** | **StrictInt** | <em>number of broken backlinks</em><br>number of broken backlinks pointing to the domain |[optional]|
 **broken_pages** | **StrictInt** | <em>number of broken pages</em><br>number of pages that respond with 4xx or 5xx status codes where backlinks are pointing to |[optional]|
 **referring_domains** | **StrictInt** | <em>indicates the number of referring domains</em><br>referring domains include subdomains that are counted as separate domains for this metric |[optional]|

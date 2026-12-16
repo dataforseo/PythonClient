@@ -17,4 +17,4 @@
 **events_lost_to_budget** | **StrictInt** | <em>indicates the event lost count due to insufficient input budget</em> |[optional]|
 **est_reach_audience_size** | **StrictInt** | <em>monthly estimated user count</em> |[optional]|
 **est_reach_impressions** | **StrictInt** | <em>monthly estimated impressions</em> |[optional]|
-**currency** | **StrictStr** | <em>currency name</em><p>example: <code>USDollar</code> |[optional]|
+**currency** | **str** | <em>currency name</em><p>example: <code>USDollar</code> |[optional]|

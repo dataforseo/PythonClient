@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**type** | **StrictStr** | type of element |[optional]|
-**title** | **StrictStr** | <em>title of a given link element</em> |[optional]|
-**snippet** | **StrictStr** | <em>text alongside the link title</em> |[optional]|
-**url** | **StrictStr** | <em>source URL</em> |[optional]|
+**type** | **str** | type of element |[optional]|
+**title** | **str** | <em>title of a given link element</em> |[optional]|
+**snippet** | **str** | <em>text alongside the link title</em> |[optional]|
+**url** | **str** | <em>source URL</em> |[optional]|

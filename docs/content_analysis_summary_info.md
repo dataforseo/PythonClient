@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**type** | **StrictStr** | type of element |[optional]|
+**type** | **str** | type of element |[optional]|
 **total_count** | **StrictInt** | <em>total amount of results in our database relevant to your request</em> |[optional]|
 **rank** | **StrictInt** | <em>rank of all URLs citing the <code>keyword</code></em><br>normalized sum of ranks of all URLs citing the target <code>keyword</code> |[optional]|
 **top_domains** | **List[Optional[TopDomainInfo]]** | <em>top domains citing the target keyword</em><br>contains objects with top domains citing the target keword and citation count per each domain |[optional]|

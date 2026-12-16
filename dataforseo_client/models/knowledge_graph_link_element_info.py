@@ -15,12 +15,12 @@ class KnowledgeGraphLinkElementInfo(BaseModel):
     """
     KnowledgeGraphLinkElementInfo
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the result in SERP*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*relevant URL in SERP*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain in SERP*")
-    snippet: Optional[StrictStr] = Field(default=None, description=r"*text alongside the link title*")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of the result in SERP*")
+    url: Optional[str] = Field(default=None, description=r"*relevant URL in SERP*")
+    domain: Optional[str] = Field(default=None, description=r"*domain in SERP*")
+    snippet: Optional[str] = Field(default=None, description=r"*text alongside the link title*")
+    xpath: Optional[str] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "title", 
@@ -36,6 +36,7 @@ class KnowledgeGraphLinkElementInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

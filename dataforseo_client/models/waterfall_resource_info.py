@@ -16,9 +16,9 @@ class WaterfallResourceInfo(BaseModel):
     """
     WaterfallResourceInfo
     """ # noqa: E501
-    resource_type: Optional[StrictStr] = Field(default=None, description=r"")
-    url: Optional[StrictStr] = Field(default=None, description=r"*resource URL*")
-    initiator: Optional[StrictStr] = Field(default=None, description=r"*resource initiator*")
+    resource_type: Optional[str] = Field(default=None, description=r"")
+    url: Optional[str] = Field(default=None, description=r"*resource URL*")
+    initiator: Optional[str] = Field(default=None, description=r"*resource initiator*")
     duration_time: Optional[StrictInt] = Field(default=None, description=r"*total time it takes until a browser receives a complete response from a server (in milliseconds)*")
     fetch_start: Optional[StrictInt] = Field(default=None, description=r"*time to start downloading the HTML resource*. the amount of time the browser needs to start downloading a page")
     fetch_end: Optional[StrictInt] = Field(default=None, description=r"*time to complete downloading the HTML resource*. the amount of time the browser needs to complete downloading a page")
@@ -41,6 +41,7 @@ class WaterfallResourceInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

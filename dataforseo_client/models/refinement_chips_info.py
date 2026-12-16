@@ -16,8 +16,8 @@ class RefinementChipsInfo(BaseModel):
     """
     RefinementChipsInfo
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"the XPath of the element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    xpath: Optional[str] = Field(default=None, description=r"the XPath of the element")
     items: Optional[List[Optional[RefinementChipsElement]]] = Field(default=None, description=r"items of the element")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -31,6 +31,7 @@ class RefinementChipsInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

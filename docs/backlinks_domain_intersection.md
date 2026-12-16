@@ -5,12 +5,12 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**type** | **StrictStr** | type of element |[optional]|
-**target** | **StrictStr** | <em>domain that links to the corresponding target from the POST array</em> |[optional]|
+**type** | **str** | type of element |[optional]|
+**target** | **str** | <em>domain that links to the corresponding target from the POST array</em> |[optional]|
 **rank** | **StrictInt** | <em>rank referred to the <code>target</code> from the POST array</em><br>indicates the rank that the referring domain (<code>target</code> above) refers to your target from the POST array;<br><code>rank</code> is calculated based on the method for node ranking in a linked database - a principle used in the original Google PageRank algorithm<br>learn more about the metric and how it is calculated in <a href='https://dataforseo.com/help-center/what_is_rank_in_backlinks_api' rel='noopener noreferrer' target='_blank'>this help center article</a> |[optional]|
 **backlinks** | **StrictInt** | <em>indicates the number of backlinks</em> |[optional]|
-**first_seen** | **StrictStr** | <em>date and time when our crawler found the backlink from this <code>target</code> for the first time</em><br>in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”<br>example:<br><code>2019-11-15 12:57:46 +00:00</code> |[optional]|
-**lost_date** | **StrictStr** | <em>date and time when the last backlink from this <code>target</code> was lost</em><br>indicates the date and time when our crawler visited the page and it responded with 4xx or 5xx status code or the last backlink was removed<br>in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”<br>example:<br><code>2019-11-15 12:57:46 +00:00</code> |[optional]|
+**first_seen** | **str** | <em>date and time when our crawler found the backlink from this <code>target</code> for the first time</em><br>in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”<br>example:<br><code>2019-11-15 12:57:46 +00:00</code> |[optional]|
+**lost_date** | **str** | <em>date and time when the last backlink from this <code>target</code> was lost</em><br>indicates the date and time when our crawler visited the page and it responded with 4xx or 5xx status code or the last backlink was removed<br>in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”<br>example:<br><code>2019-11-15 12:57:46 +00:00</code> |[optional]|
 **backlinks_spam_score** | **StrictInt** | <em>average spam score of the backlinks pointing to the <code>target</code></em><br>learn more about how the metric is calculated on <a href='https://dataforseo.com/help-center/what-is-spam-score-and-how-is-it-calculated' rel='noopener noreferrer' target='_blank'>this help center page</a> |[optional]|
 **broken_backlinks** | **StrictInt** | <em>number of broken backlinks</em> |[optional]|
 **broken_pages** | **StrictInt** | <em>number of broken pages</em> |[optional]|
@@ -27,4 +27,4 @@
 **referring_links_attributes** | **Dict[str, Optional[StrictInt]]** | <em>link attributes of the referring links</em><br>indicates link attributes of the referring links and the link count per each attribute |[optional]|
 **referring_links_platform_types** | **Dict[str, Optional[StrictInt]]** | <em>types of referring platforms</em><br>indicates referring platform types and link count per each platform<p>possible values: <code>cms</code>, <code>blogs</code>, <code>ecommerce</code>, <code>message-boards</code>, <code>wikis</code>, <code>news</code>, <code>organization</code> |[optional]|
 **referring_links_semantic_locations** | **Dict[str, Optional[StrictInt]]** | <em>semantic locations of the referring links</em><br>indicates semantic elements in HTML where the referring links are located and the link count per each semantic location<br>you can get the full list of semantic elements <a href='https://www.w3schools.com/html/html5_semantic_elements.asp' rel='noopener noreferrer' target='_blank'>here</a> |[optional]|
-**referring_links_countries** | **Any** | <em>ISO country codes of the referring links</em><br>indicates ISO country codes of the domains where the referring links are located and the link count per each country |[optional]|
+**referring_links_countries** | **Dict[str, Optional[StrictInt]]** | <em>ISO country codes of the referring links</em><br>indicates ISO country codes of the domains where the referring links are located and the link count per each country |[optional]|

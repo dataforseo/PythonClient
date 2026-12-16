@@ -16,8 +16,8 @@ class DataforseoLabsGoogleCompetitorsDomainLiveItem(BaseModel):
     """
     DataforseoLabsGoogleCompetitorsDomainLiveItem
     """ # noqa: E501
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain name*")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
+    domain: Optional[str] = Field(default=None, description=r"*domain name*")
     avg_position: Optional[StrictFloat] = Field(default=None, description=r"*average position of the domain in SERP*. **Note:** average position is calculated for intersected keywords only;. the value for a given domain may differ when combined with different target websites")
     sum_position: Optional[StrictInt] = Field(default=None, description=r"*sum of all domain positions in SERP*. **Note:** average position is calculated for intersected keywords only;. the value for a given domain may differ when combined with different target websites")
     intersections: Optional[StrictInt] = Field(default=None, description=r"*number of intersecting keywords*")
@@ -41,6 +41,7 @@ class DataforseoLabsGoogleCompetitorsDomainLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

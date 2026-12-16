@@ -8,6 +8,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set, Any, Dict, List
 from typing_extensions import Self
 
+from dataforseo_client.models.crawl_status_info import CrawlStatusInfo
 from dataforseo_client.models.on_page_html_resource_item import OnPageHtmlResourceItem
 
 
@@ -16,9 +17,9 @@ class OnPageInstantPagesResultInfo(BaseModel):
     """
     OnPageInstantPagesResultInfo
     """ # noqa: E501
-    crawl_progress: Optional[StrictStr] = Field(default=None, description=r"status of the crawling sessionpossible values: in_progress, finished")
-    crawl_status: Optional[Any] = Field(default=None, description=r"details of the crawling sessionin this case the value will be null")
-    crawl_gateway_address: Optional[StrictStr] = Field(default=None, description=r"crawler ip addressdisplays the IP address used by the crawler to initiate the current crawling sessionyou can find the full list of IPs used by our crawler in the Overview section")
+    crawl_progress: Optional[str] = Field(default=None, description=r"status of the crawling sessionpossible values: in_progress, finished")
+    crawl_status: Optional[CrawlStatusInfo] = Field(default=None, description=r"details of the crawling sessionin this case the value will be null")
+    crawl_gateway_address: Optional[str] = Field(default=None, description=r"crawler ip addressdisplays the IP address used by the crawler to initiate the current crawling sessionyou can find the full list of IPs used by our crawler in the Overview section")
     items_count: Optional[StrictInt] = Field(default=None, description=r"number of items in the results array")
     items: Optional[List[Optional[OnPageHtmlResourceItem]]] = Field(default=None, description=r"items array")
     __properties: ClassVar[List[str]] = [
@@ -35,6 +36,7 @@ class OnPageInstantPagesResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:
@@ -54,7 +56,7 @@ class OnPageInstantPagesResultInfo(BaseModel):
         _dict = {}
 
         _dict['crawl_progress'] = self.crawl_progress
-        _dict['crawl_status'] = self.crawl_status
+        _dict['crawl_status'] = self.crawl_status.to_dict() if self.crawl_status else None
         _dict['crawl_gateway_address'] = self.crawl_gateway_address
         _dict['items_count'] = self.items_count
         items_items = []
@@ -76,7 +78,7 @@ class OnPageInstantPagesResultInfo(BaseModel):
 
         _obj = cls.model_validate({
             "crawl_progress": obj.get("crawl_progress"),
-            "crawl_status": obj.get("crawl_status"),
+            "crawl_status": CrawlStatusInfo.from_dict(obj["crawl_status"]) if obj.get("crawl_status") is not None else None,
             "crawl_gateway_address": obj.get("crawl_gateway_address"),
             "items_count": obj.get("items_count"),
             "items": [OnPageHtmlResourceItem.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None,

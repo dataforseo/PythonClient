@@ -5,4 +5,4 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**items** | **List[Optional[StrictStr]]** | <em>additional items present in the element</em><br>if there are none, equals <code>null</code> |[optional]|
+**items** | **List[Optional[str]]** | <em>additional items present in the element</em><br>if there are none, equals <code>null</code> |[optional]|

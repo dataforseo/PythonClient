@@ -18,10 +18,10 @@ class AiOverviewExpandedComponent(BaseModel):
     """
     AiOverviewExpandedComponent
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*reference page title*")
-    text: Optional[StrictStr] = Field(default=None, description=r"*reference text*. text snippet from the page that was used to generate the `ai_overview_element`")
-    markdown: Optional[StrictStr] = Field(default=None, description=r"*content of the element in markdown format*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*reference page title*")
+    text: Optional[str] = Field(default=None, description=r"*reference text*. text snippet from the page that was used to generate the `ai_overview_element`")
+    markdown: Optional[str] = Field(default=None, description=r"*content of the element in markdown format*")
     images: Optional[List[Optional[AiModeImagesElementInfo]]] = Field(default=None, description=r"*images of the element*. if there is none, equals `null`")
     links: Optional[List[Optional[LinkElement]]] = Field(default=None, description=r"*sitelinks*. the links shown below some of Google's search results. if there are none, equals `null`")
     references: Optional[List[Optional[AiModeAiOverviewReferenceInfo]]] = Field(default=None, description=r"*references relevant to the element*. includes references to webpages that were used to generate the `ai_overview_element`")
@@ -41,6 +41,7 @@ class AiOverviewExpandedComponent(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

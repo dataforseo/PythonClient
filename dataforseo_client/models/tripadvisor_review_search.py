@@ -12,6 +12,7 @@ from dataforseo_client.models.rating_info import RatingInfo
 from dataforseo_client.models.image_url_info import ImageUrlInfo
 from dataforseo_client.models.business_data_user_profile_info import BusinessDataUserProfileInfo
 from dataforseo_client.models.review_response_item_info import ReviewResponseItemInfo
+from dataforseo_client.models.review_highlights import ReviewHighlights
 
 
 
@@ -19,23 +20,23 @@ class TripadvisorReviewSearch(BaseModel):
     """
     TripadvisorReviewSearch
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*position within a group of elements with identical `type` values*. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank among all the listed reviews*. absolute position among all reviews on the list")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the review in SERP*. can take the following values: `right`")
-    url: Optional[StrictStr] = Field(default=None, description=r"*URL of the review*")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the review in SERP*. can take the following values: `right`")
+    url: Optional[str] = Field(default=None, description=r"*URL of the review*")
     rating: Optional[RatingInfo] = Field(default=None, description=r"*the rating score submitted by the reviewer*")
-    date_of_visit: Optional[StrictStr] = Field(default=None, description=r"*date of the reviewer's visit to the local establishment*. in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'. example:. `2019-11-15 12:57:46 +00:00`")
-    timestamp: Optional[StrictStr] = Field(default=None, description=r"*date and time when the review was published*. in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'. example:. `2019-11-15 12:57:46 +00:00`")
-    review_id: Optional[StrictStr] = Field(default=None, description=r"*ID of the review*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the review*")
-    review_text: Optional[StrictStr] = Field(default=None, description=r"*content of the review*")
-    language: Optional[StrictStr] = Field(default=None, description=r"*language of the review text*")
-    original_language: Optional[StrictStr] = Field(default=None, description=r"*language of the untranslated review text*")
+    date_of_visit: Optional[str] = Field(default=None, description=r"*date of the reviewer's visit to the local establishment*. in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'. example:. `2019-11-15 12:57:46 +00:00`")
+    timestamp: Optional[str] = Field(default=None, description=r"*date and time when the review was published*. in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'. example:. `2019-11-15 12:57:46 +00:00`")
+    review_id: Optional[str] = Field(default=None, description=r"*ID of the review*")
+    title: Optional[str] = Field(default=None, description=r"*title of the review*")
+    review_text: Optional[str] = Field(default=None, description=r"*content of the review*")
+    language: Optional[str] = Field(default=None, description=r"*language of the review text*")
+    original_language: Optional[str] = Field(default=None, description=r"*language of the untranslated review text*")
     review_images: Optional[List[Optional[ImageUrlInfo]]] = Field(default=None, description=r"*contains URLs of the images used in the review*")
     user_profile: Optional[BusinessDataUserProfileInfo] = Field(default=None, description=r"*information from the reviewer's profile*")
     responses: Optional[List[Optional[ReviewResponseItemInfo]]] = Field(default=None, description=r"*contains information about the owner's response*")
-    review_highlights: Optional[Any] = Field(default=None, description=r"*review highlights*. contains highlighted review criteria and assessments")
+    review_highlights: Optional[List[Optional[ReviewHighlights]]] = Field(default=None, description=r"*review highlights*. contains highlighted review criteria and assessments")
     __properties: ClassVar[List[str]] = [
         "type", 
         "rank_group", 
@@ -62,6 +63,7 @@ class TripadvisorReviewSearch(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:
@@ -106,7 +108,12 @@ class TripadvisorReviewSearch(BaseModel):
                 if _item:
                     responses_items.append(_item.to_dict())
             _dict['responses'] = responses_items
-        _dict['review_highlights'] = self.review_highlights
+        review_highlights_items = []
+        if self.review_highlights:
+            for _item in self.review_highlights:
+                if _item:
+                    review_highlights_items.append(_item.to_dict())
+            _dict['review_highlights'] = review_highlights_items
         return _dict
 
 
@@ -135,7 +142,7 @@ class TripadvisorReviewSearch(BaseModel):
             "review_images": [ImageUrlInfo.from_dict(_item) for _item in obj["review_images"]] if obj.get("review_images") is not None else None,
             "user_profile": BusinessDataUserProfileInfo.from_dict(obj["user_profile"]) if obj.get("user_profile") is not None else None,
             "responses": [ReviewResponseItemInfo.from_dict(_item) for _item in obj["responses"]] if obj.get("responses") is not None else None,
-            "review_highlights": obj.get("review_highlights"),
+            "review_highlights": [ReviewHighlights.from_dict(_item) for _item in obj["review_highlights"]] if obj.get("review_highlights") is not None else None,
         })
 
         additional_properties = {k: v for k, v in obj.items() if k not in cls.__properties}

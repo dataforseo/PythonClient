@@ -15,9 +15,9 @@ class DataforseoLabsCarouselElement(BaseModel):
     """
     DataforseoLabsCarouselElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the result in SERP*")
-    sub_title: Optional[StrictStr] = Field(default=None, description=r"*subtitle of the item*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of the result in SERP*")
+    sub_title: Optional[str] = Field(default=None, description=r"*subtitle of the item*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "title", 
@@ -30,6 +30,7 @@ class DataforseoLabsCarouselElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -15,7 +15,7 @@ class DomainAnalyticsWhoisAvailableFiltersResultInfo(BaseModel):
     """
     DomainAnalyticsWhoisAvailableFiltersResultInfo
     """ # noqa: E501
-    overview: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
+    overview: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "overview", 
         ]
@@ -26,6 +26,7 @@ class DomainAnalyticsWhoisAvailableFiltersResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

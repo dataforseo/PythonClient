@@ -15,7 +15,7 @@ class ReviewMentionInfo(BaseModel):
     """
     ReviewMentionInfo
     """ # noqa: E501
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the evaluated criterion*")
+    title: Optional[str] = Field(default=None, description=r"*title of the evaluated criterion*")
     positive_score: Optional[StrictFloat] = Field(default=None, description=r"*positive score by criterion*")
     positive_count: Optional[StrictInt] = Field(default=None, description=r"*count of positive reviews by criterion*")
     negative_count: Optional[StrictInt] = Field(default=None, description=r"*count of negative reviews by criterion*")
@@ -36,6 +36,7 @@ class ReviewMentionInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

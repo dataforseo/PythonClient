@@ -16,7 +16,7 @@ class AiOptimizationAiKeywordDataKeywordsSearchVolumeLiveItem(BaseModel):
     """
     AiOptimizationAiKeywordDataKeywordsSearchVolumeLiveItem
     """ # noqa: E501
-    keyword: Optional[StrictStr] = Field(default=None, description=r"*specified keyword*")
+    keyword: Optional[str] = Field(default=None, description=r"*specified keyword*")
     ai_search_volume: Optional[StrictInt] = Field(default=None, description=r"*current AI search volume rate of a keyword*. learn more about this metric [here](https://dataforseo.com/help-center/what-is-ai-search-volume-in-dataforseo)")
     ai_monthly_searches: Optional[List[Optional[AiMonthlySearches]]] = Field(default=None, description=r"*monthly AI search volume rates*. array of objects with AI search volume rates in a certain month of a year")
     __properties: ClassVar[List[str]] = [
@@ -31,6 +31,7 @@ class AiOptimizationAiKeywordDataKeywordsSearchVolumeLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -771,7 +771,7 @@ class MerchantApi:
     @validate_call
     def merchant_google_locations_country(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -810,7 +810,7 @@ class MerchantApi:
     @validate_call
     def merchant_google_locations_country_with_http_info(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -849,7 +849,7 @@ class MerchantApi:
     @validate_call
     def merchant_google_locations_country_without_preload_content(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1440,7 +1440,7 @@ class MerchantApi:
     @validate_call
     def google_products_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1479,7 +1479,7 @@ class MerchantApi:
     @validate_call
     def google_products_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1518,7 +1518,7 @@ class MerchantApi:
     @validate_call
     def google_products_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1605,7 +1605,7 @@ class MerchantApi:
     @validate_call
     def google_products_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1644,7 +1644,7 @@ class MerchantApi:
     @validate_call
     def google_products_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1683,7 +1683,7 @@ class MerchantApi:
     @validate_call
     def google_products_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2118,7 +2118,7 @@ class MerchantApi:
     @validate_call
     def google_sellers_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2157,7 +2157,7 @@ class MerchantApi:
     @validate_call
     def google_sellers_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2196,7 +2196,7 @@ class MerchantApi:
     @validate_call
     def google_sellers_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2631,7 +2631,7 @@ class MerchantApi:
     @validate_call
     def google_product_info_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2670,7 +2670,7 @@ class MerchantApi:
     @validate_call
     def google_product_info_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2709,7 +2709,7 @@ class MerchantApi:
     @validate_call
     def google_product_info_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2796,7 +2796,7 @@ class MerchantApi:
     @validate_call
     def google_sellers_ad_url(
         self,
-        shop_ad_aclk: Annotated[StrictStr, Field(description="")],
+        shop_ad_aclk: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2835,7 +2835,7 @@ class MerchantApi:
     @validate_call
     def google_sellers_ad_url_with_http_info(
         self,
-        shop_ad_aclk: Annotated[StrictStr, Field(description="")],
+        shop_ad_aclk: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2874,7 +2874,7 @@ class MerchantApi:
     @validate_call
     def google_sellers_ad_url_without_preload_content(
         self,
-        shop_ad_aclk: Annotated[StrictStr, Field(description="")],
+        shop_ad_aclk: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3117,7 +3117,7 @@ class MerchantApi:
     @validate_call
     def amazon_locations_country(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3156,7 +3156,7 @@ class MerchantApi:
     @validate_call
     def amazon_locations_country_with_http_info(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3195,7 +3195,7 @@ class MerchantApi:
     @validate_call
     def amazon_locations_country_without_preload_content(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3786,7 +3786,7 @@ class MerchantApi:
     @validate_call
     def amazon_products_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3825,7 +3825,7 @@ class MerchantApi:
     @validate_call
     def amazon_products_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3864,7 +3864,7 @@ class MerchantApi:
     @validate_call
     def amazon_products_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4143,7 +4143,7 @@ class MerchantApi:
     @validate_call
     def amazon_products_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4182,7 +4182,7 @@ class MerchantApi:
     @validate_call
     def amazon_products_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4221,7 +4221,7 @@ class MerchantApi:
     @validate_call
     def amazon_products_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4848,7 +4848,7 @@ class MerchantApi:
     @validate_call
     def amazon_asin_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4887,7 +4887,7 @@ class MerchantApi:
     @validate_call
     def amazon_asin_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4926,7 +4926,7 @@ class MerchantApi:
     @validate_call
     def amazon_asin_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5205,7 +5205,7 @@ class MerchantApi:
     @validate_call
     def amazon_asin_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5244,7 +5244,7 @@ class MerchantApi:
     @validate_call
     def amazon_asin_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5283,7 +5283,7 @@ class MerchantApi:
     @validate_call
     def amazon_asin_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5910,7 +5910,7 @@ class MerchantApi:
     @validate_call
     def amazon_sellers_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5949,7 +5949,7 @@ class MerchantApi:
     @validate_call
     def amazon_sellers_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5988,7 +5988,7 @@ class MerchantApi:
     @validate_call
     def amazon_sellers_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6267,7 +6267,7 @@ class MerchantApi:
     @validate_call
     def amazon_sellers_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6306,7 +6306,7 @@ class MerchantApi:
     @validate_call
     def amazon_sellers_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6345,7 +6345,7 @@ class MerchantApi:
     @validate_call
     def amazon_sellers_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],

@@ -15,14 +15,14 @@ class OnPageAvailableFiltersResultInfo(BaseModel):
     """
     OnPageAvailableFiltersResultInfo
     """ # noqa: E501
-    resources: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    pages: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    non_indexable: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    links: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    pages_by_resource: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    redirect_chains: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    keyword_density: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    uncrawlable_resources: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
+    resources: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    pages: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    non_indexable: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    links: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    pages_by_resource: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    redirect_chains: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    keyword_density: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    uncrawlable_resources: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "resources", 
         "pages", 
@@ -40,6 +40,7 @@ class OnPageAvailableFiltersResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -5,4 +5,4 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**domain** | **StrictStr** | <em>domain in SERP</em> |[optional]|
+**domain** | **str** | <em>domain in SERP</em> |[optional]|

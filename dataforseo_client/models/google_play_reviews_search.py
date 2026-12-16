@@ -18,17 +18,17 @@ class GooglePlayReviewsSearch(BaseModel):
     """
     GooglePlayReviewsSearch
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*position within a group of elements with identical `type` values*. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank among all the listed reviews*. absolute position among all reviews on the list")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the review in SERP*. can take the following values: `left`")
-    version: Optional[StrictStr] = Field(default=None, description=r"*version of the app*. version of the app for which the review is submitted")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the review in SERP*. can take the following values: `left`")
+    version: Optional[str] = Field(default=None, description=r"*version of the app*. version of the app for which the review is submitted")
     rating: Optional[RatingInfo] = Field(default=None, description=r"*the rating score submitted by the reviewer*")
-    timestamp: Optional[StrictStr] = Field(default=None, description=r"*date and time when the review was published*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”;. example:. `2019-11-15 12:57:46 +00:00`")
-    id: Optional[StrictStr] = Field(default=None, description=r"*id of the review*")
+    timestamp: Optional[str] = Field(default=None, description=r"*date and time when the review was published*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”;. example:. `2019-11-15 12:57:46 +00:00`")
+    id: Optional[str] = Field(default=None, description=r"*id of the review*")
     helpful_count: Optional[StrictInt] = Field(default=None, description=r"*number of helpful votes*. indicates how many users considered the review helpful and voted with the thumbs up icon")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the review*. Google Play doesn't provide an option to title reviews, so this parameter will always equal `null`")
-    review_text: Optional[StrictStr] = Field(default=None, description=r"*content of the review*")
+    title: Optional[str] = Field(default=None, description=r"*title of the review*. Google Play doesn't provide an option to title reviews, so this parameter will always equal `null`")
+    review_text: Optional[str] = Field(default=None, description=r"*content of the review*")
     user_profile: Optional[AppUserProfileInfo] = Field(default=None, description=r"*user profile of the reviewer*")
     responses: Optional[List[Optional[ResponseDataInfo]]] = Field(default=None, description=r"*response from the developer*")
     __properties: ClassVar[List[str]] = [
@@ -53,6 +53,7 @@ class GooglePlayReviewsSearch(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -28,7 +28,7 @@ class KeywordsDataBingAudienceEstimationLiveResultInfo(BaseModel):
     events_lost_to_budget: Optional[StrictInt] = Field(default=None, description=r"*indicates the event lost count due to insufficient input budget*")
     est_reach_audience_size: Optional[StrictInt] = Field(default=None, description=r"*monthly estimated user count*")
     est_reach_impressions: Optional[StrictInt] = Field(default=None, description=r"*monthly estimated impressions*")
-    currency: Optional[StrictStr] = Field(default=None, description=r"*currency name*. example: `USDollar`")
+    currency: Optional[str] = Field(default=None, description=r"*currency name*. example: `USDollar`")
     __properties: ClassVar[List[str]] = [
         "est_impressions", 
         "est_audience_size", 
@@ -51,6 +51,7 @@ class KeywordsDataBingAudienceEstimationLiveResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

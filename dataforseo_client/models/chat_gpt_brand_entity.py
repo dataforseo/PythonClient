@@ -15,10 +15,10 @@ class ChatGptBrandEntity(BaseModel):
     """
     ChatGptBrandEntity
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*name of the brand*")
-    category: Optional[StrictStr] = Field(default=None, description=r"*category of the brand*")
-    markdown: Optional[StrictStr] = Field(default=None, description=r"*brand name in markdown format*. contains brand name formatted in the [markdown markup language](https://en.wikipedia.org/wiki/Markdown)")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*name of the brand*")
+    category: Optional[str] = Field(default=None, description=r"*category of the brand*")
+    markdown: Optional[str] = Field(default=None, description=r"*brand name in markdown format*. contains brand name formatted in the [markdown markup language](https://en.wikipedia.org/wiki/Markdown)")
     urls: Optional[Any] = Field(default=None, description=r"*array of URLs and domains relevant to the brand*")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -34,6 +34,7 @@ class ChatGptBrandEntity(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

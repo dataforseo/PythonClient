@@ -15,12 +15,12 @@ class AnnotationInfo(BaseModel):
     """
     AnnotationInfo
     """ # noqa: E501
-    title: Optional[StrictStr] = Field(default=None, description=r"*the domain name or title of the quoted source*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*redirect URL to the quoted source*. contains a Vertex AI redirect that leads to the original source")
-    direct_url: Optional[StrictStr] = Field(default=None, description=r"*direct URL to the quoted source*. contains the original source URL that the Vertex AI redirect in the `url` field leads to")
+    title: Optional[str] = Field(default=None, description=r"*the domain name or title of the quoted source*")
+    url: Optional[str] = Field(default=None, description=r"*redirect URL to the quoted source*. contains a Vertex AI redirect that leads to the original source")
+    direct_url: Optional[str] = Field(default=None, description=r"*direct URL to the quoted source*. contains the original source URL that the Vertex AI redirect in the `url` field leads to")
     start_index: Optional[StrictInt] = Field(default=None, description=r"*start of the annotation indexing*")
     end_index: Optional[StrictInt] = Field(default=None, description=r"*end of the annotation indexing*")
-    text: Optional[StrictStr] = Field(default=None, description=r"*text of the reasoning chain section*. text of the reasoning chain  section summarizing the model's thought process")
+    text: Optional[str] = Field(default=None, description=r"*text of the reasoning chain section*. text of the reasoning chain  section summarizing the model's thought process")
     __properties: ClassVar[List[str]] = [
         "title", 
         "url", 
@@ -36,6 +36,7 @@ class AnnotationInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

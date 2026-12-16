@@ -16,7 +16,7 @@ class OnPageMicrodataInfoItem(BaseModel):
     """
     OnPageMicrodataInfoItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     inspection_info: Optional[MicrodataInspectionInfo] = Field(default=None, description=r"*information related to microdata validation*")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -29,6 +29,7 @@ class OnPageMicrodataInfoItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

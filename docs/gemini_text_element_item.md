@@ -5,5 +5,5 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**original_text** | **StrictStr** | <em>unformatted text content of the element</em> |[optional]|
+**original_text** | **str** | <em>unformatted text content of the element</em> |[optional]|
 **sources** | **List[Optional[SourceInfo]]** | <em>array of sources</em> |[optional]|

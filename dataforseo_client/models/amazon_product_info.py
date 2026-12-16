@@ -21,22 +21,22 @@ class AmazonProductInfo(BaseModel):
     """
     AmazonProductInfo
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*position within a group of elements with identical `type` values*. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank*. absolute position among all the elements in the response array")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in Amazon SERP*. possible values:. `left`, `right`")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*product title*")
-    details: Optional[StrictStr] = Field(default=None, description=r"*product specs and other details*")
-    image_url: Optional[StrictStr] = Field(default=None, description=r"*the URL of the product image*")
-    author: Optional[StrictStr] = Field(default=None, description=r"*product brand name*")
-    data_asin: Optional[StrictStr] = Field(default=None, description=r"*ASIN of the product received in a POST array*")
-    parent_asin: Optional[StrictStr] = Field(default=None, description=r"*[parent ASIN](https://sellercentral.amazon.com/gp/help/external/help.html?itemID=8831&language=en-US&ref=mpbc_200779220_cont_8831&) of the product*")
-    product_asins: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*ASINs of all found product modifications*")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in Amazon SERP*. possible values:. `left`, `right`")
+    xpath: Optional[str] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    title: Optional[str] = Field(default=None, description=r"*product title*")
+    details: Optional[str] = Field(default=None, description=r"*product specs and other details*")
+    image_url: Optional[str] = Field(default=None, description=r"*the URL of the product image*")
+    author: Optional[str] = Field(default=None, description=r"*product brand name*")
+    data_asin: Optional[str] = Field(default=None, description=r"*ASIN of the product received in a POST array*")
+    parent_asin: Optional[str] = Field(default=None, description=r"*[parent ASIN](https://sellercentral.amazon.com/gp/help/external/help.html?itemID=8831&language=en-US&ref=mpbc_200779220_cont_8831&) of the product*")
+    product_asins: Optional[List[Optional[str]]] = Field(default=None, description=r"*ASINs of all found product modifications*")
     price_from: Optional[StrictFloat] = Field(default=None, description=r"*the lower limit of the product price range*. example:. `49.98`")
     price_to: Optional[StrictFloat] = Field(default=None, description=r"*the upper limit of the product price range*. example:. `384.99`")
-    percentage_discount: Optional[StrictStr] = Field(default=None, description=r"*value of the percentage discount*")
-    currency: Optional[StrictStr] = Field(default=None, description=r"*currency in the [ISO](https://en.wikipedia.org/wiki/ISO_4217) format*. example:. `USD`")
+    percentage_discount: Optional[str] = Field(default=None, description=r"*value of the percentage discount*")
+    currency: Optional[str] = Field(default=None, description=r"*currency in the [ISO](https://en.wikipedia.org/wiki/ISO_4217) format*. example:. `USD`")
     is_amazon_choice: Optional[StrictBool] = Field(default=None, description=r"*'Amazon's choice' label*. if the value is `true`, the product is marked with the 'Amazon's choice' label")
     rating: Optional[RatingElement] = Field(default=None, description=r"*product rating info*")
     is_newer_model_available: Optional[StrictBool] = Field(default=None, description=r"*indicates whether the newer model of the product is available*")
@@ -45,9 +45,9 @@ class AmazonProductInfo(BaseModel):
     newer_model: Optional[NewerModel] = Field(default=None, description=r"*information about the newer model of the product*")
     categories: Optional[List[Optional[Categories]]] = Field(default=None, description=r"*contains related product categories*")
     product_information: Optional[List[Optional[BaseMerchantAmazonProductInformationElementItem]]] = Field(default=None, description=r"*contains related product information*")
-    product_images_list: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*contains URLs for all images of the product displayed on the left side of the main image*")
-    product_videos_list: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*contains URLs for all videos of the product displayed on the right side of the main video*")
-    description: Optional[StrictStr] = Field(default=None, description=r"*contains description of the product*")
+    product_images_list: Optional[List[Optional[str]]] = Field(default=None, description=r"*contains URLs for all images of the product displayed on the left side of the main image*")
+    product_videos_list: Optional[List[Optional[str]]] = Field(default=None, description=r"*contains URLs for all videos of the product displayed on the right side of the main video*")
+    description: Optional[str] = Field(default=None, description=r"*contains description of the product*")
     is_available: Optional[StrictBool] = Field(default=None, description=r"*indicates whether the product is [available for ordering](https://www.amazon.com/gp/help/customer/display.html?nodeId=201910280)*. if the value is `true`, the product can be ordered")
     top_local_reviews: Optional[List[Optional[AmazonReviewItem]]] = Field(default=None, description=r"*array of objects with top reviews from target location*")
     top_global_reviews: Optional[List[Optional[AmazonReviewItem]]] = Field(default=None, description=r"*array of objects with top reviews from around the world*")
@@ -90,6 +90,7 @@ class AmazonProductInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

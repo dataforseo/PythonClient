@@ -15,7 +15,7 @@ class PreviewImage(BaseModel):
     """
     PreviewImage
     """ # noqa: E501
-    url: Optional[StrictStr] = Field(default=None, description=r"*search URL with refinement parameters*")
+    url: Optional[str] = Field(default=None, description=r"*search URL with refinement parameters*")
     height: Optional[StrictInt] = Field(default=None, description=r"*height of the preview image*")
     width: Optional[StrictInt] = Field(default=None, description=r"*width of the preview image*")
     __properties: ClassVar[List[str]] = [
@@ -30,6 +30,7 @@ class PreviewImage(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

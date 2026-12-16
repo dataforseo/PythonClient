@@ -16,11 +16,11 @@ class AiOptimizationLlmMentionsTopMentionedBrandCategoriesLiteLiveItem(BaseModel
     """
     AiOptimizationLlmMentionsTopMentionedBrandCategoriesLiteLiveItem
     """ # noqa: E501
-    brand_category: Optional[StrictStr] = Field(default=None, description=r"*brand category*. brand category identifier of aggregated metrics")
-    location: Optional[StrictInt] = Field(default=None, description=r"*location identifier*. location of aggregated metrics")
-    language: Optional[StrictStr] = Field(default=None, description=r"*language identifier*. language of aggregated metrics")
-    platform: Optional[StrictStr] = Field(default=None, description=r"*LLM platform identifiers*. LLM platform of aggregated metrics")
-    metrics: Optional[AggregatedMetricsInfoTotalInfo] = Field(default=None, description=r"*LLM metrics*. metrics aggregated by specific parameters and respective identifiers")
+    brand_category: Optional[str] = Field(default=None, description=r"brand categorybrand category identifier of aggregated metrics")
+    location: Optional[StrictInt] = Field(default=None, description=r"location identifierlocation of aggregated metrics")
+    language: Optional[str] = Field(default=None, description=r"language identifierlanguage of aggregated metrics")
+    platform: Optional[str] = Field(default=None, description=r"LLM platform identifiersLLM platform of aggregated metrics")
+    metrics: Optional[AggregatedMetricsInfoTotalInfo] = Field(default=None, description=r"LLM metricsmetrics aggregated by specific parameters and respective identifiers")
     __properties: ClassVar[List[str]] = [
         "brand_category", 
         "location", 
@@ -35,6 +35,7 @@ class AiOptimizationLlmMentionsTopMentionedBrandCategoriesLiteLiveItem(BaseModel
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

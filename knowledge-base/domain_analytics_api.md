@@ -140,8 +140,8 @@ with dfs_api_provider.ApiClient(configuration) as api_client:
     domain_analytics_api = DomainAnalyticsApi(api_client)
 
     response = domain_analytics_api.domain_analytics_id_list([DomainAnalyticsIdListRequestInfo(
-        datetime_from="2026-11-19 16:20:14 +00:00",
-        datetime_to="2026-11-21 16:20:14 +00:00",
+        datetime_from="2026-12-13 08:40:51 +00:00",
+        datetime_to="2026-12-15 08:40:51 +00:00",
         limit=10,
         offset=0,
         sort="desc",
@@ -327,8 +327,8 @@ with dfs_api_provider.ApiClient(configuration) as api_client:
 
     response = domain_analytics_api.technologies_technology_stats_live([DomainAnalyticsTechnologiesTechnologyStatsLiveRequestInfo(
         technology="jQuery",
-        date_from="2026-08-22",
-        date_to="2026-10-22",
+        date_from="2026-09-16",
+        date_to="2026-11-16",
     )]
     )
 ```

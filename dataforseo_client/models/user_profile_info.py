@@ -15,11 +15,11 @@ class UserProfileInfo(BaseModel):
     """
     UserProfileInfo
     """ # noqa: E501
-    name: Optional[StrictStr] = Field(default=None, description=r"")
-    avatar: Optional[StrictStr] = Field(default=None, description=r"")
-    url: Optional[StrictStr] = Field(default=None, description=r"*relevant url*")
+    name: Optional[str] = Field(default=None, description=r"")
+    avatar: Optional[str] = Field(default=None, description=r"")
+    url: Optional[str] = Field(default=None, description=r"*relevant url*")
     reviews_count: Optional[StrictInt] = Field(default=None, description=r"")
-    locations: Optional[StrictStr] = Field(default=None, description=r"")
+    locations: Optional[str] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "name", 
         "avatar", 
@@ -34,6 +34,7 @@ class UserProfileInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

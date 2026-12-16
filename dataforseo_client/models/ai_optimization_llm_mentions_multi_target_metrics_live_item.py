@@ -17,15 +17,15 @@ class AiOptimizationLlmMentionsMultiTargetMetricsLiveItem(BaseModel):
     """
     AiOptimizationLlmMentionsMultiTargetMetricsLiveItem
     """ # noqa: E501
-    key: Optional[StrictStr] = Field(default=None, description=r"*grouping key*. the specific identifier for the group dimension")
-    location: Optional[List[Optional[AggregatedMetricsItemInfo]]] = Field(default=None, description=r"*location-based grouping*. array of objects containing mention metrics segmented by geographical location")
-    language: Optional[List[Optional[AggregatedMetricsItemInfo]]] = Field(default=None, description=r"*language-based grouping*. array of objects containing mention metrics segmented by content language")
-    platform: Optional[List[Optional[AggregatedMetricsItemInfo]]] = Field(default=None, description=r"*platform-based grouping*. array of group elements containing mention metrics segmented by AI platform")
-    sources_domain: Optional[List[Optional[AggregatedMetricsItemInfo]]] = Field(default=None, description=r"*found top source domains relevant to the target*. array of objects containing data on top domains that are cited as sources in LLM responses. learn more about the sources and how to retrieve LLM citation data at our [Help Center](https://dataforseo.com/help-center/how-to-get-llm-citation-data-with-llm-mentions-api)")
-    search_results_domain: Optional[List[Optional[AggregatedMetricsItemInfo]]] = Field(default=None, description=r"*found top search results domains relevant to the target*. array of objects containing data on top domains that appear in search results related to LLM queries;. **Note:** available only for `chat_gpt`")
-    brand_entities_title: Optional[List[Optional[AggregatedMetricsItemInfo]]] = Field(default=None, description=r"*data on brand entities relevant to the target*. array of objects containing data on brand entity titles that appear in search results related to LLM queries. **Note:** available only for `chat_gpt`")
-    brand_entities_category: Optional[List[Optional[AggregatedMetricsItemInfo]]] = Field(default=None, description=r"*data on brand entities relevant to the target*. array of objects containing data on brand entity categories that appear in search results related to LLM queries;. **Note:** available only for `chat_gpt`")
-    total: Optional[AggregatedMetricsInfoTotalInfo] = Field(default=None, description=r"*data on total mentions and search volume for the target*")
+    key: Optional[str] = Field(default=None, description=r"grouping keythe specific identifier for the group dimension")
+    location: Optional[List[Optional[AggregatedMetricsItemInfo]]] = Field(default=None, description=r"location-based groupingarray of objects containing mention metrics segmented by geographical location")
+    language: Optional[List[Optional[AggregatedMetricsItemInfo]]] = Field(default=None, description=r"language-based groupingarray of objects containing mention metrics segmented by content language")
+    platform: Optional[List[Optional[AggregatedMetricsItemInfo]]] = Field(default=None, description=r"platform-based groupingarray of group elements containing mention metrics segmented by AI platform")
+    sources_domain: Optional[List[Optional[AggregatedMetricsItemInfo]]] = Field(default=None, description=r"found top source domains relevant to the targetarray of objects containing data on top domains that are cited as sources in LLM responseslearn more about the sources and how to retrieve LLM citation data at our Help Center")
+    search_results_domain: Optional[List[Optional[AggregatedMetricsItemInfo]]] = Field(default=None, description=r"found top search results domains relevant to the targetarray of objects containing data on top domains that appear in search results related to LLM queries;Note: available only for chat_gpt")
+    brand_entities_title: Optional[List[Optional[AggregatedMetricsItemInfo]]] = Field(default=None, description=r"data on brand entities relevant to the targetarray of objects containing data on brand entity titles that appear in search results related to LLM queriesNote: available only for chat_gpt")
+    brand_entities_category: Optional[List[Optional[AggregatedMetricsItemInfo]]] = Field(default=None, description=r"data on brand entities relevant to the targetarray of objects containing data on brand entity categories that appear in search results related to LLM queries;Note: available only for chat_gpt")
+    total: Optional[AggregatedMetricsInfoTotalInfo] = Field(default=None, description=r"data on total mentions and search volume for the target")
     __properties: ClassVar[List[str]] = [
         "key", 
         "location", 
@@ -44,6 +44,7 @@ class AiOptimizationLlmMentionsMultiTargetMetricsLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

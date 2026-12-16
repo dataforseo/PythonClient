@@ -16,12 +16,12 @@ class KeywordsDataGoogleAdsSearchVolumeTaskGetResultInfo(BaseModel):
     """
     KeywordsDataGoogleAdsSearchVolumeTaskGetResultInfo
     """ # noqa: E501
-    keyword: Optional[StrictStr] = Field(default=None, description=r"*keyword***keyword is returned with decoded %## (plus character '+' will be decoded to a space character)**")
-    spell: Optional[StrictStr] = Field(default=None, description=r"*correct spelling of the keyword*. **Note:**if the keyword in the POST array appears to be misspelled, data will be returned for the correctly spelled keyword;. we use the functionality of Google Ads API to check and validate the spelling of keywords, [learn more by this link](https://support.google.com/google-ads/answer/7476658)")
+    keyword: Optional[str] = Field(default=None, description=r"*keyword***keyword is returned with decoded %## (plus character '+' will be decoded to a space character)**")
+    spell: Optional[str] = Field(default=None, description=r"*correct spelling of the keyword*. **Note:**if the keyword in the POST array appears to be misspelled, data will be returned for the correctly spelled keyword;. we use the functionality of Google Ads API to check and validate the spelling of keywords, [learn more by this link](https://support.google.com/google-ads/answer/7476658)")
     location_code: Optional[StrictInt] = Field(default=None, description=r"*location code in a POST array*. if there is no data, then the value is_`null`n")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"*language code in a POST array*. if there is no data, then the value is_`null`n")
+    language_code: Optional[str] = Field(default=None, description=r"*language code in a POST array*. if there is no data, then the value is_`null`n")
     search_partners: Optional[StrictBool] = Field(default=None, description=r"*indicates whether data from partner networks included in the response*")
-    competition: Optional[StrictStr] = Field(default=None, description=r"*competition*. represents the relative amount of competition associated with the given keyword in paid SERP only;. this value is based on Google Ads data and can take the following values: `HIGH`, `MEDIUM`, `LOW`;. if there is no data the value is `null`;. learn more about the metric in [this help center article](https://dataforseo.com/help-center/what-is-competition)")
+    competition: Optional[str] = Field(default=None, description=r"*competition*. represents the relative amount of competition associated with the given keyword in paid SERP only;. this value is based on Google Ads data and can take the following values: `HIGH`, `MEDIUM`, `LOW`;. if there is no data the value is `null`;. learn more about the metric in [this help center article](https://dataforseo.com/help-center/what-is-competition)")
     competition_index: Optional[StrictInt] = Field(default=None, description=r"*competition*. represents the relative amount of competition associated with the given keyword in paid SERP only;. this value is based on Google Ads data and can be between 0 and 100 (inclusive);. if there is no data the value is `null`;. learn more about the metric in [this help center article](https://dataforseo.com/help-center/what-is-competition)")
     search_volume: Optional[StrictInt] = Field(default=None, description=r"*monthly average search volume rate*")
     low_top_of_page_bid: Optional[StrictFloat] = Field(default=None, description=r"*minimum bid for the ad to be displayed at the top of the first page*. indicates the value greater than about 20% of the lowest bids for which ads were displayed (based on Google Ads statistics for advertisers);. the value may differ depending on the location specified in a POST request")
@@ -49,6 +49,7 @@ class KeywordsDataGoogleAdsSearchVolumeTaskGetResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

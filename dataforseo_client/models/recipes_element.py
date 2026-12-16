@@ -16,13 +16,13 @@ class RecipesElement(BaseModel):
     """
     RecipesElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of a given link element*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*source URL*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain where a link points*")
-    source: Optional[StrictStr] = Field(default=None, description=r"*reference source name or title*")
-    description: Optional[StrictStr] = Field(default=None, description=r"*link description*")
-    time: Optional[StrictStr] = Field(default=None, description=r"*the total time it takes to prepare the cook the dish*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of a given link element*")
+    url: Optional[str] = Field(default=None, description=r"*source URL*")
+    domain: Optional[str] = Field(default=None, description=r"*domain where a link points*")
+    source: Optional[str] = Field(default=None, description=r"*reference source name or title*")
+    description: Optional[str] = Field(default=None, description=r"*link description*")
+    time: Optional[str] = Field(default=None, description=r"*the total time it takes to prepare the cook the dish*")
     rating: Optional[RatingInfo] = Field(default=None, description=r"*the item's rating*. the popularity rate based on reviews and displayed in SERP;. if there is none, equals `null`")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -41,6 +41,7 @@ class RecipesElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

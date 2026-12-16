@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from dataforseo_client.models.ai_optimization_l_lm_mentions_domain_element import AiOptimizationLLmMentionsDomainElement;
     from dataforseo_client.models.ai_optimization_l_lm_mentions_keyword_element import AiOptimizationLLmMentionsKeywordElement;
+    from dataforseo_client.models.ai_optimization_l_lm_mentions_url_element import AiOptimizationLLmMentionsUrlElement;
 
 
 
@@ -21,8 +22,8 @@ class BaseAiOptimizationLLmMentionsTargetElement(BaseModel):
     """
     BaseAiOptimizationLLmMentionsTargetElement
     """ # noqa: E501
-    search_scope: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"target domain search scope. optional field. possible values:. any, sources, search_results. default value: any")
-    search_filter: Optional[StrictStr] = Field(default=None, description=r"target domain search filter. optional field. possible values:. include, exclude. default value: include")
+    search_scope: Optional[List[Optional[str]]] = Field(default=None, description=r"target domain search scope. optional field. possible values:. any, sources, search_results. default value: any")
+    search_filter: Optional[str] = Field(default=None, description=r"target domain search filter. optional field. possible values:. include, exclude. default value: include")
     __properties: ClassVar[List[str]] = [
         "search_scope", 
         "search_filter", 
@@ -31,6 +32,7 @@ class BaseAiOptimizationLLmMentionsTargetElement(BaseModel):
     __discriminator_value_class_map: ClassVar[Dict[str, str]] = {
         'domain': 'AiOptimizationLLmMentionsDomainElement',
         'keyword': 'AiOptimizationLLmMentionsKeywordElement',
+        'url': 'AiOptimizationLLmMentionsUrlElement',
     }
 
     additional_properties: Dict[str, Any] = Field(default_factory=dict)
@@ -39,6 +41,7 @@ class BaseAiOptimizationLLmMentionsTargetElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:
@@ -73,7 +76,8 @@ class BaseAiOptimizationLLmMentionsTargetElement(BaseModel):
     @classmethod
     def from_dict(cls, obj: Dict[str, Any]) -> Optional[Union[
         AiOptimizationLLmMentionsDomainElement, 
-        AiOptimizationLLmMentionsKeywordElement
+        AiOptimizationLLmMentionsKeywordElement, 
+        AiOptimizationLLmMentionsUrlElement
     ]]:
         # look up the object type based on discriminator mapping
         object_type = cls.get_discriminator_value(obj)
@@ -82,5 +86,7 @@ class BaseAiOptimizationLLmMentionsTargetElement(BaseModel):
             return import_module("dataforseo_client.models.ai_optimization_l_lm_mentions_domain_element").AiOptimizationLLmMentionsDomainElement.from_dict(obj)
         if object_type == 'AiOptimizationLLmMentionsKeywordElement':
             return import_module("dataforseo_client.models.ai_optimization_l_lm_mentions_keyword_element").AiOptimizationLLmMentionsKeywordElement.from_dict(obj)
+        if object_type == 'AiOptimizationLLmMentionsUrlElement':
+            return import_module("dataforseo_client.models.ai_optimization_l_lm_mentions_url_element").AiOptimizationLLmMentionsUrlElement.from_dict(obj)
 
         return None

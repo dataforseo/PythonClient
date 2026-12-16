@@ -5,5 +5,5 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**title** | **StrictStr** | <em>title of the item</em> |[optional]|
-**url** | **StrictStr** | <em>URL</em> |[optional]|
+**title** | **str** | <em>title of the item</em> |[optional]|
+**url** | **str** | <em>URL</em> |[optional]|

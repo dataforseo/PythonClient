@@ -17,11 +17,11 @@ class GeminiTextElementItem(BaseGeminiLlmScraperElementItem):
     """
     GeminiTextElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*group rank in Gemini result*. position within a group of elements with identical `type` values. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in a Gemini result*. absolute position among all the elements in a Gemini result")
-    markdown: Optional[StrictStr] = Field(default=None, description=r"*content of the element in markdown format*. content of the result formatted in the [markdown markup language](https://en.wikipedia.org/wiki/Markdown)")
-    original_text: Optional[StrictStr] = Field(default=None, description=r"*unformatted text content of the element*")
+    markdown: Optional[str] = Field(default=None, description=r"*content of the element in markdown format*. content of the result formatted in the [markdown markup language](https://en.wikipedia.org/wiki/Markdown)")
+    original_text: Optional[str] = Field(default=None, description=r"*unformatted text content of the element*")
     sources: Optional[List[Optional[SourceInfo]]] = Field(default=None, description=r"*array of sources*")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -38,6 +38,7 @@ class GeminiTextElementItem(BaseGeminiLlmScraperElementItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

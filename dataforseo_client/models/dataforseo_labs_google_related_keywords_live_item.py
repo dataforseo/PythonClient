@@ -16,10 +16,10 @@ class DataforseoLabsGoogleRelatedKeywordsLiveItem(BaseModel):
     """
     DataforseoLabsGoogleRelatedKeywordsLiveItem
     """ # noqa: E501
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
     keyword_data: Optional[KeywordDataInfo] = Field(default=None, description=r"*keyword data for the returned keyword*")
     depth: Optional[StrictInt] = Field(default=None, description=r"*keyword search depth*")
-    related_keywords: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*list of related keywords*. represents the list of search queries which are related to the keyword returned in the array above")
+    related_keywords: Optional[List[Optional[str]]] = Field(default=None, description=r"*list of related keywords*. represents the list of search queries which are related to the keyword returned in the array above")
     __properties: ClassVar[List[str]] = [
         "se_type", 
         "keyword_data", 
@@ -33,6 +33,7 @@ class DataforseoLabsGoogleRelatedKeywordsLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

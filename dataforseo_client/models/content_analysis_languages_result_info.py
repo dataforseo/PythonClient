@@ -16,10 +16,10 @@ class ContentAnalysisLanguagesResultInfo(BaseModel):
     ContentAnalysisLanguagesResultInfo
     """ # noqa: E501
     location_code: Optional[StrictInt] = Field(default=None, description=r"")
-    location_name: Optional[StrictStr] = Field(default=None, description=r"")
+    location_name: Optional[str] = Field(default=None, description=r"")
     location_code_parent: Optional[StrictInt] = Field(default=None, description=r"")
-    country_iso_code: Optional[StrictStr] = Field(default=None, description=r"")
-    location_type: Optional[StrictStr] = Field(default=None, description=r"")
+    country_iso_code: Optional[str] = Field(default=None, description=r"")
+    location_type: Optional[str] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "location_code", 
         "location_name", 
@@ -34,6 +34,7 @@ class ContentAnalysisLanguagesResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

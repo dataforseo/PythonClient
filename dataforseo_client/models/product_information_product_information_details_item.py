@@ -16,9 +16,9 @@ class ProductInformationProductInformationDetailsItem(BaseMerchantAmazonProductI
     """
     ProductInformationProductInformationDetailsItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    section_name: Optional[StrictStr] = Field(default=None, description=r"*name of the section related to product information specified in the `contents`*")
-    body: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"*contains information specified about the product within the `section_name`*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    section_name: Optional[str] = Field(default=None, description=r"*name of the section related to product information specified in the `contents`*")
+    body: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"*contains information specified about the product within the `section_name`*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "section_name", 
@@ -31,6 +31,7 @@ class ProductInformationProductInformationDetailsItem(BaseMerchantAmazonProductI
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -21,37 +21,37 @@ class PaidSerpElementItem(BaseSerpApiElementItem):
     """
     PaidSerpElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    page: Optional[StrictInt] = Field(default=None, description=r"*search results page number*. indicates the number of the SERP page on which the element is located")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
+    xpath: Optional[str] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
     rectangle: Optional[AiModeRectangleInfo] = Field(default=None, description=r"*rectangle parameters*. contains cartesian coordinates and pixel dimensions of the result's snippet in SERP. equals `null` if `calculate_rectangles` in the POST request is not set to `true`")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*group rank in SERP*. position within a group of elements with identical `type` values. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in SERP*. absolute position among all the elements found in SERP**note** values are returned in the ascending order, with values corresponding to advanced SERP features omitted from the results;. to get all items (including SERP features and rich snippets) with their positions, please refer to the [Google Organiс Advanced SERP](https://docs.dataforseo.com/v3/serp/google/organic/live/advanced/?php) endpoint")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain in SERP*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the results element in SERP*")
-    description: Optional[StrictStr] = Field(default=None, description=r"*description of the results element in SERP*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*relevant URL in SERP*")
-    breadcrumb: Optional[StrictStr] = Field(default=None, description=r"*breadcrumb in SERP*")
-    website_name: Optional[StrictStr] = Field(default=None, description=r"*name of the website in SERP*")
+    page: Optional[StrictInt] = Field(default=None, description=r"*search results page number*. indicates the number of the SERP page on which the element is located")
+    domain: Optional[str] = Field(default=None, description=r"*domain in SERP*")
+    title: Optional[str] = Field(default=None, description=r"*title of the results element in SERP*")
+    description: Optional[str] = Field(default=None, description=r"*description of the results element in SERP*")
+    url: Optional[str] = Field(default=None, description=r"*relevant URL in SERP*")
+    breadcrumb: Optional[str] = Field(default=None, description=r"*breadcrumb in SERP*")
+    website_name: Optional[str] = Field(default=None, description=r"*name of the website in SERP*")
     is_image: Optional[StrictBool] = Field(default=None, description=r"*indicates whether the element contains an `image`*. **Note:** this check no longer appears in SERP")
     is_video: Optional[StrictBool] = Field(default=None, description=r"*indicates whether the element contains a `video`*. **Note:** this check no longer appears in SERP")
-    checks: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*properties detected for the SERP element*. lists the properties that are true for this element. each value in the array represents a detected property . example:. if `is_image` is present in the array, the element contains an image. possible values in the array:. `is_image`, `is_video`, `is_featured_snippet`, `amp_version`, `is_malicious`, `is_web_story`, `is_highly_cited`, `from_web`. equals `null` if none of the properties are detected for the element. learn more about the `checks` array in [this Help Center article](https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api)")
+    checks: Optional[List[Optional[str]]] = Field(default=None, description=r"*properties detected for the SERP element*. lists the properties that are true for this element. each value in the array represents a detected property . example:. if `is_image` is present in the array, the element contains an image. possible values in the array:. `is_image`, `is_video`, `is_featured_snippet`, `amp_version`, `is_malicious`, `is_web_story`, `is_highly_cited`, `from_web`, `is_store`. equals `null` if none of the properties are detected for the element. learn more about the `checks` array in [this Help Center article](https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api)")
     images: Optional[List[Optional[AiModeImagesElementInfo]]] = Field(default=None, description=r"*images of the element*. if there are none, equals `null`")
-    highlighted: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*words highlighted in bold within the results `description`*")
-    extra: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"*additional information about the result*")
-    description_rows: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*extended description*. if there is none, equals `null`")
+    highlighted: Optional[List[Optional[str]]] = Field(default=None, description=r"*words highlighted in bold within the results `description`*")
+    extra: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"*additional information about the result*")
+    description_rows: Optional[List[Optional[str]]] = Field(default=None, description=r"*extended description*. if there is none, equals `null`")
     links: Optional[List[Optional[AdLinkElement]]] = Field(default=None, description=r"*link of the element*")
     price: Optional[PriceInfo] = Field(default=None, description=r"*pricing details*. contains the pricing details of the product or service featured in the result;. if there is none, equals `null`")
     rating: Optional[RatingInfo] = Field(default=None, description=r"*the item's rating*. the popularity rate based on reviews and displayed in SERP. if there is none, equals `null`")
     __properties: ClassVar[List[str]] = [
         "type", 
-        "page", 
         "position", 
         "xpath", 
         "rectangle", 
         "rank_group", 
         "rank_absolute", 
+        "page", 
         "domain", 
         "title", 
         "description", 
@@ -76,6 +76,7 @@ class PaidSerpElementItem(BaseSerpApiElementItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:
@@ -95,12 +96,12 @@ class PaidSerpElementItem(BaseSerpApiElementItem):
         _dict = {}
 
         _dict['type'] = self.type
-        _dict['page'] = self.page
         _dict['position'] = self.position
         _dict['xpath'] = self.xpath
         _dict['rectangle'] = self.rectangle.to_dict() if self.rectangle else None
         _dict['rank_group'] = self.rank_group
         _dict['rank_absolute'] = self.rank_absolute
+        _dict['page'] = self.page
         _dict['domain'] = self.domain
         _dict['title'] = self.title
         _dict['description'] = self.description
@@ -140,12 +141,12 @@ class PaidSerpElementItem(BaseSerpApiElementItem):
 
         _obj = cls.model_validate({
             "type": obj.get("type"),
-            "page": obj.get("page"),
             "position": obj.get("position"),
             "xpath": obj.get("xpath"),
             "rectangle": AiModeRectangleInfo.from_dict(obj["rectangle"]) if obj.get("rectangle") is not None else None,
             "rank_group": obj.get("rank_group"),
             "rank_absolute": obj.get("rank_absolute"),
+            "page": obj.get("page"),
             "domain": obj.get("domain"),
             "title": obj.get("title"),
             "description": obj.get("description"),

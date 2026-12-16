@@ -16,8 +16,8 @@ class HotelAmenityInfo(BaseModel):
     """
     HotelAmenityInfo
     """ # noqa: E501
-    category: Optional[StrictStr] = Field(default=None, description=r"*standardised category of the ammenity*")
-    category_label: Optional[StrictStr] = Field(default=None, description=r"*label of the category*")
+    category: Optional[str] = Field(default=None, description=r"*standardised category of the ammenity*")
+    category_label: Optional[str] = Field(default=None, description=r"*label of the category*")
     items: Optional[List[Optional[HotelAmenityItemInfo]]] = Field(default=None, description=r"*specific amenities and details*")
     __properties: ClassVar[List[str]] = [
         "category", 
@@ -31,6 +31,7 @@ class HotelAmenityInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

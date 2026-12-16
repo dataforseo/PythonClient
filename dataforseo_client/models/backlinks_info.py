@@ -20,7 +20,7 @@ class BacklinksInfo(BaseModel):
     referring_pages: Optional[StrictInt] = Field(default=None, description=r"*average number of referring pages*")
     dofollow: Optional[StrictInt] = Field(default=None, description=r"*average number of dofollow links*")
     backlinks: Optional[StrictInt] = Field(default=None, description=r"*average number of backlinks*")
-    time_update: Optional[StrictStr] = Field(default=None, description=r"*date and time when backlink data was updated*.             in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”;.             example:.             `2019-11-15 12:57:46 +00:00`")
+    time_update: Optional[str] = Field(default=None, description=r"*date and time when backlink data was updated*.             in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”;.             example:.             `2019-11-15 12:57:46 +00:00`")
     __properties: ClassVar[List[str]] = [
         "referring_domains", 
         "referring_main_domains", 
@@ -36,6 +36,7 @@ class BacklinksInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

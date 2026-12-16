@@ -17,11 +17,11 @@ class AiOptimizationLlmMentionsTopMentionedBrandCategoriesLiveResultInfo(BaseMod
     """
     AiOptimizationLlmMentionsTopMentionedBrandCategoriesLiveResultInfo
     """ # noqa: E501
-    total_count: Optional[StrictInt] = Field(default=None, description=r"*total amount of results relevant the request*")
-    offset: Optional[StrictInt] = Field(default=None, description=r"*the number of mentions objects that are omitted in the `items` array*")
-    items_count: Optional[StrictInt] = Field(default=None, description=r"*the number of results returned in the `items` array*")
-    aggregated_metrics: Optional[LlmMentionsAggregatedMetricsInfo] = Field(default=None, description=r"*aggregated mentions metrics*. contains aggregated LLM mention metrics across all found brand categories, grouped by various dimensions")
-    items: Optional[List[Optional[AiOptimizationLlmMentionsTopMentionedBrandCategoriesLiveItem]]] = Field(default=None, description=r"*individual brand categories results*. array containing detailed mention metrics for each of the found brand categories")
+    total_count: Optional[StrictInt] = Field(default=None, description=r"total amount of results relevant the request")
+    offset: Optional[StrictInt] = Field(default=None, description=r"the number of mentions objects that are omitted in the items array")
+    items_count: Optional[StrictInt] = Field(default=None, description=r"the number of results returned in the items array")
+    aggregated_metrics: Optional[LlmMentionsAggregatedMetricsInfo] = Field(default=None, description=r"aggregated mentions metricscontains aggregated LLM mention metrics across all found brand categories, grouped by various dimensions")
+    items: Optional[List[Optional[AiOptimizationLlmMentionsTopMentionedBrandCategoriesLiveItem]]] = Field(default=None, description=r"individual brand categories resultsarray containing detailed mention metrics for each of the found brand categories")
     __properties: ClassVar[List[str]] = [
         "total_count", 
         "offset", 
@@ -36,6 +36,7 @@ class AiOptimizationLlmMentionsTopMentionedBrandCategoriesLiveResultInfo(BaseMod
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

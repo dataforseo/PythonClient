@@ -1,0 +1,21 @@
+# SerpGoogleWebModeLiveRegularResultInfo
+
+
+## Properties
+
+| Name | Type | Description | Notes |
+|------------ | ------------- | ------------- | -------------|
+**keyword** | **str** | <em>keyword received in a POST array</em><br><strong>keyword is returned with decoded %## (plus character '+' will be decoded to a space character)</strong> |[optional]|
+**type** | **str** | type of element |[optional]|
+**se_domain** | **str** | <em>search engine domain in a POST array</em> |[optional]|
+**location_code** | **StrictInt** | <em>location code in a POST array</em> |[optional]|
+**language_code** | **str** | <em>language code in a POST array</em> |[optional]|
+**check_url** | **str** | <em>direct URL to search engine results<br></em>you can use it to make sure that we provided exact results |[optional]|
+**datetime** | **str** | <em>date and time when the result was received</em><br>in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”<br>example:<br><code class='long-string'>2019-11-15 12:57:46 +00:00</code> |[optional]|
+**spell** | **SpellInfo** | <em>autocorrection of the search engine</em><br>if the search engine provided results for a keyword that was corrected, we will specify the keyword corrected by the search engine and the type of autocorrection |[optional]|
+**refinement_chips** | **RefinementChipsInfo** | <em>search refinement chips</em> |[optional]|
+**item_types** | **List[Optional[str]]** | <em>types of search results found in SERP</em><br>contains types of all search results (<code>items</code>) found in the returned SERP<br>possible item types:<br><code>organic</code> |[optional]|
+**se_results_count** | **StrictInt** | <em>total number of results in SERP</em> |[optional]|
+**pages_count** | **StrictInt** | <em>total search results pages retrieved</em><br>total number of retrieved SERPs in the result |[optional]|
+**items_count** | **StrictInt** | <em>the number of results returned in the <strong><code>items</code></strong> array</em> |[optional]|
+**items** | **List[Optional[Organic]]** | <em>items of the element</em> |[optional]|

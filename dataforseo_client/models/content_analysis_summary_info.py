@@ -17,7 +17,7 @@ class ContentAnalysisSummaryInfo(BaseModel):
     """
     ContentAnalysisSummaryInfo
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     total_count: Optional[StrictInt] = Field(default=None, description=r"*total amount of results in our database relevant to your request*")
     rank: Optional[StrictInt] = Field(default=None, description=r"*rank of all URLs citing the `keyword`*. normalized sum of ranks of all URLs citing the target `keyword`")
     top_domains: Optional[List[Optional[TopDomainInfo]]] = Field(default=None, description=r"*top domains citing the target keyword*. contains objects with top domains citing the target keword and citation count per each domain")
@@ -48,6 +48,7 @@ class ContentAnalysisSummaryInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

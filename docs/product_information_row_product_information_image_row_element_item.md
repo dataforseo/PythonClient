@@ -5,5 +5,5 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**alt** | **StrictStr** | <em>alternative text of the related product image</em> |[optional]|
-**url** | **StrictStr** | <em>URL of the image</em> |[optional]|
+**alt** | **str** | <em>alternative text of the related product image</em> |[optional]|
+**url** | **str** | <em>URL of the image</em> |[optional]|

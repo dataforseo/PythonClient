@@ -15,12 +15,12 @@ class AdLinkElement(BaseModel):
     """
     AdLinkElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the element in SERP*")
-    description: Optional[StrictStr] = Field(default=None, description=r"*description of the link*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*reference page URL*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain where a link points*")
-    ad_aclk: Optional[StrictStr] = Field(default=None, description=r"*the identifier of the ad*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of the element in SERP*")
+    description: Optional[str] = Field(default=None, description=r"*description of the link*")
+    url: Optional[str] = Field(default=None, description=r"*reference page URL*")
+    domain: Optional[str] = Field(default=None, description=r"*domain where a link points*")
+    ad_aclk: Optional[str] = Field(default=None, description=r"*the identifier of the ad*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "title", 
@@ -36,6 +36,7 @@ class AdLinkElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

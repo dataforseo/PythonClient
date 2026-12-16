@@ -15,8 +15,8 @@ class DataforseoLabsGoogleSearchIntentLiveRequestInfo(BaseModel):
     """
     DataforseoLabsGoogleSearchIntentLiveRequestInfo
     """ # noqa: E501
-    keywords: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*target keywords*. **required field**. UTF-8 encoding. maximum number of keywords you can specify in this array: 1000;. the keywords will be converted to lowercase format. learn more about rules and limitations of `keyword` and `keywords` fields in DataForSEO APIs in this [Help Center article](https://dataforseo.com/help-center/rules-and-limitations-of-keyword-and-keywords-fields-in-dataforseo-apis)")
-    tag: Optional[StrictStr] = Field(default=None, description=r"*user-defined task identifier*. optional field. *the character limit is 255*. you can use this parameter to identify the task and match it with the result. you will find the specified `tag` value in the `data` object of the response")
+    keywords: Optional[List[Optional[str]]] = Field(default=None, description=r"*target keywords*. **required field**. UTF-8 encoding. maximum number of keywords you can specify in this array: 1000;. the keywords will be converted to lowercase format. learn more about rules and limitations of `keyword` and `keywords` fields in DataForSEO APIs in this [Help Center article](https://dataforseo.com/help-center/rules-and-limitations-of-keyword-and-keywords-fields-in-dataforseo-apis)")
+    tag: Optional[str] = Field(default=None, description=r"*user-defined task identifier*. optional field. *the character limit is 255*. you can use this parameter to identify the task and match it with the result. you will find the specified `tag` value in the `data` object of the response")
     __properties: ClassVar[List[str]] = [
         "keywords", 
         "tag", 
@@ -28,6 +28,7 @@ class DataforseoLabsGoogleSearchIntentLiveRequestInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

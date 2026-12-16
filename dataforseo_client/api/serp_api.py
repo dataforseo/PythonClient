@@ -30,6 +30,18 @@ if TYPE_CHECKING:
     from dataforseo_client.models.serp_google_organic_live_advanced_response_info import SerpGoogleOrganicLiveAdvancedResponseInfo
     from dataforseo_client.models.serp_google_organic_live_html_request_info import SerpGoogleOrganicLiveHtmlRequestInfo
     from dataforseo_client.models.serp_google_organic_live_html_response_info import SerpGoogleOrganicLiveHtmlResponseInfo
+    from dataforseo_client.models.serp_google_web_mode_task_post_request_info import SerpGoogleWebModeTaskPostRequestInfo
+    from dataforseo_client.models.serp_google_web_mode_task_post_response_info import SerpGoogleWebModeTaskPostResponseInfo
+    from dataforseo_client.models.serp_google_web_mode_tasks_ready_response_info import SerpGoogleWebModeTasksReadyResponseInfo
+    from dataforseo_client.models.serp_google_web_mode_task_get_advanced_response_info import SerpGoogleWebModeTaskGetAdvancedResponseInfo
+    from dataforseo_client.models.serp_google_web_mode_task_get_regular_response_info import SerpGoogleWebModeTaskGetRegularResponseInfo
+    from dataforseo_client.models.serp_google_web_mode_task_get_html_response_info import SerpGoogleWebModeTaskGetHtmlResponseInfo
+    from dataforseo_client.models.serp_google_web_mode_live_advanced_request_info import SerpGoogleWebModeLiveAdvancedRequestInfo
+    from dataforseo_client.models.serp_google_web_mode_live_advanced_response_info import SerpGoogleWebModeLiveAdvancedResponseInfo
+    from dataforseo_client.models.serp_google_web_mode_live_regular_request_info import SerpGoogleWebModeLiveRegularRequestInfo
+    from dataforseo_client.models.serp_google_web_mode_live_regular_response_info import SerpGoogleWebModeLiveRegularResponseInfo
+    from dataforseo_client.models.serp_google_web_mode_live_html_request_info import SerpGoogleWebModeLiveHtmlRequestInfo
+    from dataforseo_client.models.serp_google_web_mode_live_html_response_info import SerpGoogleWebModeLiveHtmlResponseInfo
     from dataforseo_client.models.serp_google_ai_mode_languages_response_info import SerpGoogleAiModeLanguagesResponseInfo
     from dataforseo_client.models.serp_google_ai_mode_task_post_request_info import SerpGoogleAiModeTaskPostRequestInfo
     from dataforseo_client.models.serp_google_ai_mode_task_post_response_info import SerpGoogleAiModeTaskPostResponseInfo
@@ -1184,7 +1196,7 @@ class SerpApi:
     @validate_call
     def google_locations_country(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1223,7 +1235,7 @@ class SerpApi:
     @validate_call
     def google_locations_country_with_http_info(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1262,7 +1274,7 @@ class SerpApi:
     @validate_call
     def google_locations_country_without_preload_content(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2165,7 +2177,7 @@ class SerpApi:
     @validate_call
     def google_organic_task_get_regular(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/organic/task_get/regular/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
         _request_timeout: Union[
             None,
@@ -2206,7 +2218,7 @@ class SerpApi:
     @validate_call
     def google_organic_task_get_regular_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/organic/task_get/regular/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
         _request_timeout: Union[
             None,
@@ -2247,7 +2259,7 @@ class SerpApi:
     @validate_call
     def google_organic_task_get_regular_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/organic/task_get/regular/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
         _request_timeout: Union[
             None,
@@ -2339,7 +2351,7 @@ class SerpApi:
     @validate_call
     def google_organic_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/organic/task_get/advanced/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
         _request_timeout: Union[
             None,
@@ -2380,7 +2392,7 @@ class SerpApi:
     @validate_call
     def google_organic_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/organic/task_get/advanced/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
         _request_timeout: Union[
             None,
@@ -2421,7 +2433,7 @@ class SerpApi:
     @validate_call
     def google_organic_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/organic/task_get/advanced/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
         _request_timeout: Union[
             None,
@@ -2513,7 +2525,7 @@ class SerpApi:
     @validate_call
     def google_organic_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2552,7 +2564,7 @@ class SerpApi:
     @validate_call
     def google_organic_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2591,7 +2603,7 @@ class SerpApi:
     @validate_call
     def google_organic_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3238,6 +3250,1443 @@ class SerpApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/v3/serp/google/organic/live/html',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+    from dataforseo_client.models.serp_google_web_mode_task_post_request_info import SerpGoogleWebModeTaskPostRequestInfo
+    from dataforseo_client.models.serp_google_web_mode_task_post_response_info import SerpGoogleWebModeTaskPostResponseInfo
+    @validate_call
+    def google_web_mode_task_post(
+        self,
+        list_optional_serp_google_web_mode_task_post_request_info: 'List[Optional[SerpGoogleWebModeTaskPostRequestInfo]]' = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> SerpGoogleWebModeTaskPostResponseInfo:
+
+        _param = self._google_web_mode_task_post_serialize(
+            list_optional_serp_google_web_mode_task_post_request_info=list_optional_serp_google_web_mode_task_post_request_info,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeTaskPostResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    
+    @validate_call
+    def google_web_mode_task_post_with_http_info(
+        self,
+        list_optional_serp_google_web_mode_task_post_request_info: 'List[Optional[SerpGoogleWebModeTaskPostRequestInfo]]' = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> 'ApiResponse[SerpGoogleWebModeTaskPostResponseInfo]':
+
+        _param = self._google_web_mode_task_post_serialize(
+            list_optional_serp_google_web_mode_task_post_request_info=list_optional_serp_google_web_mode_task_post_request_info,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeTaskPostResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def google_web_mode_task_post_without_preload_content(
+        self,
+        list_optional_serp_google_web_mode_task_post_request_info: 'List[Optional[SerpGoogleWebModeTaskPostRequestInfo]]' = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+
+        _param = self._google_web_mode_task_post_serialize(
+            list_optional_serp_google_web_mode_task_post_request_info=list_optional_serp_google_web_mode_task_post_request_info,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeTaskPostResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _google_web_mode_task_post_serialize(
+        self,
+        list_optional_serp_google_web_mode_task_post_request_info,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+            'List[Optional[SerpGoogleWebModeTaskPostRequestInfo]]': '',
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if list_optional_serp_google_web_mode_task_post_request_info is not None:
+            _body_params = list_optional_serp_google_web_mode_task_post_request_info
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'basicAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v3/serp/google/web_mode/task_post',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+    from dataforseo_client.models.serp_google_web_mode_tasks_ready_response_info import SerpGoogleWebModeTasksReadyResponseInfo
+    @validate_call
+    def google_web_mode_tasks_ready(
+        self,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> SerpGoogleWebModeTasksReadyResponseInfo:
+
+        _param = self._google_web_mode_tasks_ready_serialize(
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeTasksReadyResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+    @validate_call
+    def google_web_mode_tasks_ready_with_http_info(
+        self,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> 'ApiResponse[SerpGoogleWebModeTasksReadyResponseInfo]':
+
+        _param = self._google_web_mode_tasks_ready_serialize(
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeTasksReadyResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+    @validate_call
+    def google_web_mode_tasks_ready_without_preload_content(
+        self,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+
+        _param = self._google_web_mode_tasks_ready_serialize(
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeTasksReadyResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _google_web_mode_tasks_ready_serialize(
+        self,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        _auth_settings: List[str] = [
+            'basicAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v3/serp/google/web_mode/tasks_ready',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+    from dataforseo_client.models.serp_google_web_mode_task_get_advanced_response_info import SerpGoogleWebModeTaskGetAdvancedResponseInfo
+    @validate_call
+    def google_web_mode_task_get_advanced(
+        self,
+        id: Annotated[str, Field(description="")],
+        resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/web_mode/task_get/advanced/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> SerpGoogleWebModeTaskGetAdvancedResponseInfo:
+
+        _param = self._google_web_mode_task_get_advanced_serialize(
+            id=id,
+            resolve_goto_urls=resolve_goto_urls,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeTaskGetAdvancedResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+    @validate_call
+    def google_web_mode_task_get_advanced_with_http_info(
+        self,
+        id: Annotated[str, Field(description="")],
+        resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/web_mode/task_get/advanced/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> 'ApiResponse[SerpGoogleWebModeTaskGetAdvancedResponseInfo]':
+
+        _param = self._google_web_mode_task_get_advanced_serialize(
+            id=id,
+            resolve_goto_urls=resolve_goto_urls,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeTaskGetAdvancedResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+    @validate_call
+    def google_web_mode_task_get_advanced_without_preload_content(
+        self,
+        id: Annotated[str, Field(description="")],
+        resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/web_mode/task_get/advanced/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+
+        _param = self._google_web_mode_task_get_advanced_serialize(
+            id=id,
+            resolve_goto_urls=resolve_goto_urls,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeTaskGetAdvancedResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _google_web_mode_task_get_advanced_serialize(
+        self,
+        id,
+        resolve_goto_urls,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        if id is not None:
+            _path_params['id'] = id
+        if resolve_goto_urls is not None:
+            _query_params.append(('resolve_goto_urls', resolve_goto_urls))
+
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        _auth_settings: List[str] = [
+            'basicAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v3/serp/google/web_mode/task_get/advanced/{id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+    from dataforseo_client.models.serp_google_web_mode_task_get_regular_response_info import SerpGoogleWebModeTaskGetRegularResponseInfo
+    @validate_call
+    def google_web_mode_task_get_regular(
+        self,
+        id: Annotated[str, Field(description="")],
+        resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/web_mode/task_get/regular/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> SerpGoogleWebModeTaskGetRegularResponseInfo:
+
+        _param = self._google_web_mode_task_get_regular_serialize(
+            id=id,
+            resolve_goto_urls=resolve_goto_urls,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeTaskGetRegularResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+    @validate_call
+    def google_web_mode_task_get_regular_with_http_info(
+        self,
+        id: Annotated[str, Field(description="")],
+        resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/web_mode/task_get/regular/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> 'ApiResponse[SerpGoogleWebModeTaskGetRegularResponseInfo]':
+
+        _param = self._google_web_mode_task_get_regular_serialize(
+            id=id,
+            resolve_goto_urls=resolve_goto_urls,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeTaskGetRegularResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+    @validate_call
+    def google_web_mode_task_get_regular_without_preload_content(
+        self,
+        id: Annotated[str, Field(description="")],
+        resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/web_mode/task_get/regular/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+
+        _param = self._google_web_mode_task_get_regular_serialize(
+            id=id,
+            resolve_goto_urls=resolve_goto_urls,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeTaskGetRegularResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _google_web_mode_task_get_regular_serialize(
+        self,
+        id,
+        resolve_goto_urls,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        if id is not None:
+            _path_params['id'] = id
+        if resolve_goto_urls is not None:
+            _query_params.append(('resolve_goto_urls', resolve_goto_urls))
+
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        _auth_settings: List[str] = [
+            'basicAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v3/serp/google/web_mode/task_get/regular/{id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+    from dataforseo_client.models.serp_google_web_mode_task_get_html_response_info import SerpGoogleWebModeTaskGetHtmlResponseInfo
+    @validate_call
+    def google_web_mode_task_get_html(
+        self,
+        id: Annotated[str, Field(description="")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> SerpGoogleWebModeTaskGetHtmlResponseInfo:
+
+        _param = self._google_web_mode_task_get_html_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeTaskGetHtmlResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+    @validate_call
+    def google_web_mode_task_get_html_with_http_info(
+        self,
+        id: Annotated[str, Field(description="")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> 'ApiResponse[SerpGoogleWebModeTaskGetHtmlResponseInfo]':
+
+        _param = self._google_web_mode_task_get_html_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeTaskGetHtmlResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+    @validate_call
+    def google_web_mode_task_get_html_without_preload_content(
+        self,
+        id: Annotated[str, Field(description="")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+
+        _param = self._google_web_mode_task_get_html_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeTaskGetHtmlResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _google_web_mode_task_get_html_serialize(
+        self,
+        id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        if id is not None:
+            _path_params['id'] = id
+
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        _auth_settings: List[str] = [
+            'basicAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v3/serp/google/web_mode/task_get/html/{id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+    from dataforseo_client.models.serp_google_web_mode_live_advanced_request_info import SerpGoogleWebModeLiveAdvancedRequestInfo
+    from dataforseo_client.models.serp_google_web_mode_live_advanced_response_info import SerpGoogleWebModeLiveAdvancedResponseInfo
+    @validate_call
+    def google_web_mode_live_advanced(
+        self,
+        list_optional_serp_google_web_mode_live_advanced_request_info: 'List[Optional[SerpGoogleWebModeLiveAdvancedRequestInfo]]' = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> SerpGoogleWebModeLiveAdvancedResponseInfo:
+
+        _param = self._google_web_mode_live_advanced_serialize(
+            list_optional_serp_google_web_mode_live_advanced_request_info=list_optional_serp_google_web_mode_live_advanced_request_info,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeLiveAdvancedResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    
+    @validate_call
+    def google_web_mode_live_advanced_with_http_info(
+        self,
+        list_optional_serp_google_web_mode_live_advanced_request_info: 'List[Optional[SerpGoogleWebModeLiveAdvancedRequestInfo]]' = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> 'ApiResponse[SerpGoogleWebModeLiveAdvancedResponseInfo]':
+
+        _param = self._google_web_mode_live_advanced_serialize(
+            list_optional_serp_google_web_mode_live_advanced_request_info=list_optional_serp_google_web_mode_live_advanced_request_info,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeLiveAdvancedResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def google_web_mode_live_advanced_without_preload_content(
+        self,
+        list_optional_serp_google_web_mode_live_advanced_request_info: 'List[Optional[SerpGoogleWebModeLiveAdvancedRequestInfo]]' = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+
+        _param = self._google_web_mode_live_advanced_serialize(
+            list_optional_serp_google_web_mode_live_advanced_request_info=list_optional_serp_google_web_mode_live_advanced_request_info,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeLiveAdvancedResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _google_web_mode_live_advanced_serialize(
+        self,
+        list_optional_serp_google_web_mode_live_advanced_request_info,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+            'List[Optional[SerpGoogleWebModeLiveAdvancedRequestInfo]]': '',
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if list_optional_serp_google_web_mode_live_advanced_request_info is not None:
+            _body_params = list_optional_serp_google_web_mode_live_advanced_request_info
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'basicAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v3/serp/google/web_mode/live/advanced',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+    from dataforseo_client.models.serp_google_web_mode_live_regular_request_info import SerpGoogleWebModeLiveRegularRequestInfo
+    from dataforseo_client.models.serp_google_web_mode_live_regular_response_info import SerpGoogleWebModeLiveRegularResponseInfo
+    @validate_call
+    def google_web_mode_live_regular(
+        self,
+        list_optional_serp_google_web_mode_live_regular_request_info: 'List[Optional[SerpGoogleWebModeLiveRegularRequestInfo]]' = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> SerpGoogleWebModeLiveRegularResponseInfo:
+
+        _param = self._google_web_mode_live_regular_serialize(
+            list_optional_serp_google_web_mode_live_regular_request_info=list_optional_serp_google_web_mode_live_regular_request_info,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeLiveRegularResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    
+    @validate_call
+    def google_web_mode_live_regular_with_http_info(
+        self,
+        list_optional_serp_google_web_mode_live_regular_request_info: 'List[Optional[SerpGoogleWebModeLiveRegularRequestInfo]]' = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> 'ApiResponse[SerpGoogleWebModeLiveRegularResponseInfo]':
+
+        _param = self._google_web_mode_live_regular_serialize(
+            list_optional_serp_google_web_mode_live_regular_request_info=list_optional_serp_google_web_mode_live_regular_request_info,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeLiveRegularResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def google_web_mode_live_regular_without_preload_content(
+        self,
+        list_optional_serp_google_web_mode_live_regular_request_info: 'List[Optional[SerpGoogleWebModeLiveRegularRequestInfo]]' = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+
+        _param = self._google_web_mode_live_regular_serialize(
+            list_optional_serp_google_web_mode_live_regular_request_info=list_optional_serp_google_web_mode_live_regular_request_info,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeLiveRegularResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _google_web_mode_live_regular_serialize(
+        self,
+        list_optional_serp_google_web_mode_live_regular_request_info,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+            'List[Optional[SerpGoogleWebModeLiveRegularRequestInfo]]': '',
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if list_optional_serp_google_web_mode_live_regular_request_info is not None:
+            _body_params = list_optional_serp_google_web_mode_live_regular_request_info
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'basicAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v3/serp/google/web_mode/live/regular',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+    from dataforseo_client.models.serp_google_web_mode_live_html_request_info import SerpGoogleWebModeLiveHtmlRequestInfo
+    from dataforseo_client.models.serp_google_web_mode_live_html_response_info import SerpGoogleWebModeLiveHtmlResponseInfo
+    @validate_call
+    def google_web_mode_live_html(
+        self,
+        list_optional_serp_google_web_mode_live_html_request_info: 'List[Optional[SerpGoogleWebModeLiveHtmlRequestInfo]]' = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> SerpGoogleWebModeLiveHtmlResponseInfo:
+
+        _param = self._google_web_mode_live_html_serialize(
+            list_optional_serp_google_web_mode_live_html_request_info=list_optional_serp_google_web_mode_live_html_request_info,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeLiveHtmlResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    
+    @validate_call
+    def google_web_mode_live_html_with_http_info(
+        self,
+        list_optional_serp_google_web_mode_live_html_request_info: 'List[Optional[SerpGoogleWebModeLiveHtmlRequestInfo]]' = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> 'ApiResponse[SerpGoogleWebModeLiveHtmlResponseInfo]':
+
+        _param = self._google_web_mode_live_html_serialize(
+            list_optional_serp_google_web_mode_live_html_request_info=list_optional_serp_google_web_mode_live_html_request_info,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeLiveHtmlResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def google_web_mode_live_html_without_preload_content(
+        self,
+        list_optional_serp_google_web_mode_live_html_request_info: 'List[Optional[SerpGoogleWebModeLiveHtmlRequestInfo]]' = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+
+        _param = self._google_web_mode_live_html_serialize(
+            list_optional_serp_google_web_mode_live_html_request_info=list_optional_serp_google_web_mode_live_html_request_info,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SerpGoogleWebModeLiveHtmlResponseInfo",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _google_web_mode_live_html_serialize(
+        self,
+        list_optional_serp_google_web_mode_live_html_request_info,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+            'List[Optional[SerpGoogleWebModeLiveHtmlRequestInfo]]': '',
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if list_optional_serp_google_web_mode_live_html_request_info is not None:
+            _body_params = list_optional_serp_google_web_mode_live_html_request_info
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'basicAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v3/serp/google/web_mode/live/html',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -3914,7 +5363,7 @@ class SerpApi:
     @validate_call
     def google_ai_mode_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3953,7 +5402,7 @@ class SerpApi:
     @validate_call
     def google_ai_mode_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3992,7 +5441,7 @@ class SerpApi:
     @validate_call
     def google_ai_mode_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4079,7 +5528,7 @@ class SerpApi:
     @validate_call
     def google_ai_mode_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4118,7 +5567,7 @@ class SerpApi:
     @validate_call
     def google_ai_mode_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4157,7 +5606,7 @@ class SerpApi:
     @validate_call
     def google_ai_mode_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5132,7 +6581,7 @@ class SerpApi:
     @validate_call
     def google_maps_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5171,7 +6620,7 @@ class SerpApi:
     @validate_call
     def google_maps_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5210,7 +6659,7 @@ class SerpApi:
     @validate_call
     def google_maps_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5993,7 +7442,7 @@ class SerpApi:
     @validate_call
     def google_local_finder_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/{{low_se_type}}/task_get/advanced/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
         _request_timeout: Union[
             None,
@@ -6034,7 +7483,7 @@ class SerpApi:
     @validate_call
     def google_local_finder_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/{{low_se_type}}/task_get/advanced/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
         _request_timeout: Union[
             None,
@@ -6075,7 +7524,7 @@ class SerpApi:
     @validate_call
     def google_local_finder_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/{{low_se_type}}/task_get/advanced/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
         _request_timeout: Union[
             None,
@@ -6167,7 +7616,7 @@ class SerpApi:
     @validate_call
     def google_local_finder_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6206,7 +7655,7 @@ class SerpApi:
     @validate_call
     def google_local_finder_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6245,7 +7694,7 @@ class SerpApi:
     @validate_call
     def google_local_finder_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7220,7 +8669,7 @@ class SerpApi:
     @validate_call
     def google_news_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/{{low_se_type}}/task_get/advanced/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
         _request_timeout: Union[
             None,
@@ -7261,7 +8710,7 @@ class SerpApi:
     @validate_call
     def google_news_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/{{low_se_type}}/task_get/advanced/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
         _request_timeout: Union[
             None,
@@ -7302,7 +8751,7 @@ class SerpApi:
     @validate_call
     def google_news_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/{{low_se_type}}/task_get/advanced/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
         _request_timeout: Union[
             None,
@@ -7394,7 +8843,7 @@ class SerpApi:
     @validate_call
     def google_news_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7433,7 +8882,7 @@ class SerpApi:
     @validate_call
     def google_news_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7472,7 +8921,7 @@ class SerpApi:
     @validate_call
     def google_news_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8447,7 +9896,7 @@ class SerpApi:
     @validate_call
     def google_images_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8486,7 +9935,7 @@ class SerpApi:
     @validate_call
     def google_images_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8525,7 +9974,7 @@ class SerpApi:
     @validate_call
     def google_images_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8612,7 +10061,7 @@ class SerpApi:
     @validate_call
     def google_images_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8651,7 +10100,7 @@ class SerpApi:
     @validate_call
     def google_images_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8690,7 +10139,7 @@ class SerpApi:
     @validate_call
     def google_images_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -9665,7 +11114,7 @@ class SerpApi:
     @validate_call
     def google_search_by_image_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/{{low_se_type}}/task_get/advanced/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
         _request_timeout: Union[
             None,
@@ -9706,7 +11155,7 @@ class SerpApi:
     @validate_call
     def google_search_by_image_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/{{low_se_type}}/task_get/advanced/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
         _request_timeout: Union[
             None,
@@ -9747,7 +11196,7 @@ class SerpApi:
     @validate_call
     def google_search_by_image_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         resolve_goto_urls: Optional[Annotated[StrictBool, Field(description="<em>resolve goto redirect URLs</em><br>use this parameter to resolve goto URLs for high-priority tasks that have not been executed yet and did not contain the <code>resolve_goto_urls: true</code> parameter in the Task Post request<br><br><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds<br><br>example: <code>/v3/serp/google/{{low_se_type}}/task_get/advanced/11091412-0696-0066-0000-5d21fa5fdcf6?resolve_goto_urls=true</code>")]] = None,
         _request_timeout: Union[
             None,
@@ -10343,7 +11792,7 @@ class SerpApi:
     @validate_call
     def google_jobs_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -10382,7 +11831,7 @@ class SerpApi:
     @validate_call
     def google_jobs_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -10421,7 +11870,7 @@ class SerpApi:
     @validate_call
     def google_jobs_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -10508,7 +11957,7 @@ class SerpApi:
     @validate_call
     def google_jobs_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -10547,7 +11996,7 @@ class SerpApi:
     @validate_call
     def google_jobs_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -10586,7 +12035,7 @@ class SerpApi:
     @validate_call
     def google_jobs_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -11177,7 +12626,7 @@ class SerpApi:
     @validate_call
     def google_autocomplete_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -11216,7 +12665,7 @@ class SerpApi:
     @validate_call
     def google_autocomplete_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -11255,7 +12704,7 @@ class SerpApi:
     @validate_call
     def google_autocomplete_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -12038,7 +13487,7 @@ class SerpApi:
     @validate_call
     def google_dataset_search_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -12077,7 +13526,7 @@ class SerpApi:
     @validate_call
     def google_dataset_search_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -12116,7 +13565,7 @@ class SerpApi:
     @validate_call
     def google_dataset_search_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -12899,7 +14348,7 @@ class SerpApi:
     @validate_call
     def google_dataset_info_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -12938,7 +14387,7 @@ class SerpApi:
     @validate_call
     def google_dataset_info_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -12977,7 +14426,7 @@ class SerpApi:
     @validate_call
     def google_dataset_info_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -13760,7 +15209,7 @@ class SerpApi:
     @validate_call
     def google_ads_advertisers_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -13799,7 +15248,7 @@ class SerpApi:
     @validate_call
     def google_ads_advertisers_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -13838,7 +15287,7 @@ class SerpApi:
     @validate_call
     def google_ads_advertisers_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -14429,7 +15878,7 @@ class SerpApi:
     @validate_call
     def google_ads_search_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -14468,7 +15917,7 @@ class SerpApi:
     @validate_call
     def google_ads_search_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -14507,7 +15956,7 @@ class SerpApi:
     @validate_call
     def google_ads_search_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -14750,7 +16199,7 @@ class SerpApi:
     @validate_call
     def bing_locations_country(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -14789,7 +16238,7 @@ class SerpApi:
     @validate_call
     def bing_locations_country_with_http_info(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -14828,7 +16277,7 @@ class SerpApi:
     @validate_call
     def bing_locations_country_without_preload_content(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -15575,7 +17024,7 @@ class SerpApi:
     @validate_call
     def bing_organic_task_get_regular(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -15614,7 +17063,7 @@ class SerpApi:
     @validate_call
     def bing_organic_task_get_regular_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -15653,7 +17102,7 @@ class SerpApi:
     @validate_call
     def bing_organic_task_get_regular_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -15740,7 +17189,7 @@ class SerpApi:
     @validate_call
     def bing_organic_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -15779,7 +17228,7 @@ class SerpApi:
     @validate_call
     def bing_organic_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -15818,7 +17267,7 @@ class SerpApi:
     @validate_call
     def bing_organic_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -15905,7 +17354,7 @@ class SerpApi:
     @validate_call
     def bing_organic_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -15944,7 +17393,7 @@ class SerpApi:
     @validate_call
     def bing_organic_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -15983,7 +17432,7 @@ class SerpApi:
     @validate_call
     def bing_organic_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -16802,7 +18251,7 @@ class SerpApi:
     @validate_call
     def youtube_locations_country(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -16841,7 +18290,7 @@ class SerpApi:
     @validate_call
     def youtube_locations_country_with_http_info(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -16880,7 +18329,7 @@ class SerpApi:
     @validate_call
     def youtube_locations_country_without_preload_content(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -17627,7 +19076,7 @@ class SerpApi:
     @validate_call
     def youtube_video_info_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -17666,7 +19115,7 @@ class SerpApi:
     @validate_call
     def youtube_video_info_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -17705,7 +19154,7 @@ class SerpApi:
     @validate_call
     def youtube_video_info_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -18332,7 +19781,7 @@ class SerpApi:
     @validate_call
     def youtube_organic_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -18371,7 +19820,7 @@ class SerpApi:
     @validate_call
     def youtube_organic_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -18410,7 +19859,7 @@ class SerpApi:
     @validate_call
     def youtube_organic_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -19193,7 +20642,7 @@ class SerpApi:
     @validate_call
     def youtube_video_subtitles_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -19232,7 +20681,7 @@ class SerpApi:
     @validate_call
     def youtube_video_subtitles_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -19271,7 +20720,7 @@ class SerpApi:
     @validate_call
     def youtube_video_subtitles_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -20054,7 +21503,7 @@ class SerpApi:
     @validate_call
     def youtube_video_comments_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -20093,7 +21542,7 @@ class SerpApi:
     @validate_call
     def youtube_video_comments_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -20132,7 +21581,7 @@ class SerpApi:
     @validate_call
     def youtube_video_comments_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -20567,7 +22016,7 @@ class SerpApi:
     @validate_call
     def yahoo_locations_country(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -20606,7 +22055,7 @@ class SerpApi:
     @validate_call
     def yahoo_locations_country_with_http_info(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -20645,7 +22094,7 @@ class SerpApi:
     @validate_call
     def yahoo_locations_country_without_preload_content(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -21392,7 +22841,7 @@ class SerpApi:
     @validate_call
     def yahoo_organic_task_get_regular(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -21431,7 +22880,7 @@ class SerpApi:
     @validate_call
     def yahoo_organic_task_get_regular_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -21470,7 +22919,7 @@ class SerpApi:
     @validate_call
     def yahoo_organic_task_get_regular_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -21557,7 +23006,7 @@ class SerpApi:
     @validate_call
     def yahoo_organic_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -21596,7 +23045,7 @@ class SerpApi:
     @validate_call
     def yahoo_organic_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -21635,7 +23084,7 @@ class SerpApi:
     @validate_call
     def yahoo_organic_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -21722,7 +23171,7 @@ class SerpApi:
     @validate_call
     def yahoo_organic_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -21761,7 +23210,7 @@ class SerpApi:
     @validate_call
     def yahoo_organic_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -21800,7 +23249,7 @@ class SerpApi:
     @validate_call
     def yahoo_organic_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -22619,7 +24068,7 @@ class SerpApi:
     @validate_call
     def baidu_locations_country(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -22658,7 +24107,7 @@ class SerpApi:
     @validate_call
     def baidu_locations_country_with_http_info(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -22697,7 +24146,7 @@ class SerpApi:
     @validate_call
     def baidu_locations_country_without_preload_content(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -23444,7 +24893,7 @@ class SerpApi:
     @validate_call
     def baidu_organic_task_get_regular(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -23483,7 +24932,7 @@ class SerpApi:
     @validate_call
     def baidu_organic_task_get_regular_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -23522,7 +24971,7 @@ class SerpApi:
     @validate_call
     def baidu_organic_task_get_regular_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -23609,7 +25058,7 @@ class SerpApi:
     @validate_call
     def baidu_organic_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -23648,7 +25097,7 @@ class SerpApi:
     @validate_call
     def baidu_organic_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -23687,7 +25136,7 @@ class SerpApi:
     @validate_call
     def baidu_organic_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -23774,7 +25223,7 @@ class SerpApi:
     @validate_call
     def baidu_organic_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -23813,7 +25262,7 @@ class SerpApi:
     @validate_call
     def baidu_organic_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -23852,7 +25301,7 @@ class SerpApi:
     @validate_call
     def baidu_organic_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -24443,7 +25892,7 @@ class SerpApi:
     @validate_call
     def naver_organic_task_get_regular(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -24482,7 +25931,7 @@ class SerpApi:
     @validate_call
     def naver_organic_task_get_regular_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -24521,7 +25970,7 @@ class SerpApi:
     @validate_call
     def naver_organic_task_get_regular_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -24608,7 +26057,7 @@ class SerpApi:
     @validate_call
     def naver_organic_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -24647,7 +26096,7 @@ class SerpApi:
     @validate_call
     def naver_organic_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -24686,7 +26135,7 @@ class SerpApi:
     @validate_call
     def naver_organic_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -24773,7 +26222,7 @@ class SerpApi:
     @validate_call
     def naver_organic_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -24812,7 +26261,7 @@ class SerpApi:
     @validate_call
     def naver_organic_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -24851,7 +26300,7 @@ class SerpApi:
     @validate_call
     def naver_organic_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -25094,7 +26543,7 @@ class SerpApi:
     @validate_call
     def seznam_locations_country(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -25133,7 +26582,7 @@ class SerpApi:
     @validate_call
     def seznam_locations_country_with_http_info(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -25172,7 +26621,7 @@ class SerpApi:
     @validate_call
     def seznam_locations_country_without_preload_content(
         self,
-        country: Annotated[StrictStr, Field(description="")],
+        country: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -25919,7 +27368,7 @@ class SerpApi:
     @validate_call
     def seznam_organic_task_get_regular(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -25958,7 +27407,7 @@ class SerpApi:
     @validate_call
     def seznam_organic_task_get_regular_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -25997,7 +27446,7 @@ class SerpApi:
     @validate_call
     def seznam_organic_task_get_regular_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -26084,7 +27533,7 @@ class SerpApi:
     @validate_call
     def seznam_organic_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -26123,7 +27572,7 @@ class SerpApi:
     @validate_call
     def seznam_organic_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -26162,7 +27611,7 @@ class SerpApi:
     @validate_call
     def seznam_organic_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -26249,7 +27698,7 @@ class SerpApi:
     @validate_call
     def seznam_organic_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -26288,7 +27737,7 @@ class SerpApi:
     @validate_call
     def seznam_organic_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -26327,7 +27776,7 @@ class SerpApi:
     @validate_call
     def seznam_organic_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -26762,7 +28211,7 @@ class SerpApi:
     @validate_call
     def google_finance_explore_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -26801,7 +28250,7 @@ class SerpApi:
     @validate_call
     def google_finance_explore_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -26840,7 +28289,7 @@ class SerpApi:
     @validate_call
     def google_finance_explore_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -26927,7 +28376,7 @@ class SerpApi:
     @validate_call
     def google_finance_explore_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -26966,7 +28415,7 @@ class SerpApi:
     @validate_call
     def google_finance_explore_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -27005,7 +28454,7 @@ class SerpApi:
     @validate_call
     def google_finance_explore_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -27824,7 +29273,7 @@ class SerpApi:
     @validate_call
     def google_finance_markets_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -27863,7 +29312,7 @@ class SerpApi:
     @validate_call
     def google_finance_markets_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -27902,7 +29351,7 @@ class SerpApi:
     @validate_call
     def google_finance_markets_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -27989,7 +29438,7 @@ class SerpApi:
     @validate_call
     def google_finance_markets_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -28028,7 +29477,7 @@ class SerpApi:
     @validate_call
     def google_finance_markets_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -28067,7 +29516,7 @@ class SerpApi:
     @validate_call
     def google_finance_markets_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -28886,7 +30335,7 @@ class SerpApi:
     @validate_call
     def google_finance_quote_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -28925,7 +30374,7 @@ class SerpApi:
     @validate_call
     def google_finance_quote_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -28964,7 +30413,7 @@ class SerpApi:
     @validate_call
     def google_finance_quote_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -29051,7 +30500,7 @@ class SerpApi:
     @validate_call
     def google_finance_quote_task_get_html(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -29090,7 +30539,7 @@ class SerpApi:
     @validate_call
     def google_finance_quote_task_get_html_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -29129,7 +30578,7 @@ class SerpApi:
     @validate_call
     def google_finance_quote_task_get_html_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -29948,7 +31397,7 @@ class SerpApi:
     @validate_call
     def google_finance_ticker_search_task_get_advanced(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -29987,7 +31436,7 @@ class SerpApi:
     @validate_call
     def google_finance_ticker_search_task_get_advanced_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -30026,7 +31475,7 @@ class SerpApi:
     @validate_call
     def google_finance_ticker_search_task_get_advanced_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="")],
+        id: Annotated[str, Field(description="")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],

@@ -15,8 +15,8 @@ class LocalJustificationInfo(BaseModel):
     """
     LocalJustificationInfo
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    text: Optional[StrictStr] = Field(default=None, description=r"*text snippet of local justification*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    text: Optional[str] = Field(default=None, description=r"*text snippet of local justification*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "text", 
@@ -28,6 +28,7 @@ class LocalJustificationInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

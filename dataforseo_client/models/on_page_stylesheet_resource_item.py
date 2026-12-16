@@ -21,24 +21,24 @@ class OnPageStylesheetResourceItem(BaseOnPageResourceItem):
     """
     OnPageStylesheetResourceItem
     """ # noqa: E501
-    resource_type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    resource_type: Optional[str] = Field(default=None, description=r"type of element")
     status_code: Optional[StrictInt] = Field(default=None, description=r"general status codeyou can find the full list of the response codes hereNote: we strongly recommend designing a necessary system for handling related exceptional or error conditions")
-    location: Optional[StrictStr] = Field(default=None, description=r"location headerindicates the URL to redirect a page to")
-    url: Optional[StrictStr] = Field(default=None, description=r"page URL")
+    location: Optional[str] = Field(default=None, description=r"location headerindicates the URL to redirect a page to")
+    url: Optional[str] = Field(default=None, description=r"page URL")
     resource_errors: Optional[OnPageResourceIssueInfo] = Field(default=None, description=r"resource errors and warnings")
     size: Optional[StrictInt] = Field(default=None, description=r"resource sizeindicates the size of a given page measured in bytes")
     encoded_size: Optional[StrictInt] = Field(default=None, description=r"page size after encodingindicates the size of the encoded page measured in bytes")
     total_transfer_size: Optional[StrictInt] = Field(default=None, description=r"compressed page sizeindicates the compressed size of a given page")
-    fetch_time: Optional[StrictStr] = Field(default=None, description=r"date and time when a resource was fetchedin the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”example:2019-11-15 12:57:46 +00:00")
+    fetch_time: Optional[str] = Field(default=None, description=r"date and time when a resource was fetchedin the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”example:2019-11-15 12:57:46 +00:00")
     cache_control: Optional[CacheControl] = Field(default=None, description=r"instructions for caching")
     checks: Optional[Dict[str, Optional[StrictBool]]] = Field(default=None, description=r"website checkson-page check-ups related to the page")
-    content_encoding: Optional[StrictStr] = Field(default=None, description=r"type of encoding")
-    media_type: Optional[StrictStr] = Field(default=None, description=r"types of media used to display a page")
-    server: Optional[StrictStr] = Field(default=None, description=r"server version")
+    content_encoding: Optional[str] = Field(default=None, description=r"type of encoding")
+    media_type: Optional[str] = Field(default=None, description=r"types of media used to display a page")
+    server: Optional[str] = Field(default=None, description=r"server version")
     last_modified: Optional[LastModified] = Field(default=None, description=r"contains data on changes related to the resourceif there is no data, the value will be null")
     meta: Optional[ResourceMetaInfo] = Field(default=None, description=r"page propertiesthe value depends on the resource_type")
     fetch_timing: Optional[FetchTiming] = Field(default=None, description=r"time range within which a result was fetched")
-    accept_type: Optional[StrictStr] = Field(default=None, description=r"indicates the expected type of resourcefor example, if 'resource_type': 'broken', accept_type will indicate the type of the broken resourcepossible values:any, none, image, sitemap, robots, script, stylesheet, redirect, html, text, other, font")
+    accept_type: Optional[str] = Field(default=None, description=r"indicates the expected type of resourcefor example, if 'resource_type': 'broken', accept_type will indicate the type of the broken resourcepossible values:any, none, image, sitemap, robots, script, stylesheet, redirect, html, text, other, font")
     __properties: ClassVar[List[str]] = [
         "resource_type", 
         "status_code", 
@@ -66,6 +66,7 @@ class OnPageStylesheetResourceItem(BaseOnPageResourceItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

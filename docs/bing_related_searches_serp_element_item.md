@@ -5,4 +5,4 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**items** | **List[Optional[StrictStr]]** | <em>items in SERP</em> |[optional]|
+**items** | **List[Optional[str]]** | <em>items in SERP</em> |[optional]|

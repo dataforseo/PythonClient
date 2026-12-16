@@ -17,7 +17,7 @@ class WorkHours(BaseModel):
     WorkHours
     """ # noqa: E501
     timetable: Optional[Dict[str, Optional[List[Optional[WorkDayInfo]]]]] = Field(default=None, description=r"*work hours timetable*")
-    current_status: Optional[StrictStr] = Field(default=None, description=r"*current status of the establishment*. indicates whether the establishment is opened or closed")
+    current_status: Optional[str] = Field(default=None, description=r"*current status of the establishment*. indicates whether the establishment is opened or closed")
     __properties: ClassVar[List[str]] = [
         "timetable", 
         "current_status", 
@@ -29,6 +29,7 @@ class WorkHours(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

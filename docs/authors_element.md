@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**type** | **StrictStr** | type of element |[optional]|
-**name** | **StrictStr** | name of the dataset author |[optional]|
-**url** | **StrictStr** | author’s link URL |[optional]|
-**domain** | **StrictStr** | author’s link domain |[optional]|
+**type** | **str** | type of element |[optional]|
+**name** | **str** | name of the dataset author |[optional]|
+**url** | **str** | author’s link URL |[optional]|
+**domain** | **str** | author’s link domain |[optional]|

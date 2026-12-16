@@ -15,10 +15,10 @@ class YoutubeSubtitles(BaseModel):
     """
     YoutubeSubtitles
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*group rank in SERP*. position within a group of elements with identical `type` values. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in SERP for the target domain*. absolute position among all the elements in SERP")
-    text: Optional[StrictStr] = Field(default=None, description=r"*text translated in subtitles*")
+    text: Optional[str] = Field(default=None, description=r"*text translated in subtitles*")
     start_time: Optional[StrictFloat] = Field(default=None, description=r"*the second subtitled text starts*")
     end_time: Optional[StrictFloat] = Field(default=None, description=r"*the second subtitled text ends*")
     duration_time: Optional[StrictFloat] = Field(default=None, description=r"*duration of subtitles in seconds*")
@@ -38,6 +38,7 @@ class YoutubeSubtitles(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

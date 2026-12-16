@@ -16,12 +16,12 @@ class RelatedSearchesElementItem(BaseMerchantGoogleShoppingProductsElementItem):
     """
     RelatedSearchesElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*position within a group of elements with identical `type` values*. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in SERP*. absolute position among all the elements found in Google Shopping SERP")
-    position: Optional[StrictStr] = Field(default=None, description=r"*alignment of the element in SERP*. can take the following values:. `left`, `right`")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*[XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
-    items: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*additional items present in the element*. if there are none, equals `null`")
+    position: Optional[str] = Field(default=None, description=r"*alignment of the element in SERP*. can take the following values:. `left`, `right`")
+    xpath: Optional[str] = Field(default=None, description=r"*[XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    items: Optional[List[Optional[str]]] = Field(default=None, description=r"*additional items present in the element*. if there are none, equals `null`")
     __properties: ClassVar[List[str]] = [
         "type", 
         "rank_group", 
@@ -37,6 +37,7 @@ class RelatedSearchesElementItem(BaseMerchantGoogleShoppingProductsElementItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

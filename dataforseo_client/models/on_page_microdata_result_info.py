@@ -18,7 +18,7 @@ class OnPageMicrodataResultInfo(BaseModel):
     """
     OnPageMicrodataResultInfo
     """ # noqa: E501
-    crawl_progress: Optional[StrictStr] = Field(default=None, description=r"*status of the crawling session*. possible values: `in_progress`, `finished`")
+    crawl_progress: Optional[str] = Field(default=None, description=r"*status of the crawling session*. possible values: `in_progress`, `finished`")
     crawl_status: Optional[CrawlStatusInfo] = Field(default=None, description=r"*details of the crawling session*")
     test_summary: Optional[TestSummary] = Field(default=None, description=r"*microdata validation test results*")
     items_count: Optional[StrictInt] = Field(default=None, description=r"*number of items in the results array*")
@@ -37,6 +37,7 @@ class OnPageMicrodataResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -15,7 +15,7 @@ class OnPageRawHtmlItem(BaseModel):
     """
     OnPageRawHtmlItem
     """ # noqa: E501
-    html: Optional[StrictStr] = Field(default=None, description=r"*HTML_**page*n")
+    html: Optional[str] = Field(default=None, description=r"*HTML_**page*n")
     __properties: ClassVar[List[str]] = [
         "html", 
         ]
@@ -26,6 +26,7 @@ class OnPageRawHtmlItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -17,7 +17,7 @@ class OnPageResourceIssueItemInfo(BaseModel):
     """ # noqa: E501
     line: Optional[StrictInt] = Field(default=None, description=r"line where the error was found")
     column: Optional[StrictInt] = Field(default=None, description=r"column where the error was found")
-    message: Optional[StrictStr] = Field(default=None, description=r"text message of the errorthe full list of possible HTML errors can be found here")
+    message: Optional[str] = Field(default=None, description=r"text message of the errorthe full list of possible HTML errors can be found here")
     status_code: Optional[StrictInt] = Field(default=None, description=r"general status codeyou can find the full list of the response codes hereNote: we strongly recommend designing a necessary system for handling related exceptional or error conditions")
     __properties: ClassVar[List[str]] = [
         "line", 
@@ -32,6 +32,7 @@ class OnPageResourceIssueItemInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

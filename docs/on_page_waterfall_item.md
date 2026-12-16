@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**page_url** | **StrictStr** | <em>URL of the page</em> |[optional]|
+**page_url** | **str** | <em>URL of the page</em> |[optional]|
 **time_to_interactive** | **StrictInt** | <em><a href='https://web.dev/interactive/'>Time To Interactive (TTI)</a> metric</em><br>the time it takes until the user can interact with a page (in milliseconds) |[optional]|
 **dom_complete** | **StrictInt** | <em>time to load resources</em><br>the time it takes until the page and all of its subresources are downloaded (in milliseconds) |[optional]|
 **connection_time** | **StrictInt** | <em>time to connect to a server</em><br>the time it takes until the connection with a server is established (in milliseconds) |[optional]|

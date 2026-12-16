@@ -22,9 +22,9 @@ class BaseKeywordDataDataforseoTrendsItem(BaseModel):
     """
     BaseKeywordDataDataforseoTrendsItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     position: Optional[StrictInt] = Field(default=None, description=r"*the alignment of the element*. can take the following values: `1`, `2`, `3`, `4`, etc.")
-    keywords: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*keywords in a POST array*")
+    keywords: Optional[List[Optional[str]]] = Field(default=None, description=r"*keywords in a POST array*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "position", 
@@ -43,6 +43,7 @@ class BaseKeywordDataDataforseoTrendsItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

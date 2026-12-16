@@ -15,9 +15,9 @@ class LocalBusinessDeliveryServiceInfo(BaseModel):
     """
     LocalBusinessDeliveryServiceInfo
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"title of the element. domain of the online food ordering system")
-    url: Optional[StrictStr] = Field(default=None, description=r"URL to place an order")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"title of the element. domain of the online food ordering system")
+    url: Optional[str] = Field(default=None, description=r"URL to place an order")
     __properties: ClassVar[List[str]] = [
         "type", 
         "title", 
@@ -30,6 +30,7 @@ class LocalBusinessDeliveryServiceInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

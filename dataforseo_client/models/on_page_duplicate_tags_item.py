@@ -16,7 +16,7 @@ class OnPageDuplicateTagsItem(BaseModel):
     """
     OnPageDuplicateTagsItem
     """ # noqa: E501
-    accumulator: Optional[StrictStr] = Field(default=None, description=r"*contains the value of duplicated tag*")
+    accumulator: Optional[str] = Field(default=None, description=r"*contains the value of duplicated tag*")
     total_count: Optional[StrictInt] = Field(default=None, description=r"*total count of duplicate pages*")
     pages: Optional[List[Optional[OnPageHtmlResourceItem]]] = Field(default=None, description=r"*pages with duplicate tags*")
     __properties: ClassVar[List[str]] = [
@@ -31,6 +31,7 @@ class OnPageDuplicateTagsItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

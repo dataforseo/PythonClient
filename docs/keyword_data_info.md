@@ -5,10 +5,10 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**se_type** | **StrictStr** | <em>search engine type</em> |[optional]|
-**keyword** | **StrictStr** | <em>returned keyword idea</em> |[optional]|
+**se_type** | **str** | <em>search engine type</em> |[optional]|
+**keyword** | **str** | <em>returned keyword idea</em> |[optional]|
 **location_code** | **StrictInt** | <em>location code in a POST array</em> |[optional]|
-**language_code** | **StrictStr** | <em>language code in a POST array</em> |[optional]|
+**language_code** | **str** | <em>language code in a POST array</em> |[optional]|
 **keyword_info** | **KeywordInfo** | <em>keyword data for the returned keyword idea</em> |[optional]|
 **keyword_info_normalized_with_bing** | **KeywordInfoNormalizedWithInfo** | <em>contains keyword search volume normalized with Bing search volume</em> |[optional]|
 **keyword_info_normalized_with_clickstream** | **KeywordInfoNormalizedWithInfo** | <em>contains keyword search volume normalized with clickstream data<br></em> |[optional]|

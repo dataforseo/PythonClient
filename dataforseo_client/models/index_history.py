@@ -15,7 +15,7 @@ class IndexHistory(BaseModel):
     """
     IndexHistory
     """ # noqa: E501
-    date: Optional[StrictStr] = Field(default=None, description=r"*date for which index volume data is provided*. in the UTC format: 'yyyy-mm-dd'. example:. `2021-10-01`")
+    date: Optional[str] = Field(default=None, description=r"*date for which index volume data is provided*. in the UTC format: 'yyyy-mm-dd'. example:. `2021-10-01`")
     total_backlinks: Optional[StrictInt] = Field(default=None, description=r"*total number of backlinks our database contained on the given `date`*")
     total_pages: Optional[StrictInt] = Field(default=None, description=r"*total number of pages our database contained on the given `date`*")
     __properties: ClassVar[List[str]] = [
@@ -30,6 +30,7 @@ class IndexHistory(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

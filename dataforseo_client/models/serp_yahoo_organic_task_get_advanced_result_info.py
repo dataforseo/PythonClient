@@ -18,16 +18,16 @@ class SerpYahooOrganicTaskGetAdvancedResultInfo(BaseModel):
     """
     SerpYahooOrganicTaskGetAdvancedResultInfo
     """ # noqa: E501
-    keyword: Optional[StrictStr] = Field(default=None, description=r"keyword received in a POST arraythe keyword is returned with decoded %## (plus symbol '+' will be decoded to a space character)")
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    se_domain: Optional[StrictStr] = Field(default=None, description=r"search engine domain in a POST array")
+    keyword: Optional[str] = Field(default=None, description=r"keyword received in a POST arraythe keyword is returned with decoded %## (plus symbol '+' will be decoded to a space character)")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    se_domain: Optional[str] = Field(default=None, description=r"search engine domain in a POST array")
     location_code: Optional[StrictInt] = Field(default=None, description=r"location code in a POST array")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"language code in a POST array")
-    check_url: Optional[StrictStr] = Field(default=None, description=r"direct URL to search engine resultsyou can use it to make sure that we provided accurate results")
-    datetime: Optional[StrictStr] = Field(default=None, description=r"date and time when the result was receivedin the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”example:2019-11-15 12:57:46 +00:00")
+    language_code: Optional[str] = Field(default=None, description=r"language code in a POST array")
+    check_url: Optional[str] = Field(default=None, description=r"direct URL to search engine resultsyou can use it to make sure that we provided accurate results")
+    datetime: Optional[str] = Field(default=None, description=r"date and time when the result was receivedin the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”example:2019-11-15 12:57:46 +00:00")
     spell: Optional[SpellInfo] = Field(default=None, description=r"autocorrection of the search engineif the search engine provided results for a keyword that was corrected, we will specify the keyword corrected by the search engine and the type of autocorrection")
     refinement_chips: Optional[RefinementChipsInfo] = Field(default=None, description=r"search refinement chipsequals null")
-    item_types: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"types of search results in SERPcontains types of search results (items) found in SERP.possible item types:featured_snippet, images, local_pack, hotels_pack, organic, paid, people_also_ask, related_searches, shopping, recipes, top_stories, video, ai_overview")
+    item_types: Optional[List[Optional[str]]] = Field(default=None, description=r"types of search results in SERPcontains types of search results (items) found in SERP.possible item types:featured_snippet, images, local_pack, hotels_pack, organic, paid, people_also_ask, related_searches, shopping, recipes, top_stories, video, ai_overview")
     se_results_count: Optional[StrictInt] = Field(default=None, description=r"total number of results in SERP")
     pages_count: Optional[StrictInt] = Field(default=None, description=r"total pages retrievedtotal number of retrieved SERPs in the result")
     items_count: Optional[StrictInt] = Field(default=None, description=r"the number of results returned in the items array")
@@ -55,6 +55,7 @@ class SerpYahooOrganicTaskGetAdvancedResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

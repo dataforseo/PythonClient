@@ -15,7 +15,7 @@ class SocialMetricsInfo(BaseModel):
     """
     SocialMetricsInfo
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     like_count: Optional[StrictInt] = Field(default=None, description=r"likes count")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -28,6 +28,7 @@ class SocialMetricsInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

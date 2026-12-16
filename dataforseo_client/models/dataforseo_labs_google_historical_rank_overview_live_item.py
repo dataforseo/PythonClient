@@ -16,7 +16,7 @@ class DataforseoLabsGoogleHistoricalRankOverviewLiveItem(BaseModel):
     """
     DataforseoLabsGoogleHistoricalRankOverviewLiveItem
     """ # noqa: E501
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
     year: Optional[StrictInt] = Field(default=None, description=r"*year for which the data is provided*")
     month: Optional[StrictInt] = Field(default=None, description=r"*month for which the data is provided*")
     metrics: Optional[Dict[str, Optional[DataforseoLabsMetricsInfo]]] = Field(default=None, description=r"*ranking data relevant to the specified domain*")
@@ -33,6 +33,7 @@ class DataforseoLabsGoogleHistoricalRankOverviewLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -82,8 +82,8 @@ try:
         business_data_api = BusinessDataApi(api_client)
 
         response = business_data_api.business_data_id_list([BusinessDataIdListRequestInfo(
-            datetime_from="2026-11-19 16:25:20 +00:00",
-            datetime_to="2026-11-21 16:25:20 +00:00",
+            datetime_from="2026-12-13 08:49:39 +00:00",
+            datetime_to="2026-12-15 08:49:39 +00:00",
             limit=10,
             offset=0,
             sort="desc",
@@ -1113,8 +1113,8 @@ try:
             language_code="en",
             location_name="New York,New York,United States",
             keyword="cheap hotel",
-            check_in="2026-12-22",
-            check_out="2026-12-23",
+            check_in="2027-01-16",
+            check_out="2027-01-17",
             currency="USD",
             adults=2,
             children=[
@@ -1289,8 +1289,8 @@ try:
             language_code="en",
             location_name="New York,New York,United States",
             keyword="cheap hotel",
-            check_in="2026-12-22",
-            check_out="2026-12-23",
+            check_in="2027-01-16",
+            check_out="2027-01-17",
             currency="USD",
             adults=2,
             children=[

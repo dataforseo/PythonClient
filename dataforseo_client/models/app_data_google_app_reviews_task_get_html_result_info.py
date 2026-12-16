@@ -16,12 +16,12 @@ class AppDataGoogleAppReviewsTaskGetHtmlResultInfo(BaseModel):
     """
     AppDataGoogleAppReviewsTaskGetHtmlResultInfo
     """ # noqa: E501
-    app_id: Optional[StrictStr] = Field(default=None, description=r"*app id received in a POST array*")
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    se_domain: Optional[StrictStr] = Field(default=None, description=r"*search engine domain in a POST array*")
+    app_id: Optional[str] = Field(default=None, description=r"*app id received in a POST array*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    se_domain: Optional[str] = Field(default=None, description=r"*search engine domain in a POST array*")
     location_code: Optional[StrictInt] = Field(default=None, description=r"*location code in a POST array*")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"*language code in a POST array*")
-    datetime: Optional[StrictStr] = Field(default=None, description=r"*date and time when the result was received*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. `2019-11-15 12:57:46 +00:00`")
+    language_code: Optional[str] = Field(default=None, description=r"*language code in a POST array*")
+    datetime: Optional[str] = Field(default=None, description=r"*date and time when the result was received*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. `2019-11-15 12:57:46 +00:00`")
     items_count: Optional[StrictInt] = Field(default=None, description=r"*the number of results returned in the **`items`** array*")
     items: Optional[List[Optional[HtmlItemInfo]]] = Field(default=None, description=r"*HTML pages and related data*")
     __properties: ClassVar[List[str]] = [
@@ -41,6 +41,7 @@ class AppDataGoogleAppReviewsTaskGetHtmlResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -15,7 +15,7 @@ class HunspellMisspelledInfo(BaseModel):
     """
     HunspellMisspelledInfo
     """ # noqa: E501
-    word: Optional[StrictStr] = Field(default=None, description=r"misspelled word")
+    word: Optional[str] = Field(default=None, description=r"misspelled word")
     __properties: ClassVar[List[str]] = [
         "word", 
         ]
@@ -26,6 +26,7 @@ class HunspellMisspelledInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

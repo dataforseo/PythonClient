@@ -15,12 +15,12 @@ class VideoElement(BaseModel):
     """
     VideoElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    source: Optional[StrictStr] = Field(default=None, description=r"URL to the video source")
-    preview: Optional[StrictStr] = Field(default=None, description=r"URL to the video preview image")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of a given link element*")
-    timestamp: Optional[StrictStr] = Field(default=None, description=r"*date and time when the result was published*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. `2019-11-15 12:57:46 +00:00`")
-    url: Optional[StrictStr] = Field(default=None, description=r"*source URL*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    source: Optional[str] = Field(default=None, description=r"URL to the video source")
+    preview: Optional[str] = Field(default=None, description=r"URL to the video preview image")
+    title: Optional[str] = Field(default=None, description=r"*title of a given link element*")
+    timestamp: Optional[str] = Field(default=None, description=r"*date and time when the result was published*. in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'. example:. `2019-11-15 12:57:46 +00:00`")
+    url: Optional[str] = Field(default=None, description=r"*source URL*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "source", 
@@ -36,6 +36,7 @@ class VideoElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

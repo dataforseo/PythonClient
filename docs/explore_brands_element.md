@@ -5,10 +5,10 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**type** | **StrictStr** | type of element |[optional]|
-**title** | **StrictStr** | title of the row |[optional]|
-**url** | **StrictStr** | URL of element |[optional]|
-**domain** | **StrictStr** | domain where a link points |[optional]|
-**description** | **StrictStr** | description of the results element in SERP |[optional]|
-**image_url** | **StrictStr** | URL of the image |[optional]|
-**xpath** | **StrictStr** | the XPath of the element |[optional]|
+**type** | **str** | type of element |[optional]|
+**title** | **str** | title of the row |[optional]|
+**url** | **str** | URL of element |[optional]|
+**domain** | **str** | domain where a link points |[optional]|
+**description** | **str** | description of the results element in SERP |[optional]|
+**image_url** | **str** | URL of the image |[optional]|
+**xpath** | **str** | the XPath of the element |[optional]|

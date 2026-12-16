@@ -15,7 +15,7 @@ class ImageUrlInfo(BaseModel):
     """
     ImageUrlInfo
     """ # noqa: E501
-    url: Optional[StrictStr] = Field(default=None, description=r"*URL of the image used in the review*")
+    url: Optional[str] = Field(default=None, description=r"*URL of the image used in the review*")
     __properties: ClassVar[List[str]] = [
         "url", 
         ]
@@ -26,6 +26,7 @@ class ImageUrlInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

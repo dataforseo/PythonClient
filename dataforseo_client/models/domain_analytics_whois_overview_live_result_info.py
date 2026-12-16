@@ -19,7 +19,7 @@ class DomainAnalyticsWhoisOverviewLiveResultInfo(BaseModel):
     total_count: Optional[StrictInt] = Field(default=None, description=r"*total amount of results in our database relevant to your request*")
     items_count: Optional[StrictInt] = Field(default=None, description=r"*the number of results returned in the `items` array*")
     offset: Optional[StrictInt] = Field(default=None, description=r"*results offset value specified in POST request*")
-    offset_token: Optional[StrictStr] = Field(default=None, description=r"")
+    offset_token: Optional[str] = Field(default=None, description=r"")
     items: Optional[List[Optional[DomainAnalyticsWhoisOverviewLiveItem]]] = Field(default=None, description=r"*contains ranking and traffic data*")
     __properties: ClassVar[List[str]] = [
         "total_count", 
@@ -35,6 +35,7 @@ class DomainAnalyticsWhoisOverviewLiveResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

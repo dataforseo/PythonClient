@@ -15,8 +15,8 @@ class DomainAnalyticsTechnologiesTechnologyStatsLiveItem(BaseModel):
     """
     DomainAnalyticsTechnologiesTechnologyStatsLiveItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    date: Optional[StrictStr] = Field(default=None, description=r"*date for which the data is provided*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    date: Optional[str] = Field(default=None, description=r"*date for which the data is provided*")
     domains_count: Optional[StrictInt] = Field(default=None, description=r"*number of domains that use the specified technology*")
     countries: Optional[Dict[str, Optional[StrictInt]]] = Field(default=None, description=r"*distribution of websites by country*. contains country codes and number of websites per country")
     languages: Optional[Dict[str, Optional[StrictInt]]] = Field(default=None, description=r"*distribution of websites by language*. contains language codes and number of websites per language")
@@ -36,6 +36,7 @@ class DomainAnalyticsTechnologiesTechnologyStatsLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

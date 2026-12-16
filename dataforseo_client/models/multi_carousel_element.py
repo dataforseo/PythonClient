@@ -16,8 +16,8 @@ class MultiCarouselElement(BaseModel):
     """
     MultiCarouselElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of a given link element*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of a given link element*")
     multi_carousel_snippets: Optional[List[Optional[SerpApiCarouselElement]]] = Field(default=None, description=r"*`multi_carousel_snippet` results*. if there are none, equals `null`")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -31,6 +31,7 @@ class MultiCarouselElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

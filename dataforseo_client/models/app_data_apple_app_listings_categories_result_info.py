@@ -15,7 +15,7 @@ class AppDataAppleAppListingsCategoriesResultInfo(BaseModel):
     """
     AppDataAppleAppListingsCategoriesResultInfo
     """ # noqa: E501
-    category: Optional[StrictStr] = Field(default=None, description=r"*name of the supported app category*")
+    category: Optional[str] = Field(default=None, description=r"*name of the supported app category*")
     count: Optional[StrictInt] = Field(default=None, description=r"*number of app listings that make up the supported app category*")
     __properties: ClassVar[List[str]] = [
         "category", 
@@ -28,6 +28,7 @@ class AppDataAppleAppListingsCategoriesResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

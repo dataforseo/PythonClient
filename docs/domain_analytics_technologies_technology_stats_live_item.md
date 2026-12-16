@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**type** | **StrictStr** | type of element |[optional]|
-**date** | **StrictStr** | <em>date for which the data is provided</em> |[optional]|
+**type** | **str** | type of element |[optional]|
+**date** | **str** | <em>date for which the data is provided</em> |[optional]|
 **domains_count** | **StrictInt** | <em>number of domains that use the specified technology</em> |[optional]|
 **countries** | **Dict[str, Optional[StrictInt]]** | <em>distribution of websites by country</em><br>contains country codes and number of websites per country |[optional]|
 **languages** | **Dict[str, Optional[StrictInt]]** | <em>distribution of websites by language</em><br>contains language codes and number of websites per language |[optional]|

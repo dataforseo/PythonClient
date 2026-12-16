@@ -15,8 +15,8 @@ class GraphElement(BaseModel):
     """
     GraphElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    date: Optional[StrictStr] = Field(default=None, description=r"*date when the video was published or indexed*. example: . `Apr 26, 2024`")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    date: Optional[str] = Field(default=None, description=r"*date when the video was published or indexed*. example: . `Apr 26, 2024`")
     value: Optional[StrictFloat] = Field(default=None, description=r"*the value of the rating*")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -30,6 +30,7 @@ class GraphElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

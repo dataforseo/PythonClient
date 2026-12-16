@@ -18,15 +18,15 @@ class AboutThisResultElement(BaseModel):
     .. deprecated::
     
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    url: Optional[StrictStr] = Field(default=None, description=r"result’s URL")
-    source: Optional[StrictStr] = Field(default=None, description=r"source of additional information about the result")
-    source_info: Optional[StrictStr] = Field(default=None, description=r"additional information about the result. description of the website from Wikipedia or another additional context")
-    source_url: Optional[StrictStr] = Field(default=None, description=r"URL to full information from the 'source'")
-    language: Optional[StrictStr] = Field(default=None, description=r"the language of the result")
-    location: Optional[StrictStr] = Field(default=None, description=r"location for which the result is relevant")
-    search_terms: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"matching search terms that appear in the result")
-    related_terms: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"related search terms that appear in the result")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    url: Optional[str] = Field(default=None, description=r"result’s URL")
+    source: Optional[str] = Field(default=None, description=r"source of additional information about the result")
+    source_info: Optional[str] = Field(default=None, description=r"additional information about the result. description of the website from Wikipedia or another additional context")
+    source_url: Optional[str] = Field(default=None, description=r"URL to full information from the 'source'")
+    language: Optional[str] = Field(default=None, description=r"the language of the result")
+    location: Optional[str] = Field(default=None, description=r"location for which the result is relevant")
+    search_terms: Optional[List[Optional[str]]] = Field(default=None, description=r"matching search terms that appear in the result")
+    related_terms: Optional[List[Optional[str]]] = Field(default=None, description=r"related search terms that appear in the result")
     __properties: ClassVar[List[str]] = [
         "type", 
         "url", 
@@ -45,6 +45,7 @@ class AboutThisResultElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

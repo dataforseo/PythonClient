@@ -16,7 +16,7 @@ class DatasetDescription(BaseModel):
     """
     DatasetDescription
     """ # noqa: E501
-    text: Optional[StrictStr] = Field(default=None, description=r"*text of the description*")
+    text: Optional[str] = Field(default=None, description=r"*text of the description*")
     links: Optional[List[Optional[LinkElement]]] = Field(default=None, description=r"*links featured in the 'dataset_description'*")
     __properties: ClassVar[List[str]] = [
         "text", 
@@ -29,6 +29,7 @@ class DatasetDescription(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

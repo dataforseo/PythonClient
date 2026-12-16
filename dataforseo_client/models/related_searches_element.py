@@ -15,11 +15,11 @@ class RelatedSearchesElement(BaseModel):
     """
     RelatedSearchesElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"product title")
-    url: Optional[StrictStr] = Field(default=None, description=r"the URL of the product page")
-    image_alt: Optional[StrictStr] = Field(default=None, description=r"the alt tag of the product image featured in the results")
-    image_url: Optional[StrictStr] = Field(default=None, description=r"URL of the product image featured in the results")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"product title")
+    url: Optional[str] = Field(default=None, description=r"the URL of the product page")
+    image_alt: Optional[str] = Field(default=None, description=r"the alt tag of the product image featured in the results")
+    image_url: Optional[str] = Field(default=None, description=r"URL of the product image featured in the results")
     __properties: ClassVar[List[str]] = [
         "type", 
         "title", 
@@ -34,6 +34,7 @@ class RelatedSearchesElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -16,9 +16,9 @@ class AiOptimizationLlmMentionsHistoricalLiveItem(BaseModel):
     """
     AiOptimizationLlmMentionsHistoricalLiveItem
     """ # noqa: E501
-    year: Optional[StrictInt] = Field(default=None, description=r"*year*")
-    month: Optional[StrictInt] = Field(default=None, description=r"*month*")
-    metrics: Optional[AggregatedMetricsInfoTotalInfo] = Field(default=None, description=r"*aggregated mentions metrics for the given month of a year*")
+    year: Optional[StrictInt] = Field(default=None, description=r"year")
+    month: Optional[StrictInt] = Field(default=None, description=r"month")
+    metrics: Optional[AggregatedMetricsInfoTotalInfo] = Field(default=None, description=r"aggregated mentions metrics for the given month of a year")
     __properties: ClassVar[List[str]] = [
         "year", 
         "month", 
@@ -31,6 +31,7 @@ class AiOptimizationLlmMentionsHistoricalLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -16,7 +16,7 @@ class DataforseoTrendsDataInfo(BaseModel):
     """
     DataforseoTrendsDataInfo
     """ # noqa: E501
-    keyword: Optional[StrictStr] = Field(default=None, description=r"*relevant keyword for which demographic data is provided*")
+    keyword: Optional[str] = Field(default=None, description=r"*relevant keyword for which demographic data is provided*")
     values: Optional[List[Optional[DemographyItemValueInfo]]] = Field(default=None, description=r"*contains age range and corresponding keyword popularity values*")
     __properties: ClassVar[List[str]] = [
         "keyword", 
@@ -29,6 +29,7 @@ class DataforseoTrendsDataInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

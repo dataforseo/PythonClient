@@ -5,4 +5,4 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**word** | **StrictStr** | misspelled word |[optional]|
+**word** | **str** | misspelled word |[optional]|

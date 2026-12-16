@@ -16,9 +16,9 @@ class LocalBusinessMenuLink(BaseLocalBusinessLink):
     """
     LocalBusinessMenuLink
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"title of the element. domain of the online menu system")
-    url: Optional[StrictStr] = Field(default=None, description=r"URL to view the menu")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"title of the element. domain of the online menu system")
+    url: Optional[str] = Field(default=None, description=r"URL to view the menu")
     __properties: ClassVar[List[str]] = [
         "type", 
         "title", 
@@ -31,6 +31,7 @@ class LocalBusinessMenuLink(BaseLocalBusinessLink):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

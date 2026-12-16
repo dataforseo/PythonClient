@@ -16,8 +16,8 @@ class KeywordsDataBingKeywordPerformanceLocationsAndLanguagesResultInfo(BaseMode
     """
     KeywordsDataBingKeywordPerformanceLocationsAndLanguagesResultInfo
     """ # noqa: E501
-    language_name: Optional[StrictStr] = Field(default=None, description=r"*language name*")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"*language code*")
+    language_name: Optional[str] = Field(default=None, description=r"*language name*")
+    language_code: Optional[str] = Field(default=None, description=r"*language code*")
     available_locations: Optional[List[Optional[AvailableLocations]]] = Field(default=None, description=r"*supported locations*. contains locations supported in combination with a specific language")
     __properties: ClassVar[List[str]] = [
         "language_name", 
@@ -31,6 +31,7 @@ class KeywordsDataBingKeywordPerformanceLocationsAndLanguagesResultInfo(BaseMode
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**title** | **StrictStr** | <em>title of the evaluated criterion</em> |[optional]|
+**title** | **str** | <em>title of the evaluated criterion</em> |[optional]|
 **positive_score** | **StrictFloat** | <em>positive score by criterion</em> |[optional]|
 **positive_count** | **StrictInt** | <em>count of positive reviews by criterion</em> |[optional]|
 **negative_count** | **StrictInt** | <em>count of negative reviews by criterion</em> |[optional]|

@@ -15,15 +15,15 @@ class SourceInfo(BaseModel):
     """
     SourceInfo
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*source title*")
-    snippet: Optional[StrictStr] = Field(default=None, description=r"*source description*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*source domain in a ChatGPT result*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*source URL*")
-    thumbnail: Optional[StrictStr] = Field(default=None, description=r"*source thumbnail*")
-    source_name: Optional[StrictStr] = Field(default=None, description=r"*source name*")
-    publication_date: Optional[StrictStr] = Field(default=None, description=r"*date and time when the result was published*. in the format: “yyyy-mm-dd hh:mm:ss +hh:mm”. example:. `2019-11-15 12:57:46 +00:00`")
-    markdown: Optional[StrictStr] = Field(default=None, description=r"*content of the element in markdown format*. content of the result formatted in the [markdown markup language](https://en.wikipedia.org/wiki/Markdown)")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*source title*")
+    snippet: Optional[str] = Field(default=None, description=r"*source description*")
+    domain: Optional[str] = Field(default=None, description=r"*source domain in a ChatGPT result*")
+    url: Optional[str] = Field(default=None, description=r"*source URL*")
+    thumbnail: Optional[str] = Field(default=None, description=r"*source thumbnail*")
+    source_name: Optional[str] = Field(default=None, description=r"*source name*")
+    publication_date: Optional[str] = Field(default=None, description=r"*date and time when the result was published*. in the format: “yyyy-mm-dd hh:mm:ss +hh:mm”. example:. `2019-11-15 12:57:46 +00:00`")
+    markdown: Optional[str] = Field(default=None, description=r"*content of the element in markdown format*. content of the result formatted in the [markdown markup language](https://en.wikipedia.org/wiki/Markdown)")
     __properties: ClassVar[List[str]] = [
         "type", 
         "title", 
@@ -42,6 +42,7 @@ class SourceInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

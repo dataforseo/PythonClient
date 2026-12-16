@@ -17,15 +17,15 @@ class SerpApiProductConsiderationsExpandedElementItem(BaseSerpApiProductConsider
     """
     SerpApiProductConsiderationsExpandedElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the carousel item*")
-    featured_title: Optional[StrictStr] = Field(default=None, description=r"*the title of the featured snippets source page*")
-    breadcrumb: Optional[StrictStr] = Field(default=None, description=r"*breadcrumb of the Ad element in SERP*")
-    snippet: Optional[StrictStr] = Field(default=None, description=r"*text alongside the link title*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*source domain*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*relevant URL*")
-    timestamp: Optional[StrictStr] = Field(default=None, description=r"*date and time when the result was published*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. `2019-11-15 12:57:46 +00:00`")
-    related_searches: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"((‘related_searches’ element in SERP|https://dataforseo.com/wp-content/uploads/2020/02/window-feature-related-searches.png))")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of the carousel item*")
+    featured_title: Optional[str] = Field(default=None, description=r"*the title of the featured snippets source page*")
+    breadcrumb: Optional[str] = Field(default=None, description=r"*breadcrumb of the Ad element in SERP*")
+    snippet: Optional[str] = Field(default=None, description=r"*text alongside the link title*")
+    domain: Optional[str] = Field(default=None, description=r"*source domain*")
+    url: Optional[str] = Field(default=None, description=r"*relevant URL*")
+    timestamp: Optional[str] = Field(default=None, description=r"*date and time when the result was published*. in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'. example:. `2019-11-15 12:57:46 +00:00`")
+    related_searches: Optional[List[Optional[str]]] = Field(default=None, description=r"(('related_searches' element in SERP|https://dataforseo.com/wp-content/uploads/2020/02/window-feature-related-searches.png))")
     about_this_result: Optional[AboutThisResultElement] = Field(default=None, description=r"*contains information from the 'About this result' panel*. **Note:** this object is deprecated and always returns null", deprecated=True)
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -46,6 +46,7 @@ class SerpApiProductConsiderationsExpandedElementItem(BaseSerpApiProductConsider
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

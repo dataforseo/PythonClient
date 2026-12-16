@@ -16,10 +16,10 @@ class AmazonKeywordData(BaseModel):
     """
     AmazonKeywordData
     """ # noqa: E501
-    se_type: Optional[StrictStr] = Field(default=None, description=r"search engine type")
-    keyword: Optional[StrictStr] = Field(default=None, description=r"related keyword")
+    se_type: Optional[str] = Field(default=None, description=r"search engine type")
+    keyword: Optional[str] = Field(default=None, description=r"related keyword")
     location_code: Optional[StrictInt] = Field(default=None, description=r"location code in a POST array")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"language code in a POST array")
+    language_code: Optional[str] = Field(default=None, description=r"language code in a POST array")
     keyword_info: Optional[AmazonKeywordInfo] = Field(default=None, description=r"keyword info for the returned keyword")
     __properties: ClassVar[List[str]] = [
         "se_type", 
@@ -35,6 +35,7 @@ class AmazonKeywordData(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

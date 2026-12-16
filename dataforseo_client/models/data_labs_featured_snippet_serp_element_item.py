@@ -20,20 +20,20 @@ class DataLabsFeaturedSnippetSerpElementItem(BaseDataforseoLabsApiElementItem):
     """
     DataLabsFeaturedSnippetSerpElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*position within a group of elements with identical `type` values*.             positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in SERP*.             absolute position among all the elements in SERP")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in SERP*.             can take the following values:.             `left`, `right`")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*subdomain in SERP*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the result in SERP*")
-    featured_title: Optional[StrictStr] = Field(default=None, description=r"*the title of the featured snippets source page*")
-    description: Optional[StrictStr] = Field(default=None, description=r"*description of the results element in SERP*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*relevant URL in SERP*")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in SERP*.             can take the following values:.             `left`, `right`")
+    xpath: Optional[str] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    domain: Optional[str] = Field(default=None, description=r"*subdomain in SERP*")
+    title: Optional[str] = Field(default=None, description=r"*title of the result in SERP*")
+    featured_title: Optional[str] = Field(default=None, description=r"*the title of the featured snippets source page*")
+    description: Optional[str] = Field(default=None, description=r"*description of the results element in SERP*")
+    url: Optional[str] = Field(default=None, description=r"*relevant URL in SERP*")
     table: Optional[Table] = Field(default=None, description=r"*results table*.             if there are none, equals `null`")
-    main_domain: Optional[StrictStr] = Field(default=None, description=r"*primary domain name in SERP*")
-    relative_url: Optional[StrictStr] = Field(default=None, description=r"*URL in SERP that does not specify the HTTPs protocol and domain name*")
+    main_domain: Optional[str] = Field(default=None, description=r"*primary domain name in SERP*")
+    relative_url: Optional[str] = Field(default=None, description=r"*URL in SERP that does not specify the HTTPs protocol and domain name*")
     etv: Optional[StrictFloat] = Field(default=None, description=r"*estimated traffic volume*.             estimated organic monthly traffic to the domain or webpage;.             calculated as the product of CTR (click-through-rate) and search volume values of all keywords the domain or webpage rank for;.             learn more about how the metric is calculated in [this help center article](https://dataforseo.com/help-center/how-is-etv-calculated)")
     estimated_paid_traffic_cost: Optional[StrictFloat] = Field(default=None, description=r"*estimated cost of converting organic search traffic into paid*.             represents the estimated monthly cost of running ads for all keywords that a domain or webpage ranks for;.             the metric is calculated as the product of organic `etv` and paid `cpc` values and indicates the cost of driving the estimated volume of monthly organic traffic through PPC advertising in Google Search;.             learn more about how the metric is calculated in [this help center article](https://dataforseo.com/help-center/how-is-traffic-cost-calculated)")
     clickstream_etv: Optional[StrictFloat] = Field(default=None, description=r"*estimated traffic volume based on clickstream data*.             calculated as the product of click-through-rate and clickstream search volume values of all keywords the domain or webpage ranks for;.             to retrieve results for this field, the parameter `include_clickstream_data` must be set to `true`;.             learn more about how the metric is calculated in this [help center article](https://dataforseo.com/help-center/whats-clickstream-estimated-traffic-volume-and-how-is-it-calculated)")
@@ -69,6 +69,7 @@ class DataLabsFeaturedSnippetSerpElementItem(BaseDataforseoLabsApiElementItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

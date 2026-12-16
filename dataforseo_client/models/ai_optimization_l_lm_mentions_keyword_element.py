@@ -16,10 +16,10 @@ class AiOptimizationLLmMentionsKeywordElement(BaseAiOptimizationLLmMentionsTarge
     """
     AiOptimizationLLmMentionsKeywordElement
     """ # noqa: E501
-    search_scope: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"target domain search scope. optional field. possible values:. any, sources, search_results. default value: any")
-    search_filter: Optional[StrictStr] = Field(default=None, description=r"target domain search filter. optional field. possible values:. include, exclude. default value: include")
-    keyword: Optional[StrictStr] = Field(default=None, description=r"target keyword. required field if you don’t specify domain. you can specify up to 2000 characters in the keyword field. all %## will be decoded (plus character ‘+’ will be decoded to a space character). if you need to use the “%” character for your keyword, please specify it as “%25”;. if you need to use the “+” character for your keyword, please specify it as “%2B”. learn more about rules and limitations of keyword and keywords fields in")
-    match_type: Optional[StrictStr] = Field(default=None, description=r"target keyword match type. defines how the specified keyword is matched. optional field. possible values:. word_match – full-text search for terms that match the specified seed keyword with additional words included before, after, or within the key phrase (e.g., search for “light” will return results with “light bulb”, “light switch”);. partial_match – substring search that finds all instances containing the specified sequence of characters, even if it appears inside a longer word (e.g., search for “light” will return results with “lighting”, “highlight”);. default value: word_match")
+    search_scope: Optional[List[Optional[str]]] = Field(default=None, description=r"target domain search scope. optional field. possible values:. any, sources, search_results. default value: any")
+    search_filter: Optional[str] = Field(default=None, description=r"target domain search filter. optional field. possible values:. include, exclude. default value: include")
+    keyword: Optional[str] = Field(default=None, description=r"target keyword. required field if you don’t specify domain. you can specify up to 2000 characters in the keyword field. all %## will be decoded (plus character ‘+’ will be decoded to a space character). if you need to use the “%” character for your keyword, please specify it as “%25”;. if you need to use the “+” character for your keyword, please specify it as “%2B”. learn more about rules and limitations of keyword and keywords fields in")
+    match_type: Optional[str] = Field(default=None, description=r"target keyword match type. defines how the specified keyword is matched. optional field. possible values:. word_match – full-text search for terms that match the specified seed keyword with additional words included before, after, or within the key phrase (e.g., search for “light” will return results with “light bulb”, “light switch”);. partial_match – substring search that finds all instances containing the specified sequence of characters, even if it appears inside a longer word (e.g., search for “light” will return results with “lighting”, “highlight”);. default value: word_match")
     __properties: ClassVar[List[str]] = [
         "search_scope", 
         "search_filter", 
@@ -33,6 +33,7 @@ class AiOptimizationLLmMentionsKeywordElement(BaseAiOptimizationLLmMentionsTarge
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

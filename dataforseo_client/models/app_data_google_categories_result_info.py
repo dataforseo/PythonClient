@@ -15,7 +15,7 @@ class AppDataGoogleCategoriesResultInfo(BaseModel):
     """
     AppDataGoogleCategoriesResultInfo
     """ # noqa: E501
-    categories: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*contains full list of supported app categories*")
+    categories: Optional[List[Optional[str]]] = Field(default=None, description=r"*contains full list of supported app categories*")
     __properties: ClassVar[List[str]] = [
         "categories", 
         ]
@@ -26,6 +26,7 @@ class AppDataGoogleCategoriesResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

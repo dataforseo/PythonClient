@@ -18,9 +18,9 @@ class ContentCommentInfo(BaseModel):
     ContentCommentInfo
     """ # noqa: E501
     rating: Optional[ContententRatingInfo] = Field(default=None, description=r"product’s rating. contains information about the rating a customer has given to the product")
-    title: Optional[StrictStr] = Field(default=None, description=r"title of the customer’s comment")
-    publish_date: Optional[StrictStr] = Field(default=None, description=r"date when the comment was published")
-    author: Optional[StrictStr] = Field(default=None, description=r"author of the comment")
+    title: Optional[str] = Field(default=None, description=r"title of the customer’s comment")
+    publish_date: Optional[str] = Field(default=None, description=r"date when the comment was published")
+    author: Optional[str] = Field(default=None, description=r"author of the comment")
     have_form: Optional[StrictBool] = Field(default=None, description=r"")
     primary_content: Optional[List[Optional[SectionContentItemInfo]]] = Field(default=None, description=r"primary content on the page. you can find more information about content priority calculation in this help center article")
     __properties: ClassVar[List[str]] = [
@@ -38,6 +38,7 @@ class ContentCommentInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

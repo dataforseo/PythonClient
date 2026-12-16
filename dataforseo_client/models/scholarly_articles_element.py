@@ -15,11 +15,11 @@ class ScholarlyArticlesElement(BaseModel):
     """
     ScholarlyArticlesElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of a given link element*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*source URL*")
-    author: Optional[StrictStr] = Field(default=None, description=r"*author*")
-    description: Optional[StrictStr] = Field(default=None, description=r"*link description*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of a given link element*")
+    url: Optional[str] = Field(default=None, description=r"*source URL*")
+    author: Optional[str] = Field(default=None, description=r"*author*")
+    description: Optional[str] = Field(default=None, description=r"*link description*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "title", 
@@ -34,6 +34,7 @@ class ScholarlyArticlesElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

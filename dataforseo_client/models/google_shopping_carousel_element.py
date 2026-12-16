@@ -18,20 +18,20 @@ class GoogleShoppingCarouselElement(BaseModel):
     """
     GoogleShoppingCarouselElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*[XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*product title*")
-    tags: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*tags assigned to the product*")
-    seller: Optional[StrictStr] = Field(default=None, description=r"*name of the seller*. the name of the company that placed a corresponding product on Google Shopping")
-    snippet: Optional[StrictStr] = Field(default=None, description=r"*additional information about the result*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    xpath: Optional[str] = Field(default=None, description=r"*[XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    title: Optional[str] = Field(default=None, description=r"*product title*")
+    tags: Optional[List[Optional[str]]] = Field(default=None, description=r"*tags assigned to the product*")
+    seller: Optional[str] = Field(default=None, description=r"*name of the seller*. the name of the company that placed a corresponding product on Google Shopping")
+    snippet: Optional[str] = Field(default=None, description=r"*additional information about the result*")
     price: Optional[StrictFloat] = Field(default=None, description=r"*product price*. example:. `384.99`")
-    currency: Optional[StrictStr] = Field(default=None, description=r"*currency in the [ISO](https://en.wikipedia.org/wiki/ISO_4217) format*. example:. `USD`")
+    currency: Optional[str] = Field(default=None, description=r"*currency in the [ISO](https://en.wikipedia.org/wiki/ISO_4217) format*. example:. `USD`")
     product_rating: Optional[RatingElement] = Field(default=None, description=r"*product rating*. the product popularity rate based on product reviews")
-    product_images: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*URLs to the images of the product*. the first URL in the array is the featured image of the product")
-    shopping_url: Optional[StrictStr] = Field(default=None, description=r"*URL to the product page on Google Shopping*")
-    product_id: Optional[StrictStr] = Field(default=None, description=r"*unique product identifier on Google Shopping*. note that there is no full list of possible values as the `product_id` is a dynamic value assigned by Google. if there are no values, you will get `null`. example:. `4485466949985702538`. learn more about the parameter in [this help center guide](https://dataforseo.com/help-center/product-id-google-shopping)")
-    data_docid: Optional[StrictStr] = Field(default=None, description=r"*unique identifier of the SERP data element*. note that there is no full list of possible values as the `data_docid` is a dynamic value assigned by Google. example:. `17363035694596624076`")
-    gid: Optional[StrictStr] = Field(default=None, description=r"*global product identifier on Google Shopping*. note that there is no full list of possible values as the `gid` is a dynamic value assigned by Google. if there are no values, you will get `null`. example:. `4702526954592161872`. learn more about `gid` parameter in [this help center guide](https://dataforseo.com/help-center/whats-a-gid-in-google-shopping-api)")
+    product_images: Optional[List[Optional[str]]] = Field(default=None, description=r"*URLs to the images of the product*. the first URL in the array is the featured image of the product")
+    shopping_url: Optional[str] = Field(default=None, description=r"*URL to the product page on Google Shopping*")
+    product_id: Optional[str] = Field(default=None, description=r"*unique product identifier on Google Shopping*. note that there is no full list of possible values as the `product_id` is a dynamic value assigned by Google. if there are no values, you will get `null`. example:. `4485466949985702538`. learn more about the parameter in [this help center guide](https://dataforseo.com/help-center/product-id-google-shopping)")
+    data_docid: Optional[str] = Field(default=None, description=r"*unique identifier of the SERP data element*. note that there is no full list of possible values as the `data_docid` is a dynamic value assigned by Google. example:. `17363035694596624076`")
+    gid: Optional[str] = Field(default=None, description=r"*global product identifier on Google Shopping*. note that there is no full list of possible values as the `gid` is a dynamic value assigned by Google. if there are no values, you will get `null`. example:. `4702526954592161872`. learn more about `gid` parameter in [this help center guide](https://dataforseo.com/help-center/whats-a-gid-in-google-shopping-api)")
     delivery_info: Optional[DeliveryInfo] = Field(default=None, description=r"*delivery information*. delivery information including free and fast delivery date ranges")
     special_offer_info: Optional[SpecialOfferInfo] = Field(default=None, description=r"*special offer from the seller*. information on the special offer from the seller, including discount and coupon info")
     __properties: ClassVar[List[str]] = [
@@ -59,6 +59,7 @@ class GoogleShoppingCarouselElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

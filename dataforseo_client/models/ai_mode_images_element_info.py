@@ -15,10 +15,10 @@ class AiModeImagesElementInfo(BaseModel):
     """
     AiModeImagesElementInfo
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    alt: Optional[StrictStr] = Field(default=None, description=r"*alt tag of the image*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*relevant URL*")
-    image_url: Optional[StrictStr] = Field(default=None, description=r"*URL of the image*. the URL leading to the image on the original resource or DataForSEO storage (in case the original source is not available)")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    alt: Optional[str] = Field(default=None, description=r"*alt tag of the image*")
+    url: Optional[str] = Field(default=None, description=r"*relevant URL*")
+    image_url: Optional[str] = Field(default=None, description=r"*URL of the image*. the URL leading to the image on the original resource or DataForSEO storage (in case the original source is not available)")
     __properties: ClassVar[List[str]] = [
         "type", 
         "alt", 
@@ -32,6 +32,7 @@ class AiModeImagesElementInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

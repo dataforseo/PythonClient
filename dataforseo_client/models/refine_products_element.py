@@ -15,12 +15,12 @@ class RefineProductsElement(BaseModel):
     """
     RefineProductsElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of a given link element*")
-    image_url: Optional[StrictStr] = Field(default=None, description=r"*URL of the image*. the URL leading to the image on the original resource or DataForSEO storage (in case the original source is not available)")
-    keyword: Optional[StrictStr] = Field(default=None, description=r"*keyword for the related refined search*")
-    refine_type: Optional[StrictStr] = Field(default=None, description=r"*type of search refinement*")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of a given link element*")
+    image_url: Optional[str] = Field(default=None, description=r"*URL of the image*. the URL leading to the image on the original resource or DataForSEO storage (in case the original source is not available)")
+    keyword: Optional[str] = Field(default=None, description=r"*keyword for the related refined search*")
+    refine_type: Optional[str] = Field(default=None, description=r"*type of search refinement*")
+    xpath: Optional[str] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "title", 
@@ -36,6 +36,7 @@ class RefineProductsElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

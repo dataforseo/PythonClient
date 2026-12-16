@@ -15,7 +15,7 @@ class DataforseoLabsGoogleCategoriesForKeywordsLiveItem(BaseModel):
     """
     DataforseoLabsGoogleCategoriesForKeywordsLiveItem
     """ # noqa: E501
-    keyword: Optional[StrictStr] = Field(default=None, description=r"*keyword in a POST array*")
+    keyword: Optional[str] = Field(default=None, description=r"*keyword in a POST array*")
     categories: Optional[List[Optional[StrictInt]]] = Field(default=None, description=r"*product and service categories*. you can download [the full list of possible categories](https://cdn.dataforseo.com/v3/categories/categories_dataforseo_labs_2023_10_25.csv)")
     __properties: ClassVar[List[str]] = [
         "keyword", 
@@ -28,6 +28,7 @@ class DataforseoLabsGoogleCategoriesForKeywordsLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

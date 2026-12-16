@@ -5,4 +5,4 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**url** | **StrictStr** | <em>URL of the image used in the review</em> |[optional]|
+**url** | **str** | <em>URL of the image used in the review</em> |[optional]|

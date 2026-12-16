@@ -16,11 +16,11 @@ class AiOptimizationLlmMentionsTopMentionedDomainsLiteLiveResultInfo(BaseModel):
     """
     AiOptimizationLlmMentionsTopMentionedDomainsLiteLiveResultInfo
     """ # noqa: E501
-    total_count: Optional[StrictInt] = Field(default=None, description=r"*total number of results*")
-    offset: Optional[StrictInt] = Field(default=None, description=r"*offset in the results array of the returned mentions data*. `offset` specified in the reqest")
-    items_count: Optional[StrictInt] = Field(default=None, description=r"*number of items in the results array*")
-    aggregated_metrics: Optional[Any] = Field(default=None, description=r"*aggregated mentions metrics summary*. contains overall aggregated LLM mention metrics across all found domains, grouped by various dimensionsin this case, the value will be `null`")
-    items: Optional[List[Optional[AiOptimizationLlmMentionsTopMentionedDomainsLiteLiveItem]]] = Field(default=None, description=r"*contains relevant mentions data*")
+    total_count: Optional[StrictInt] = Field(default=None, description=r"total number of results")
+    offset: Optional[StrictInt] = Field(default=None, description=r"offset in the results array of the returned mentions dataoffset specified in the reqest")
+    items_count: Optional[StrictInt] = Field(default=None, description=r"number of items in the results array")
+    aggregated_metrics: Optional[Any] = Field(default=None, description=r"aggregated mentions metrics summarycontains overall aggregated LLM mention metrics across all found domains, grouped by various dimensionsin this case, the value will be null")
+    items: Optional[List[Optional[AiOptimizationLlmMentionsTopMentionedDomainsLiteLiveItem]]] = Field(default=None, description=r"contains relevant mentions data")
     __properties: ClassVar[List[str]] = [
         "total_count", 
         "offset", 
@@ -35,6 +35,7 @@ class AiOptimizationLlmMentionsTopMentionedDomainsLiteLiveResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

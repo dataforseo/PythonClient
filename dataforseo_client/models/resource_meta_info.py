@@ -15,8 +15,8 @@ class ResourceMetaInfo(BaseModel):
     """
     ResourceMetaInfo
     """ # noqa: E501
-    alternative_text: Optional[StrictStr] = Field(default=None, description=r"content of the image alt attribute")
-    title: Optional[StrictStr] = Field(default=None, description=r"title")
+    alternative_text: Optional[str] = Field(default=None, description=r"content of the image alt attribute")
+    title: Optional[str] = Field(default=None, description=r"title")
     original_width: Optional[StrictFloat] = Field(default=None, description=r"original image width in px")
     original_height: Optional[StrictFloat] = Field(default=None, description=r"original image height in px")
     width: Optional[StrictFloat] = Field(default=None, description=r"image width in px")
@@ -36,6 +36,7 @@ class ResourceMetaInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

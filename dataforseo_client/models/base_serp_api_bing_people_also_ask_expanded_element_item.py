@@ -22,14 +22,14 @@ class BaseSerpApiBingPeopleAlsoAskExpandedElementItem(BaseModel):
     """
     BaseSerpApiBingPeopleAlsoAskExpandedElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    featured_title: Optional[StrictStr] = Field(default=None, description=r"*title*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*URL*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain name of the reference*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the result in SERP*")
-    description: Optional[StrictStr] = Field(default=None, description=r"*description of the results element in SERP*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    featured_title: Optional[str] = Field(default=None, description=r"*title*")
+    url: Optional[str] = Field(default=None, description=r"*URL*")
+    domain: Optional[str] = Field(default=None, description=r"*domain name of the reference*")
+    title: Optional[str] = Field(default=None, description=r"*title of the result in SERP*")
+    description: Optional[str] = Field(default=None, description=r"*description of the results element in SERP*")
     images: Optional[List[Optional[AiModeImagesElementInfo]]] = Field(default=None, description=r"*images of the element*")
-    timestamp: Optional[StrictStr] = Field(default=None, description=r"*date and time when the video was published*.             in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'.             example: `2009-01-01 00:00:00 +00:00`")
+    timestamp: Optional[str] = Field(default=None, description=r"*date and time when the video was published*.             in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'.             example: `2009-01-01 00:00:00 +00:00`")
     table: Optional[Table] = Field(default=None, description=r"*results table*.             if there are none, equals `null`")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -53,6 +53,7 @@ class BaseSerpApiBingPeopleAlsoAskExpandedElementItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -15,10 +15,10 @@ class ContentOfferInfo(BaseModel):
     """
     ContentOfferInfo
     """ # noqa: E501
-    name: Optional[StrictStr] = Field(default=None, description=r"name of the product")
+    name: Optional[str] = Field(default=None, description=r"name of the product")
     price: Optional[StrictFloat] = Field(default=None, description=r"price of the product")
-    price_currency: Optional[StrictStr] = Field(default=None, description=r"price currency")
-    price_valid_until: Optional[StrictStr] = Field(default=None, description=r"displays the date and time until which the price is valid. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example: '2022-11-01 10:02:52 +00:00'")
+    price_currency: Optional[str] = Field(default=None, description=r"price currency")
+    price_valid_until: Optional[str] = Field(default=None, description=r"displays the date and time until which the price is valid. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example: '2022-11-01 10:02:52 +00:00'")
     __properties: ClassVar[List[str]] = [
         "name", 
         "price", 
@@ -32,6 +32,7 @@ class ContentOfferInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -15,7 +15,7 @@ class BusinessDataBusinessListingsCategoriesResultInfo(BaseModel):
     """
     BusinessDataBusinessListingsCategoriesResultInfo
     """ # noqa: E501
-    category_name: Optional[StrictStr] = Field(default=None, description=r"*full name of the category*")
+    category_name: Optional[str] = Field(default=None, description=r"*full name of the category*")
     business_count: Optional[StrictInt] = Field(default=None, description=r"*number of businesses in the category*")
     __properties: ClassVar[List[str]] = [
         "category_name", 
@@ -28,6 +28,7 @@ class BusinessDataBusinessListingsCategoriesResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

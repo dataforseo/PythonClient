@@ -16,7 +16,7 @@ class BacklinksReferringDomainsLiveResultInfo(BaseModel):
     """
     BacklinksReferringDomainsLiveResultInfo
     """ # noqa: E501
-    target: Optional[StrictStr] = Field(default=None, description=r"*`target` in a POST array*")
+    target: Optional[str] = Field(default=None, description=r"*`target` in a POST array*")
     total_count: Optional[StrictInt] = Field(default=None, description=r"*total number of relevant items in the database*. total number of main domains referring to your target;. example.com and blog.example.com are counted as one referring domain")
     items_count: Optional[StrictInt] = Field(default=None, description=r"*number of items in the `items` array*")
     items: Optional[List[Optional[BacklinksReferringDomainsLiveItem]]] = Field(default=None, description=r"*items array*")
@@ -33,6 +33,7 @@ class BacklinksReferringDomainsLiveResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

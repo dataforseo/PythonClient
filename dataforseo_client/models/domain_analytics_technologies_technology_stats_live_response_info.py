@@ -17,10 +17,10 @@ class DomainAnalyticsTechnologiesTechnologyStatsLiveResponseInfo(BaseModel):
     """
     DomainAnalyticsTechnologiesTechnologyStatsLiveResponseInfo
     """ # noqa: E501
-    version: Optional[StrictStr] = Field(default=None, description=r"the current version of the API")
+    version: Optional[str] = Field(default=None, description=r"the current version of the API")
     status_code: Optional[StrictInt] = Field(default=None, description=r"general status code. you can find the full list of the response codes here")
-    status_message: Optional[StrictStr] = Field(default=None, description=r"general informational message. you can find the full list of general informational messages here")
-    time: Optional[StrictStr] = Field(default=None, description=r"total execution time, seconds")
+    status_message: Optional[str] = Field(default=None, description=r"general informational message. you can find the full list of general informational messages here")
+    time: Optional[str] = Field(default=None, description=r"total execution time, seconds")
     cost: Optional[StrictFloat] = Field(default=None, description=r"total tasks cost, USD")
     tasks_count: Optional[StrictInt] = Field(default=None, description=r"the number of tasks in the tasks array")
     tasks_error: Optional[StrictInt] = Field(default=None, description=r"the number of tasks in the tasks array returned with an error")
@@ -42,6 +42,7 @@ class DomainAnalyticsTechnologiesTechnologyStatsLiveResponseInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

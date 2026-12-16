@@ -15,8 +15,8 @@ class NewerModel(BaseModel):
     """
     NewerModel
     """ # noqa: E501
-    title: Optional[StrictStr] = Field(default=None, description=r"*product title*")
-    newer_model_asin: Optional[StrictStr] = Field(default=None, description=r"*ASIN of the newer product model*")
+    title: Optional[str] = Field(default=None, description=r"*product title*")
+    newer_model_asin: Optional[str] = Field(default=None, description=r"*ASIN of the newer product model*")
     __properties: ClassVar[List[str]] = [
         "title", 
         "newer_model_asin", 
@@ -28,6 +28,7 @@ class NewerModel(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

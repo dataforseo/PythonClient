@@ -16,7 +16,7 @@ class DataforseoLabsGoogleSearchIntentLiveItem(BaseModel):
     """
     DataforseoLabsGoogleSearchIntentLiveItem
     """ # noqa: E501
-    keyword: Optional[StrictStr] = Field(default=None, description=r"*target keyword in a POST array*")
+    keyword: Optional[str] = Field(default=None, description=r"*target keyword in a POST array*")
     keyword_intent: Optional[KeywordIntentInfo] = Field(default=None, description=r"*search intent data relevant for the specified keyword*")
     secondary_keyword_intents: Optional[List[Optional[KeywordIntentInfo]]] = Field(default=None, description=r"*contains objects with other possible search intents for the specified keyword*")
     __properties: ClassVar[List[str]] = [
@@ -31,6 +31,7 @@ class DataforseoLabsGoogleSearchIntentLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

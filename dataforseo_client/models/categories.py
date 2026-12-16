@@ -15,8 +15,8 @@ class Categories(BaseModel):
     """
     Categories
     """ # noqa: E501
-    category: Optional[StrictStr] = Field(default=None, description=r"*product category name*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*product category URL*. indicates the [browse path on Amazon](https://sellercentral.amazon.com/gp/help/external/G1661?language=en_US) with the unique browse node ID (product category ID on Amazon)")
+    category: Optional[str] = Field(default=None, description=r"*product category name*")
+    url: Optional[str] = Field(default=None, description=r"*product category URL*. indicates the [browse path on Amazon](https://sellercentral.amazon.com/gp/help/external/G1661?language=en_US) with the unique browse node ID (product category ID on Amazon)")
     __properties: ClassVar[List[str]] = [
         "category", 
         "url", 
@@ -28,6 +28,7 @@ class Categories(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

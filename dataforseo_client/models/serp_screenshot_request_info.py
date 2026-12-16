@@ -15,8 +15,8 @@ class SerpScreenshotRequestInfo(BaseModel):
     """
     SerpScreenshotRequestInfo
     """ # noqa: E501
-    task_id: Optional[StrictStr] = Field(default=None, description=r"*task identifier*. **required field**. unique identifier of the associated task in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format. you will be able to use it within **7 days** to request the results of the task at any time")
-    browser_preset: Optional[StrictStr] = Field(default=None, description=r"*browser resolution preset*. optional field. browser preset associated with a certain device type. can take the following values: `desktop`, `tablet`, `mobile` . **Note:** by default, browser preset corresponds to the device type specified in the POST request")
+    task_id: Optional[str] = Field(default=None, description=r"*task identifier*. **required field**. unique identifier of the associated task in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format. you will be able to use it within **7 days** to request the results of the task at any time")
+    browser_preset: Optional[str] = Field(default=None, description=r"*browser resolution preset*. optional field. browser preset associated with a certain device type. can take the following values: `desktop`, `tablet`, `mobile` . **Note:** by default, browser preset corresponds to the device type specified in the POST request")
     browser_screen_width: Optional[StrictInt] = Field(default=None, description=r"*width of the browser resolution*. optional field. can be specified in the following range: `240-9999`. default value for `desktop`: 1920. default value for `mobile`: 390. default value for `table`: 1024")
     browser_screen_height: Optional[StrictInt] = Field(default=None, description=r"*height of the browser resolution*. optional field. can be specified in the following range: `240-9999`. default value for `desktop`: 1080. default value for `mobile`: 844. default value for `table`: 1366")
     browser_screen_scale_factor: Optional[StrictFloat] = Field(default=None, description=r"*browser scale factor*. optional field. can be specified in the following range: `0.5-3`. default value for `desktop`: 1. default value for `mobile`: 3. default value for `table`: 2")
@@ -36,6 +36,7 @@ class SerpScreenshotRequestInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -15,8 +15,8 @@ class DataforseoLabsGoogleCategoriesForKeywordsLanguagesResultInfo(BaseModel):
     """
     DataforseoLabsGoogleCategoriesForKeywordsLanguagesResultInfo
     """ # noqa: E501
-    language_name: Optional[StrictStr] = Field(default=None, description=r"*language name*")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"*language code according to [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)*")
+    language_name: Optional[str] = Field(default=None, description=r"*language name*")
+    language_code: Optional[str] = Field(default=None, description=r"*language code according to [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)*")
     __properties: ClassVar[List[str]] = [
         "language_name", 
         "language_code", 
@@ -28,6 +28,7 @@ class DataforseoLabsGoogleCategoriesForKeywordsLanguagesResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

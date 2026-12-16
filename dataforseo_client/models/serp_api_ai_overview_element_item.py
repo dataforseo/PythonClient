@@ -19,11 +19,11 @@ class SerpApiAiOverviewElementItem(BaseSerpApiAiOverviewElementItem):
     """
     SerpApiAiOverviewElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the element*")
-    text: Optional[StrictStr] = Field(default=None, description=r"*additional text of the element in SERP*")
-    markdown: Optional[StrictStr] = Field(default=None, description=r"*content of the element in markdown format*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
+    title: Optional[str] = Field(default=None, description=r"*title of the element*")
+    text: Optional[str] = Field(default=None, description=r"*additional text of the element in SERP*")
+    markdown: Optional[str] = Field(default=None, description=r"*content of the element in markdown format*")
     links: Optional[List[Optional[LinkElement]]] = Field(default=None, description=r"*website links featured in the element*")
     images: Optional[List[Optional[AiModeImagesElementInfo]]] = Field(default=None, description=r"*images of the element*. if there is none, equals `null`")
     references: Optional[List[Optional[AiModeAiOverviewReferenceInfo]]] = Field(default=None, description=r"*references relevant to the element*. includes references to webpages that were used to generate the `ai_overview_element`")
@@ -44,6 +44,7 @@ class SerpApiAiOverviewElementItem(BaseSerpApiAiOverviewElementItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

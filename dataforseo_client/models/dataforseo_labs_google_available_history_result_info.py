@@ -15,7 +15,7 @@ class DataforseoLabsGoogleAvailableHistoryResultInfo(BaseModel):
     """
     DataforseoLabsGoogleAvailableHistoryResultInfo
     """ # noqa: E501
-    date: Optional[StrictStr] = Field(default=None, description=r"available dateindicates the date of the range available for setting in the Domain Metrics by Categories endpointexample:2022-05-16")
+    date: Optional[str] = Field(default=None, description=r"available dateindicates the date of the range available for setting in the Domain Metrics by Categories endpointexample:2022-05-16")
     __properties: ClassVar[List[str]] = [
         "date", 
         ]
@@ -26,6 +26,7 @@ class DataforseoLabsGoogleAvailableHistoryResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

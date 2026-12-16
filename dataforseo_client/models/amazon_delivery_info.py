@@ -16,11 +16,11 @@ class AmazonDeliveryInfo(BaseModel):
     """
     AmazonDeliveryInfo
     """ # noqa: E501
-    delivery_message: Optional[StrictStr] = Field(default=None, description=r"message accompanying the delivery information as posted by the seller")
-    delivery_date_from: Optional[StrictStr] = Field(default=None, description=r"the earliest date when the product can be shipped")
-    delivery_date_to: Optional[StrictStr] = Field(default=None, description=r"the latest date when the product can be delivered")
-    fastest_delivery_date_from: Optional[StrictStr] = Field(default=None, description=r"the earliest date when the product can be delivered with a fast delivery option")
-    fastest_delivery_date_to: Optional[StrictStr] = Field(default=None, description=r"the latest date when the product can be delivered with a fast delivery option")
+    delivery_message: Optional[str] = Field(default=None, description=r"message accompanying the delivery information as posted by the seller")
+    delivery_date_from: Optional[str] = Field(default=None, description=r"the earliest date when the product can be shipped")
+    delivery_date_to: Optional[str] = Field(default=None, description=r"the latest date when the product can be delivered")
+    fastest_delivery_date_from: Optional[str] = Field(default=None, description=r"the earliest date when the product can be delivered with a fast delivery option")
+    fastest_delivery_date_to: Optional[str] = Field(default=None, description=r"the latest date when the product can be delivered with a fast delivery option")
     delivery_price: Optional[PriceInfo] = Field(default=None, description=r"price for the delivery. price of the delivery based on the location you specified in the POST request;. if free delivery is available, the value is null")
     __properties: ClassVar[List[str]] = [
         "delivery_message", 
@@ -37,6 +37,7 @@ class AmazonDeliveryInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

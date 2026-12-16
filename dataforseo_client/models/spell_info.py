@@ -15,8 +15,8 @@ class SpellInfo(BaseModel):
     """
     SpellInfo
     """ # noqa: E501
-    keyword: Optional[StrictStr] = Field(default=None, description=r"keyword obtained as a result of search engine autocorrection.  the results will be provided for the corrected keyword")
-    type: Optional[StrictStr] = Field(default=None, description=r"type of autocorrection.  possible values:.  did_you_mean, showing_results_for, no_results_found_for, including_results_for.  note: Yahoo and Yandex support only the following autocorrection type:.  including_results_for")
+    keyword: Optional[str] = Field(default=None, description=r"keyword obtained as a result of search engine autocorrection.  the results will be provided for the corrected keyword")
+    type: Optional[str] = Field(default=None, description=r"type of autocorrection.  possible values:.  did_you_mean, showing_results_for, no_results_found_for, including_results_for.  note: Yahoo and Yandex support only the following autocorrection type:.  including_results_for")
     __properties: ClassVar[List[str]] = [
         "keyword", 
         "type", 
@@ -28,6 +28,7 @@ class SpellInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

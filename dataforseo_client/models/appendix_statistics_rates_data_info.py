@@ -52,7 +52,7 @@ class AppendixStatisticsRatesDataInfo(BaseModel):
     total_content_analysis: Optional[StrictFloat] = Field(default=None, description=r"")
     ai_optimization: Optional[AppendixAiOptimizationLimitsRatesDataInfo] = Field(default=None, description=r"")
     total_ai_optimization: Optional[StrictFloat] = Field(default=None, description=r"")
-    value: Optional[StrictStr] = Field(default=None, description=r"*time period for grouping*. `day`_in the yyyy-MM-dd format. `minute`_in the yyyy-MM-dd HH:mm formatn")
+    value: Optional[str] = Field(default=None, description=r"*time period for grouping*. `day`_in the yyyy-MM-dd format. `minute`_in the yyyy-MM-dd HH:mm formatn")
     __properties: ClassVar[List[str]] = [
         "serp", 
         "total", 
@@ -88,6 +88,7 @@ class AppendixStatisticsRatesDataInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

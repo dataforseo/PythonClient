@@ -12,6 +12,6 @@
 **id_list** | **AppendixTaskKeywordsDataPriceDataInfo** |  |[optional]|
 **languages** | **AppendixTaskKeywordsDataPriceDataInfo** |  |[optional]|
 **locations** | **AppendixTaskKeywordsDataPriceDataInfo** |  |[optional]|
-**tripadvisor** | **AppendixTrBusinessDataPriceDataInfo** |  |[optional]|
 **trustpilot** | **AppendixTrBusinessDataPriceDataInfo** |  |[optional]|
+**tripadvisor** | **AppendixTrBusinessDataPriceDataInfo** |  |[optional]|
 **tasks_ready** | **AppendixTaskKeywordsDataPriceDataInfo** |  |[optional]|

@@ -15,7 +15,7 @@ class Subtitles(BaseModel):
     """
     Subtitles
     """ # noqa: E501
-    language: Optional[StrictStr] = Field(default=None, description=r"*language of subtitles*")
+    language: Optional[str] = Field(default=None, description=r"*language of subtitles*")
     is_translatable: Optional[StrictBool] = Field(default=None, description=r"*defines if subtitles are translatable*")
     is_auto_generated: Optional[StrictBool] = Field(default=None, description=r"*defines if subtitles are auto generated*")
     __properties: ClassVar[List[str]] = [
@@ -30,6 +30,7 @@ class Subtitles(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

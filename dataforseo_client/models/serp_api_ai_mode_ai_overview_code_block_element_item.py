@@ -16,10 +16,10 @@ class SerpApiAiModeAiOverviewCodeBlockElementItem(BaseSerpApiAiModeAiOverviewEle
     """
     SerpApiAiModeAiOverviewCodeBlockElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
-    code_type: Optional[StrictStr] = Field(default=None, description=r"*programming language or data format of the code block*. indicates the syntax the code block is rendered in. examples:. `json`, `python`")
-    text: Optional[StrictStr] = Field(default=None, description=r"*text description in the element*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
+    code_type: Optional[str] = Field(default=None, description=r"*programming language or data format of the code block*. indicates the syntax the code block is rendered in. examples:. `json`, `python`")
+    text: Optional[str] = Field(default=None, description=r"*text description in the element*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "position", 
@@ -33,6 +33,7 @@ class SerpApiAiModeAiOverviewCodeBlockElementItem(BaseSerpApiAiModeAiOverviewEle
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

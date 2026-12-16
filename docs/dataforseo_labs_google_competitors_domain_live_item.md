@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**se_type** | **StrictStr** | <em>search engine type</em> |[optional]|
-**domain** | **StrictStr** | <em>domain name</em> |[optional]|
+**se_type** | **str** | <em>search engine type</em> |[optional]|
+**domain** | **str** | <em>domain name</em> |[optional]|
 **avg_position** | **StrictFloat** | <em>average position of the domain in SERP</em><br><strong>Note:</strong> average position is calculated for intersected keywords only;<br>the value for a given domain may differ when combined with different target websites |[optional]|
 **sum_position** | **StrictInt** | <em>sum of all domain positions in SERP</em><br><strong>Note:</strong> average position is calculated for intersected keywords only;<br>the value for a given domain may differ when combined with different target websites |[optional]|
 **intersections** | **StrictInt** | <em>number of intersecting keywords</em> |[optional]|

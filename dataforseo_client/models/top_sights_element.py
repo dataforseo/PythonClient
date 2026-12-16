@@ -16,10 +16,10 @@ class TopSightsElement(BaseModel):
     """
     TopSightsElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of a given link element*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*source URL*")
-    description: Optional[StrictStr] = Field(default=None, description=r"*link description*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of a given link element*")
+    url: Optional[str] = Field(default=None, description=r"*source URL*")
+    description: Optional[str] = Field(default=None, description=r"*link description*")
     rating: Optional[RatingInfo] = Field(default=None, description=r"*the item's rating*. the popularity rate based on reviews and displayed in SERP;. if there is none, equals `null`")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -35,6 +35,7 @@ class TopSightsElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

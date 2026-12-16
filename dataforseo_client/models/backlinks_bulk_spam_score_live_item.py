@@ -15,8 +15,8 @@ class BacklinksBulkSpamScoreLiveItem(BaseModel):
     """
     BacklinksBulkSpamScoreLiveItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    target: Optional[StrictStr] = Field(default=None, description=r"*domain, subdomain or webpage from a POST array*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    target: Optional[str] = Field(default=None, description=r"*domain, subdomain or webpage from a POST array*")
     spam_score: Optional[StrictInt] = Field(default=None, description=r"*average spam score the target*. [learn more](https://dataforseo.com/help-center/what-is-spam-score-and-how-is-it-calculated) about how the metric is calculated")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -30,6 +30,7 @@ class BacklinksBulkSpamScoreLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

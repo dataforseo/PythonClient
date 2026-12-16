@@ -18,15 +18,15 @@ class PageMetaInfo(BaseModel):
     """
     PageMetaInfo
     """ # noqa: E501
-    title: Optional[StrictStr] = Field(default=None, description=r"page title")
+    title: Optional[str] = Field(default=None, description=r"page title")
     charset: Optional[StrictInt] = Field(default=None, description=r"code pageexample: 65001")
     follow: Optional[StrictBool] = Field(default=None, description=r"indicates whether a page's 'meta robots' allows crawlers to follow the links on the pageif false, the page's 'meta robots' tag contains 'nofollow' parameter instructing crawlers not to follow the links on the page")
-    generator: Optional[StrictStr] = Field(default=None, description=r"meta tag generator")
-    htags: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"HTML header tags")
-    description: Optional[StrictStr] = Field(default=None, description=r"content of the meta description tag")
-    favicon: Optional[StrictStr] = Field(default=None, description=r"favicon of the page")
-    meta_keywords: Optional[StrictStr] = Field(default=None, description=r"content of the keywords meta tag")
-    canonical: Optional[StrictStr] = Field(default=None, description=r"canonical page")
+    generator: Optional[str] = Field(default=None, description=r"meta tag generator")
+    htags: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"HTML header tags")
+    description: Optional[str] = Field(default=None, description=r"content of the meta description tag")
+    favicon: Optional[str] = Field(default=None, description=r"favicon of the page")
+    meta_keywords: Optional[str] = Field(default=None, description=r"content of the keywords meta tag")
+    canonical: Optional[str] = Field(default=None, description=r"canonical page")
     internal_links_count: Optional[StrictInt] = Field(default=None, description=r"number of internal links on the page")
     external_links_count: Optional[StrictInt] = Field(default=None, description=r"number of external links on the page")
     inbound_links_count: Optional[StrictInt] = Field(default=None, description=r"number of internal links pointing at the page")
@@ -41,12 +41,12 @@ class PageMetaInfo(BaseModel):
     render_blocking_scripts_count: Optional[StrictInt] = Field(default=None, description=r"number of scripts on the page that block page rendering")
     render_blocking_stylesheets_count: Optional[StrictInt] = Field(default=None, description=r"number of CSS styles on the page that block page rendering")
     cumulative_layout_shift: Optional[StrictFloat] = Field(default=None, description=r"Core Web Vitals metric measuring the layout stability of the pagemeasures the sum total of all individual layout shift scores for every unexpected layout shift that occurs during the entire lifespan of the page. Learn more.")
-    meta_title: Optional[StrictStr] = Field(default=None, description=r"meta title of the pagemeta tag in the head section of an HTML document that defines the title of a page")
+    meta_title: Optional[str] = Field(default=None, description=r"meta title of the pagemeta tag in the head section of an HTML document that defines the title of a page")
     content: Optional[HtmlContentInfo] = Field(default=None, description=r"overall information about content of the page")
-    deprecated_tags: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"deprecated tags on the page")
-    duplicate_meta_tags: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"duplicate meta tags on the page")
+    deprecated_tags: Optional[List[Optional[str]]] = Field(default=None, description=r"deprecated tags on the page")
+    duplicate_meta_tags: Optional[List[Optional[str]]] = Field(default=None, description=r"duplicate meta tags on the page")
     spell: Optional[HunspellInfo] = Field(default=None, description=r"spellcheckhunspell spellcheck errors")
-    social_media_tags: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"object of social media tags found on the pagecontains social media tags and their contentsupported tags include but are not limited to Open Graph and Twitter card")
+    social_media_tags: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"object of social media tags found on the pagecontains social media tags and their contentsupported tags include but are not limited to Open Graph and Twitter card")
     broken_html: Optional[OnPageResourceIssueInfo] = Field(default=None, description=r"resource errors and warnings")
     __properties: ClassVar[List[str]] = [
         "title", 
@@ -87,6 +87,7 @@ class PageMetaInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

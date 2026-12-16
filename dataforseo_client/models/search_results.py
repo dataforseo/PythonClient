@@ -15,10 +15,10 @@ class SearchResults(BaseModel):
     """
     SearchResults
     """ # noqa: E501
-    title: Optional[StrictStr] = Field(default=None, description=r"*the domain name or title of the quoted source*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*URL of the quoted source*")
-    date: Optional[StrictStr] = Field(default=None, description=r"*publishing date*. date when the page appearing in the search result was published or indexed.  in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”")
-    snippet: Optional[StrictStr] = Field(default=None, description=r"*text snippet in the search result*")
+    title: Optional[str] = Field(default=None, description=r"*the domain name or title of the quoted source*")
+    url: Optional[str] = Field(default=None, description=r"*URL of the quoted source*")
+    date: Optional[str] = Field(default=None, description=r"*publishing date*. date when the page appearing in the search result was published or indexed.  in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”")
+    snippet: Optional[str] = Field(default=None, description=r"*text snippet in the search result*")
     __properties: ClassVar[List[str]] = [
         "title", 
         "url", 
@@ -32,6 +32,7 @@ class SearchResults(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

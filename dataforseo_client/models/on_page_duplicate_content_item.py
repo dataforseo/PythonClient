@@ -16,7 +16,7 @@ class OnPageDuplicateContentItem(BaseModel):
     """
     OnPageDuplicateContentItem
     """ # noqa: E501
-    url: Optional[StrictStr] = Field(default=None, description=r"*URL of the specified page*")
+    url: Optional[str] = Field(default=None, description=r"*URL of the specified page*")
     total_count: Optional[StrictInt] = Field(default=None, description=r"*total count of duplicate pages*")
     pages: Optional[List[Optional[DuplicatePageInfo]]] = Field(default=None, description=r"*pages with duplicate content*")
     __properties: ClassVar[List[str]] = [
@@ -31,6 +31,7 @@ class OnPageDuplicateContentItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

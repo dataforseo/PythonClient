@@ -5,5 +5,5 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**type** | **StrictStr** | type of element |[optional]|
-**section_name** | **StrictStr** | <em>name of the section related to product information specified in the <code>contents</code></em> |[optional]|
+**type** | **str** | type of element |[optional]|
+**section_name** | **str** | <em>name of the section related to product information specified in the <code>contents</code></em> |[optional]|

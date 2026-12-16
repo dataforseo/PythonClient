@@ -17,9 +17,11 @@ class AppendixAppendixPriceData(BaseModel):
     AppendixAppendixPriceData
     """ # noqa: E501
     errors: Optional[AppendixTaskKeywordsDataPriceDataInfo] = Field(default=None, description=r"")
+    goto_url_converter: Optional[AppendixTaskKeywordsDataPriceDataInfo] = Field(default=None, description=r"")
     user_data: Optional[AppendixTaskKeywordsDataPriceDataInfo] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "errors", 
+        "goto_url_converter", 
         "user_data", 
         ]
 
@@ -29,6 +31,7 @@ class AppendixAppendixPriceData(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:
@@ -48,6 +51,7 @@ class AppendixAppendixPriceData(BaseModel):
         _dict = {}
 
         _dict['errors'] = self.errors.to_dict() if self.errors else None
+        _dict['goto_url_converter'] = self.goto_url_converter.to_dict() if self.goto_url_converter else None
         _dict['user_data'] = self.user_data.to_dict() if self.user_data else None
         return _dict
 
@@ -62,6 +66,7 @@ class AppendixAppendixPriceData(BaseModel):
 
         _obj = cls.model_validate({
             "errors": AppendixTaskKeywordsDataPriceDataInfo.from_dict(obj["errors"]) if obj.get("errors") is not None else None,
+            "goto_url_converter": AppendixTaskKeywordsDataPriceDataInfo.from_dict(obj["goto_url_converter"]) if obj.get("goto_url_converter") is not None else None,
             "user_data": AppendixTaskKeywordsDataPriceDataInfo.from_dict(obj["user_data"]) if obj.get("user_data") is not None else None,
         })
 

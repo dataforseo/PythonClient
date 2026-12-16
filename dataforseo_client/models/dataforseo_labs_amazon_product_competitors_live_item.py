@@ -16,8 +16,8 @@ class DataforseoLabsAmazonProductCompetitorsLiveItem(BaseModel):
     """
     DataforseoLabsAmazonProductCompetitorsLiveItem
     """ # noqa: E501
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
-    asin: Optional[StrictStr] = Field(default=None, description=r"*ASIN in a POST array*")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
+    asin: Optional[str] = Field(default=None, description=r"*ASIN in a POST array*")
     avg_position: Optional[StrictFloat] = Field(default=None, description=r"*average position of the product in Amazon SERP*. **Note:** average position is calculated for intersected keywords only;. the value for a given product may differ when combined with different target products")
     sum_position: Optional[StrictInt] = Field(default=None, description=r"*sum of all product positions in Amazon SERP*. **Note:** average position is calculated for intersected keywords only;. the value for a given product may differ when combined with different target products")
     intersections: Optional[StrictInt] = Field(default=None, description=r"*number of intersecting keywords*")
@@ -39,6 +39,7 @@ class DataforseoLabsAmazonProductCompetitorsLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

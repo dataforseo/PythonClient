@@ -17,21 +17,21 @@ class AmazonInfo(BaseModel):
     """
     AmazonInfo
     """ # noqa: E501
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*position within a group of elements with identical `type` values*. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in Amazon SERP*. absolute position among all the elements in SERP")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in Amazon SERP*. can take the following values:. `left`, `right`")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*Amazon domain*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*product title*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*URL of the product page*")
-    asin: Optional[StrictStr] = Field(default=None, description=r"*ASIN in a POST array*")
-    image_url: Optional[StrictStr] = Field(default=None, description=r"*URL of the product image featured in the results*")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in Amazon SERP*. can take the following values:. `left`, `right`")
+    xpath: Optional[str] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    domain: Optional[str] = Field(default=None, description=r"*Amazon domain*")
+    title: Optional[str] = Field(default=None, description=r"*product title*")
+    url: Optional[str] = Field(default=None, description=r"*URL of the product page*")
+    asin: Optional[str] = Field(default=None, description=r"*ASIN in a POST array*")
+    image_url: Optional[str] = Field(default=None, description=r"*URL of the product image featured in the results*")
     price_from: Optional[StrictFloat] = Field(default=None, description=r"*the regular price of a product*. example:. `49.98`")
     price_to: Optional[StrictFloat] = Field(default=None, description=r"*the upper limit of the product price range*. example:. `384.99`")
-    currency: Optional[StrictStr] = Field(default=None, description=r"*currency in the [ISO](https://en.wikipedia.org/wiki/ISO_4217) format*. example:. `USD`")
-    special_offers: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*special offer details*. contains special offer details, including coupon and Subscribe & Save discounts")
+    currency: Optional[str] = Field(default=None, description=r"*currency in the [ISO](https://en.wikipedia.org/wiki/ISO_4217) format*. example:. `USD`")
+    special_offers: Optional[List[Optional[str]]] = Field(default=None, description=r"*special offer details*. contains special offer details, including coupon and Subscribe & Save discounts")
     is_best_seller: Optional[StrictBool] = Field(default=None, description=r"*'Best Seller' label*. if the value is `true`, the product is marked with the 'Best Seller' label")
     is_amazon_choice: Optional[StrictBool] = Field(default=None, description=r"*'Amazon's choice' label*. if the value is `true`, the product is marked with the 'Amazon's choice' label")
     rating: Optional[RatingInfo] = Field(default=None, description=r"*the item's rating*. the popularity rate based on reviews and displayed in SERP")
@@ -66,6 +66,7 @@ class AmazonInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

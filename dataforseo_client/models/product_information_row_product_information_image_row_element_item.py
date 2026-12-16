@@ -16,9 +16,9 @@ class ProductInformationRowProductInformationImageRowElementItem(BaseMerchantAma
     """
     ProductInformationRowProductInformationImageRowElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    alt: Optional[StrictStr] = Field(default=None, description=r"*alternative text of the related product image*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*URL of the image*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    alt: Optional[str] = Field(default=None, description=r"*alternative text of the related product image*")
+    url: Optional[str] = Field(default=None, description=r"*URL of the image*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "alt", 
@@ -31,6 +31,7 @@ class ProductInformationRowProductInformationImageRowElementItem(BaseMerchantAma
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

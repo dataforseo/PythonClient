@@ -17,10 +17,10 @@ class ChatGptNavigationListElementItem(BaseChatGptLlmScraperElementItem):
     """
     ChatGptNavigationListElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*group rank in a ChatGPT result*. position within a group of elements with identical `type` values. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in a ChatGPT result*. absolute position among all the elements")
-    title: Optional[StrictStr] = Field(default=None, description=r"*name of the brand*")
+    title: Optional[str] = Field(default=None, description=r"*name of the brand*")
     sources: Optional[List[Optional[SourceInfo]]] = Field(default=None, description=r"*array of sources*")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -36,6 +36,7 @@ class ChatGptNavigationListElementItem(BaseChatGptLlmScraperElementItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

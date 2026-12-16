@@ -17,15 +17,15 @@ class ChatGptAdElementItem(BaseChatGptLlmScraperElementItem):
     """
     ChatGptAdElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*group rank in a ChatGPT result*. position within a group of elements with identical `type` values. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in a ChatGPT result*. absolute position among all the elements")
     is_rendered: Optional[StrictBool] = Field(default=None, description=r"*indicates whether the ad is displayed to the user*. if `true`, the ad is present in the response and shown on the page. if `false`, the ad is present in the response but not displayed to the user")
-    title: Optional[StrictStr] = Field(default=None, description=r"*name of the brand*")
-    snippet: Optional[StrictStr] = Field(default=None, description=r"*source description*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*URL*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain*")
-    image_url: Optional[StrictStr] = Field(default=None, description=r"*URL of the image displayed in the ad*")
+    title: Optional[str] = Field(default=None, description=r"*name of the brand*")
+    snippet: Optional[str] = Field(default=None, description=r"*source description*")
+    url: Optional[str] = Field(default=None, description=r"*URL*")
+    domain: Optional[str] = Field(default=None, description=r"*domain*")
+    image_url: Optional[str] = Field(default=None, description=r"*URL of the image displayed in the ad*")
     advertiser: Optional[ChatGptAdAdvertiser] = Field(default=None, description=r"*information about the advertiser associated with the ad*")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -46,6 +46,7 @@ class ChatGptAdElementItem(BaseChatGptLlmScraperElementItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

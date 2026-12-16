@@ -16,7 +16,7 @@ class KeywordInfoNormalizedWithInfo(BaseModel):
     """
     KeywordInfoNormalizedWithInfo
     """ # noqa: E501
-    last_updated_time: Optional[StrictStr] = Field(default=None, description=r"date and time when the dataset was updated. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. 2019-11-15 12:57:46 +00:00")
+    last_updated_time: Optional[str] = Field(default=None, description=r"date and time when the dataset was updated. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. 2019-11-15 12:57:46 +00:00")
     search_volume: Optional[StrictInt] = Field(default=None, description=r"current search volume rate of a keyword")
     is_normalized: Optional[StrictBool] = Field(default=None, description=r"keyword info is normalized. if true, values are normalized with Bing data")
     monthly_searches: Optional[List[Optional[MonthlySearchesInfo]]] = Field(default=None, description=r"monthly search volume rates. array of objects with search volume rates in a certain month of a year")
@@ -33,6 +33,7 @@ class KeywordInfoNormalizedWithInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

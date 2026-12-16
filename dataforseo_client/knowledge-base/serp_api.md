@@ -256,6 +256,14 @@ All methods of `SerpApi`. Request and response model names are derived from the 
 | `google_organic_live_regular` | POST | `/v3/serp/google/organic/live/regular` |
 | `google_organic_live_advanced` | POST | `/v3/serp/google/organic/live/advanced` |
 | `google_organic_live_html` | POST | `/v3/serp/google/organic/live/html` |
+| `google_web_mode_task_post` | POST | `/v3/serp/google/web_mode/task_post` |
+| `google_web_mode_tasks_ready` | GET | `/v3/serp/google/web_mode/tasks_ready` |
+| `google_web_mode_task_get_advanced` | GET | `/v3/serp/google/web_mode/task_get/advanced/{id}` |
+| `google_web_mode_task_get_regular` | GET | `/v3/serp/google/web_mode/task_get/regular/{id}` |
+| `google_web_mode_task_get_html` | GET | `/v3/serp/google/web_mode/task_get/html/{id}` |
+| `google_web_mode_live_advanced` | POST | `/v3/serp/google/web_mode/live/advanced` |
+| `google_web_mode_live_regular` | POST | `/v3/serp/google/web_mode/live/regular` |
+| `google_web_mode_live_html` | POST | `/v3/serp/google/web_mode/live/html` |
 | `google_ai_mode_languages` | GET | `/v3/serp/google/ai_mode/languages` |
 | `google_ai_mode_task_post` | POST | `/v3/serp/google/ai_mode/task_post` |
 | `google_ai_mode_tasks_ready` | GET | `/v3/serp/google/ai_mode/tasks_ready` |

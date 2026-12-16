@@ -15,8 +15,8 @@ class BacklinksCompetitorsLiveItem(BaseModel):
     """
     BacklinksCompetitorsLiveItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    target: Optional[StrictStr] = Field(default=None, description=r"*competitor domain*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    target: Optional[str] = Field(default=None, description=r"*competitor domain*")
     rank: Optional[StrictInt] = Field(default=None, description=r"*domain rank*. domain rank across all domains in the database. `rank` is calculated based on the method for node ranking in a linked database - a principle used in the original Google PageRank algorithm. learn more about the metric and how it is calculated in [this help center article](https://dataforseo.com/help-center/what_is_rank_in_backlinks_api)")
     intersections: Optional[StrictInt] = Field(default=None, description=r"*indicates the number of backlink intersections with the `target` specified in the POST array*")
     __properties: ClassVar[List[str]] = [
@@ -32,6 +32,7 @@ class BacklinksCompetitorsLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

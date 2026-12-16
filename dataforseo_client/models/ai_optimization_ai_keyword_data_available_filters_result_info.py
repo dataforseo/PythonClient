@@ -15,7 +15,7 @@ class AiOptimizationAiKeywordDataAvailableFiltersResultInfo(BaseModel):
     """
     AiOptimizationAiKeywordDataAvailableFiltersResultInfo
     """ # noqa: E501
-    popular_questions: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
+    popular_questions: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "popular_questions", 
         ]
@@ -26,6 +26,7 @@ class AiOptimizationAiKeywordDataAvailableFiltersResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

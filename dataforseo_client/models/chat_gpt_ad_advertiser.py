@@ -15,9 +15,9 @@ class ChatGptAdAdvertiser(BaseModel):
     """
     ChatGptAdAdvertiser
     """ # noqa: E501
-    name: Optional[StrictStr] = Field(default=None, description=r"*name of the advertiser*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*source URL*")
-    favicon_url: Optional[StrictStr] = Field(default=None, description=r"*URL of the advertiser's favicon image*")
+    name: Optional[str] = Field(default=None, description=r"*name of the advertiser*")
+    url: Optional[str] = Field(default=None, description=r"*source URL*")
+    favicon_url: Optional[str] = Field(default=None, description=r"*URL of the advertiser's favicon image*")
     __properties: ClassVar[List[str]] = [
         "name", 
         "url", 
@@ -30,6 +30,7 @@ class ChatGptAdAdvertiser(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

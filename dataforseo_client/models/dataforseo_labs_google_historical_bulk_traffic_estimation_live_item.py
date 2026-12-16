@@ -16,8 +16,8 @@ class DataforseoLabsGoogleHistoricalBulkTrafficEstimationLiveItem(BaseModel):
     """
     DataforseoLabsGoogleHistoricalBulkTrafficEstimationLiveItem
     """ # noqa: E501
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
-    target: Optional[StrictStr] = Field(default=None, description=r"*target domain in a POST array*")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
+    target: Optional[str] = Field(default=None, description=r"*target domain in a POST array*")
     metrics: Optional[HistoricalMetricsBundleInfo] = Field(default=None, description=r"*traffic data relevant to the specified domain*")
     __properties: ClassVar[List[str]] = [
         "se_type", 
@@ -31,6 +31,7 @@ class DataforseoLabsGoogleHistoricalBulkTrafficEstimationLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

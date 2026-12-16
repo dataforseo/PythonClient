@@ -67,8 +67,8 @@ try:
         merchant_api = MerchantApi(api_client)
 
         response = merchant_api.merchant_id_list([MerchantIdListRequestInfo(
-            datetime_from="2026-11-19 16:24:56 +00:00",
-            datetime_to="2026-11-21 16:24:56 +00:00",
+            datetime_from="2026-12-13 08:49:02 +00:00",
+            datetime_to="2026-12-15 08:49:02 +00:00",
             limit=10,
             offset=0,
             sort="desc",

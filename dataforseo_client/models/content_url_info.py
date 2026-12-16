@@ -15,8 +15,8 @@ class ContentUrlInfo(BaseModel):
     """
     ContentUrlInfo
     """ # noqa: E501
-    url: Optional[StrictStr] = Field(default=None, description=r"contains other URLs and anchors found in the content element")
-    anchor_text: Optional[StrictStr] = Field(default=None, description=r"text of the URL’s anchor")
+    url: Optional[str] = Field(default=None, description=r"contains other URLs and anchors found in the content element")
+    anchor_text: Optional[str] = Field(default=None, description=r"text of the URL’s anchor")
     __properties: ClassVar[List[str]] = [
         "url", 
         "anchor_text", 
@@ -28,6 +28,7 @@ class ContentUrlInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -15,10 +15,10 @@ class AuthorsElement(BaseModel):
     """
     AuthorsElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    name: Optional[StrictStr] = Field(default=None, description=r"name of the dataset author")
-    url: Optional[StrictStr] = Field(default=None, description=r"author’s link URL")
-    domain: Optional[StrictStr] = Field(default=None, description=r"author’s link domain")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    name: Optional[str] = Field(default=None, description=r"name of the dataset author")
+    url: Optional[str] = Field(default=None, description=r"author’s link URL")
+    domain: Optional[str] = Field(default=None, description=r"author’s link domain")
     __properties: ClassVar[List[str]] = [
         "type", 
         "name", 
@@ -32,6 +32,7 @@ class AuthorsElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -17,20 +17,20 @@ class SerpYoutubeVideoSubtitlesTaskGetAdvancedResultInfo(BaseModel):
     """
     SerpYoutubeVideoSubtitlesTaskGetAdvancedResultInfo
     """ # noqa: E501
-    video_id: Optional[StrictStr] = Field(default=None, description=r"*ID of the video received in a POST array*")
-    se_domain: Optional[StrictStr] = Field(default=None, description=r"*search engine domain in a POST array*")
+    video_id: Optional[str] = Field(default=None, description=r"*ID of the video received in a POST array*")
+    se_domain: Optional[str] = Field(default=None, description=r"*search engine domain in a POST array*")
     location_code: Optional[StrictInt] = Field(default=None, description=r"*location code in a POST array*")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"*language code in a POST array*")
-    check_url: Optional[StrictStr] = Field(default=None, description=r"*direct URL to search engine results*you can use it to make sure that we provided accurate results")
-    datetime: Optional[StrictStr] = Field(default=None, description=r"*date and time when the result was received*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. `2019-11-15 12:57:46 +00:00`")
+    language_code: Optional[str] = Field(default=None, description=r"*language code in a POST array*")
+    check_url: Optional[str] = Field(default=None, description=r"*direct URL to search engine results*you can use it to make sure that we provided accurate results")
+    datetime: Optional[str] = Field(default=None, description=r"*date and time when the result was received*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. `2019-11-15 12:57:46 +00:00`")
     spell: Optional[SpellInfo] = Field(default=None, description=r"*autocorrection of the search engine*. if the search engine provided results for a keyword that was corrected, we will specify the keyword corrected by the search engine and the type of autocorrection")
-    item_types: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*types of search results in SERP*. contains types of search results (`items`) found in SERP.. possible item:. `youtube_subtitles`")
+    item_types: Optional[List[Optional[str]]] = Field(default=None, description=r"*types of search results in SERP*. contains types of search results (`items`) found in SERP.. possible item:. `youtube_subtitles`")
     unsupported_language: Optional[StrictBool] = Field(default=None, description=r"*indicates whether the language is unsupported by the system*")
-    translate_language: Optional[StrictStr] = Field(default=None, description=r"*language code of translated text*")
-    origin_language: Optional[StrictStr] = Field(default=None, description=r"*language code of original text*")
-    category: Optional[StrictStr] = Field(default=None, description=r"*the category the video belongs to*. **Note:** this field is deprecated and always returns `null`")
+    translate_language: Optional[str] = Field(default=None, description=r"*language code of translated text*")
+    origin_language: Optional[str] = Field(default=None, description=r"*language code of original text*")
+    category: Optional[str] = Field(default=None, description=r"*the category the video belongs to*. **Note:** this field is deprecated and always returns `null`")
     subtitles_count: Optional[StrictInt] = Field(default=None, description=r"*number of subtitles in the video*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the video*")
+    title: Optional[str] = Field(default=None, description=r"*title of the video*")
     items_count: Optional[StrictInt] = Field(default=None, description=r"*the number of results returned in the **`items`** array*")
     items: Optional[List[Optional[YoutubeSubtitles]]] = Field(default=None, description=r"*elements of search results found in SERP*")
     __properties: ClassVar[List[str]] = [
@@ -58,6 +58,7 @@ class SerpYoutubeVideoSubtitlesTaskGetAdvancedResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

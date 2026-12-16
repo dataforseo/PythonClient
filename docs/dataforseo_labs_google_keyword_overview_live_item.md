@@ -5,10 +5,10 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**se_type** | **StrictStr** | <em>search engine type</em> |[optional]|
-**keyword** | **StrictStr** | <em>keyword</em><br><strong>keyword is returned with decoded %## (plus character '+' will be decoded to a space character)</strong> |[optional]|
+**se_type** | **str** | <em>search engine type</em> |[optional]|
+**keyword** | **str** | <em>keyword</em><br><strong>keyword is returned with decoded %## (plus character '+' will be decoded to a space character)</strong> |[optional]|
 **location_code** | **StrictInt** | <em>location code in a POST array</em> |[optional]|
-**language_code** | **StrictStr** | <em>language code in a POST array</em> |[optional]|
+**language_code** | **str** | <em>language code in a POST array</em> |[optional]|
 **search_partners** | **StrictBool** | <em>indicates data for Google and partner sites</em><br>if <code class='prettyprint'>true</code>, the results are returned for owned, operated, and syndicated networks across Google and partner sites that host Google search;<br>if <code>false</code>, the results are returned for Google search sites only |[optional]|
 **keyword_info** | **KeywordInfo** | <em>keyword data for the returned keyword</em> |[optional]|
 **keyword_info_normalized_with_bing** | **KeywordInfoNormalizedWithInfo** | <em>contains keyword search volume normalized with Bing search volume</em> |[optional]|

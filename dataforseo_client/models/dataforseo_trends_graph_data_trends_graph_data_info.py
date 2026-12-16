@@ -15,8 +15,8 @@ class DataforseoTrendsGraphDataTrendsGraphDataInfo(BaseModel):
     """
     DataforseoTrendsGraphDataTrendsGraphDataInfo
     """ # noqa: E501
-    date_from: Optional[StrictStr] = Field(default=None, description=r"*start date of the corresponding time range*. in the UTC format: 'yyyy-mm-dd'")
-    date_to: Optional[StrictStr] = Field(default=None, description=r"*end date of the corresponding time range*. in the UTC format: 'yyyy-mm-dd'")
+    date_from: Optional[str] = Field(default=None, description=r"*start date of the corresponding time range*. in the UTC format: 'yyyy-mm-dd'")
+    date_to: Optional[str] = Field(default=None, description=r"*end date of the corresponding time range*. in the UTC format: 'yyyy-mm-dd'")
     timestamp: Optional[StrictInt] = Field(default=None, description=r"*a point in time in the [Unix time format](https://en.wikipedia.org/wiki/Unix_time)*")
     values: Optional[List[Optional[StrictInt]]] = Field(default=None, description=r"*relative keyword popularity rate at a specific timestamp*. represents the keyword popularity rate over the given time range. **if you specify more than one keyword, the values will be averaged to the highest value across all specified keywords**. a value of 100 is the peak popularity for the term. A value of 50 means that the term is half as popular. A score of 0 means there was not enough data for this term")
     __properties: ClassVar[List[str]] = [
@@ -32,6 +32,7 @@ class DataforseoTrendsGraphDataTrendsGraphDataInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

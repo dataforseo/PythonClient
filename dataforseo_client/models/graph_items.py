@@ -15,7 +15,7 @@ class GraphItems(BaseModel):
     """
     GraphItems
     """ # noqa: E501
-    timestamp: Optional[StrictStr] = Field(default=None, description=r"*date and time of the value readout*. in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'. example:. `2025-02-10 09:40:00 +00:00`")
+    timestamp: Optional[str] = Field(default=None, description=r"*date and time of the value readout*. in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'. example:. `2025-02-10 09:40:00 +00:00`")
     value: Optional[StrictFloat] = Field(default=None, description=r"*point value on graph*")
     volume: Optional[StrictFloat] = Field(default=None, description=r"*volume value on graph*")
     __properties: ClassVar[List[str]] = [
@@ -30,6 +30,7 @@ class GraphItems(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

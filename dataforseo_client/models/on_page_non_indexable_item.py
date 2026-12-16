@@ -15,8 +15,8 @@ class OnPageNonIndexableItem(BaseModel):
     """
     OnPageNonIndexableItem
     """ # noqa: E501
-    reason: Optional[StrictStr] = Field(default=None, description=r"*the reason why the page is non-indexable*. can take the following values: `robots_txt`, `meta_tag`, `http_header`, `attribute`, `too_many_redirects`")
-    url: Optional[StrictStr] = Field(default=None, description=r"*url of the non-indexable page*")
+    reason: Optional[str] = Field(default=None, description=r"*the reason why the page is non-indexable*. can take the following values: `robots_txt`, `meta_tag`, `http_header`, `attribute`, `too_many_redirects`")
+    url: Optional[str] = Field(default=None, description=r"*url of the non-indexable page*")
     __properties: ClassVar[List[str]] = [
         "reason", 
         "url", 
@@ -28,6 +28,7 @@ class OnPageNonIndexableItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

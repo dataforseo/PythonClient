@@ -26,8 +26,8 @@ class AppendixBusinessDataPriceData(BaseModel):
     id_list: Optional[AppendixTaskKeywordsDataPriceDataInfo] = Field(default=None, description=r"")
     languages: Optional[AppendixTaskKeywordsDataPriceDataInfo] = Field(default=None, description=r"")
     locations: Optional[AppendixTaskKeywordsDataPriceDataInfo] = Field(default=None, description=r"")
-    tripadvisor: Optional[AppendixTrBusinessDataPriceDataInfo] = Field(default=None, description=r"")
     trustpilot: Optional[AppendixTrBusinessDataPriceDataInfo] = Field(default=None, description=r"")
+    tripadvisor: Optional[AppendixTrBusinessDataPriceDataInfo] = Field(default=None, description=r"")
     tasks_ready: Optional[AppendixTaskKeywordsDataPriceDataInfo] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "available_filters", 
@@ -37,8 +37,8 @@ class AppendixBusinessDataPriceData(BaseModel):
         "id_list", 
         "languages", 
         "locations", 
-        "tripadvisor", 
         "trustpilot", 
+        "tripadvisor", 
         "tasks_ready", 
         ]
 
@@ -48,6 +48,7 @@ class AppendixBusinessDataPriceData(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:
@@ -73,8 +74,8 @@ class AppendixBusinessDataPriceData(BaseModel):
         _dict['id_list'] = self.id_list.to_dict() if self.id_list else None
         _dict['languages'] = self.languages.to_dict() if self.languages else None
         _dict['locations'] = self.locations.to_dict() if self.locations else None
-        _dict['tripadvisor'] = self.tripadvisor.to_dict() if self.tripadvisor else None
         _dict['trustpilot'] = self.trustpilot.to_dict() if self.trustpilot else None
+        _dict['tripadvisor'] = self.tripadvisor.to_dict() if self.tripadvisor else None
         _dict['tasks_ready'] = self.tasks_ready.to_dict() if self.tasks_ready else None
         return _dict
 
@@ -95,8 +96,8 @@ class AppendixBusinessDataPriceData(BaseModel):
             "id_list": AppendixTaskKeywordsDataPriceDataInfo.from_dict(obj["id_list"]) if obj.get("id_list") is not None else None,
             "languages": AppendixTaskKeywordsDataPriceDataInfo.from_dict(obj["languages"]) if obj.get("languages") is not None else None,
             "locations": AppendixTaskKeywordsDataPriceDataInfo.from_dict(obj["locations"]) if obj.get("locations") is not None else None,
-            "tripadvisor": AppendixTrBusinessDataPriceDataInfo.from_dict(obj["tripadvisor"]) if obj.get("tripadvisor") is not None else None,
             "trustpilot": AppendixTrBusinessDataPriceDataInfo.from_dict(obj["trustpilot"]) if obj.get("trustpilot") is not None else None,
+            "tripadvisor": AppendixTrBusinessDataPriceDataInfo.from_dict(obj["tripadvisor"]) if obj.get("tripadvisor") is not None else None,
             "tasks_ready": AppendixTaskKeywordsDataPriceDataInfo.from_dict(obj["tasks_ready"]) if obj.get("tasks_ready") is not None else None,
         })
 

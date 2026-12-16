@@ -5,4 +5,4 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**text** | **StrictStr** | <em>text of the voucher</em> |[optional]|
+**text** | **str** | <em>text of the voucher</em> |[optional]|

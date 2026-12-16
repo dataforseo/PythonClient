@@ -15,9 +15,9 @@ class ResultAvailableLanguages(BaseModel):
     """
     ResultAvailableLanguages
     """ # noqa: E501
-    available_platforms: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*supported LLM platforms*. contains the sources of data supported for a specific location and language combination. only `google` and `chat_gpt` are currently available")
-    language_name: Optional[StrictStr] = Field(default=None, description=r"*language name*")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"*language code according to [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)*")
+    available_platforms: Optional[List[Optional[str]]] = Field(default=None, description=r"*supported LLM platforms*. contains the sources of data supported for a specific location and language combination. only `google` and `chat_gpt` are currently available")
+    language_name: Optional[str] = Field(default=None, description=r"*language name*")
+    language_code: Optional[str] = Field(default=None, description=r"*language code according to [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)*")
     responses_count: Optional[StrictInt] = Field(default=None, description=r"*number of LLM responses*. the number of LLM responses available in the database for the certain location and language parameters")
     __properties: ClassVar[List[str]] = [
         "available_platforms", 
@@ -32,6 +32,7 @@ class ResultAvailableLanguages(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -15,27 +15,27 @@ class DataforseoLabsAvailableFiltersResultInfo(BaseModel):
     """
     DataforseoLabsAvailableFiltersResultInfo
     """ # noqa: E501
-    related_keywords: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    keyword_suggestions: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    ranked_keywords: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    keyword_ideas: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    serp_competitors: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    relevant_pages: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    subdomains: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    competitors_domain: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    categories_for_domain: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    keywords_for_categories: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    domain_intersection: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    page_intersection: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    top_searches: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    domain_metrics_by_categories: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    keywords_for_site: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    product_competitors: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    product_keyword_intersections: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    app_intersection: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    app_competitors: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    keywords_for_app: Optional[Dict[str, Optional[Dict[str, Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    database_rows_count: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
+    related_keywords: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    keyword_suggestions: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    ranked_keywords: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    keyword_ideas: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    serp_competitors: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    relevant_pages: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    subdomains: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    competitors_domain: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    categories_for_domain: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    keywords_for_categories: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    domain_intersection: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    page_intersection: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    top_searches: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    domain_metrics_by_categories: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    keywords_for_site: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    product_competitors: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    product_keyword_intersections: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    app_intersection: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    app_competitors: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    keywords_for_app: Optional[Dict[str, Optional[Dict[str, Optional[str]]]]] = Field(default=None, description=r"")
+    database_rows_count: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "related_keywords", 
         "keyword_suggestions", 
@@ -66,6 +66,7 @@ class DataforseoLabsAvailableFiltersResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -15,8 +15,8 @@ class DataforseoLabsGoogleSerpCompetitorsLiveItem(BaseModel):
     """
     DataforseoLabsGoogleSerpCompetitorsLiveItem
     """ # noqa: E501
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain name of the detected SERP competitor*")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
+    domain: Optional[str] = Field(default=None, description=r"*domain name of the detected SERP competitor*")
     avg_position: Optional[StrictFloat] = Field(default=None, description=r"*the average position of the domain for the specified keywords*. the arithmetic mean of values in the `keywords_positions` array")
     median_position: Optional[StrictFloat] = Field(default=None, description=r"*the median position of the domain for the specified keywords*. the median of the values in the `keywords_positions` array")
     rating: Optional[StrictFloat] = Field(default=None, description=r"*the margin between the greatest possible and actual keyword positions*. represents the relative visibility rate of the domain in SERP for the specified keywords. calculated as *sum(100-`keywords_positions`)*")
@@ -44,6 +44,7 @@ class DataforseoLabsGoogleSerpCompetitorsLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

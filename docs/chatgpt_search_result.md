@@ -5,9 +5,9 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**type** | **StrictStr** | type of element |[optional]|
-**url** | **StrictStr** | <em>result URL</em> |[optional]|
-**domain** | **StrictStr** | <em>result domain</em> |[optional]|
-**title** | **StrictStr** | <em>result title</em> |[optional]|
-**description** | **StrictStr** | <em>result description</em> |[optional]|
-**breadcrumb** | **StrictStr** | <em>breadcrumb</em> |[optional]|
+**type** | **str** | type of element |[optional]|
+**url** | **str** | <em>result URL</em> |[optional]|
+**domain** | **str** | <em>result domain</em> |[optional]|
+**title** | **str** | <em>result title</em> |[optional]|
+**description** | **str** | <em>result description</em> |[optional]|
+**breadcrumb** | **str** | <em>breadcrumb</em> |[optional]|

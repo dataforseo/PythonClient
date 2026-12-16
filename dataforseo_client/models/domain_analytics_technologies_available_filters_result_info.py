@@ -15,10 +15,10 @@ class DomainAnalyticsTechnologiesAvailableFiltersResultInfo(BaseModel):
     """
     DomainAnalyticsTechnologiesAvailableFiltersResultInfo
     """ # noqa: E501
-    domains_by_technology: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    aggregation_technologies: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    technologies_summary: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
-    domains_by_html_terms: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description=r"")
+    domains_by_technology: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    aggregation_technologies: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    technologies_summary: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
+    domains_by_html_terms: Optional[Dict[str, Optional[str]]] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "domains_by_technology", 
         "aggregation_technologies", 
@@ -32,6 +32,7 @@ class DomainAnalyticsTechnologiesAvailableFiltersResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

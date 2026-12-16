@@ -15,23 +15,23 @@ class TechnologiesInfo(BaseModel):
     """
     TechnologiesInfo
     """ # noqa: E501
-    add_ons: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    analytics: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    web_development: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    security: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    business_tools: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    sales: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    other: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    user_generated_content: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    booking: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    privacy: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    servers: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    location: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    content: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    media: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    marketing: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    communication: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"")
-    utilities: Optional[Dict[str, Optional[List[Optional[StrictStr]]]]] = Field(default=None, description=r"")
+    add_ons: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"")
+    analytics: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"")
+    web_development: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"")
+    security: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"")
+    business_tools: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"")
+    sales: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"")
+    other: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"")
+    user_generated_content: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"")
+    booking: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"")
+    privacy: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"")
+    servers: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"")
+    location: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"")
+    content: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"")
+    media: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"")
+    marketing: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"")
+    communication: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"")
+    utilities: Optional[Dict[str, Optional[List[Optional[str]]]]] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "add_ons", 
         "analytics", 
@@ -58,6 +58,7 @@ class TechnologiesInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

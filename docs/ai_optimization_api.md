@@ -2350,6 +2350,10 @@ try:
                         "answer",
                     ],
                 ),
+                AiOptimizationLLmMentionsUrlElement(
+                    url="https://example.com/2022/",
+                    search_filter="exclude",
+                ),
             ],
             platform="google",
             filters=[
@@ -2433,6 +2437,10 @@ try:
                     search_scope=[
                         "answer",
                     ],
+                ),
+                AiOptimizationLLmMentionsUrlElement(
+                    url="https://example.com/2022/",
+                    search_filter="exclude",
                 ),
             ],
             initial_dataset_filters=[
@@ -2618,6 +2626,10 @@ try:
                         "question",
                     ],
                 ),
+                AiOptimizationLLmMentionsUrlElement(
+                    url="https://example.com/2022/",
+                    search_filter="exclude",
+                ),
             ],
             links_scope="sources",
             initial_dataset_filters=[
@@ -2701,6 +2713,10 @@ try:
                     search_scope=[
                         "question",
                     ],
+                ),
+                AiOptimizationLLmMentionsUrlElement(
+                    url="https://example.com/2022/",
+                    search_filter="exclude",
                 ),
             ],
             links_scope="sources",
@@ -2786,6 +2802,10 @@ try:
                         "question",
                     ],
                 ),
+                AiOptimizationLLmMentionsUrlElement(
+                    url="https://example.com/2022/",
+                    search_filter="exclude",
+                ),
             ],
             initial_dataset_filters=[
                 [
@@ -2869,6 +2889,10 @@ try:
                         "question",
                     ],
                 ),
+                AiOptimizationLLmMentionsUrlElement(
+                    url="https://example.com/2022/",
+                    search_filter="exclude",
+                ),
             ],
             initial_dataset_filters=[
                 [
@@ -2948,6 +2972,10 @@ try:
                     search_scope=[
                         "answer",
                     ],
+                ),
+                AiOptimizationLLmMentionsUrlElement(
+                    url="https://example.com/2022/",
+                    search_filter="exclude",
                 ),
             ],
             initial_dataset_filters=[
@@ -3030,6 +3058,10 @@ try:
                     search_scope=[
                         "question",
                     ],
+                ),
+                AiOptimizationLLmMentionsUrlElement(
+                    url="https://example.com/2022/",
+                    search_filter="exclude",
                 ),
             ],
             links_scope="sources",
@@ -3115,6 +3147,10 @@ try:
                         "question",
                     ],
                 ),
+                AiOptimizationLLmMentionsUrlElement(
+                    url="https://example.com/2022/",
+                    search_filter="exclude",
+                ),
             ],
             links_scope="sources",
             initial_dataset_filters=[
@@ -3199,6 +3235,10 @@ try:
                         "question",
                     ],
                 ),
+                AiOptimizationLLmMentionsUrlElement(
+                    url="https://example.com/2022/",
+                    search_filter="exclude",
+                ),
             ],
             initial_dataset_filters=[
                 [
@@ -3282,6 +3322,10 @@ try:
                         "question",
                     ],
                 ),
+                AiOptimizationLLmMentionsUrlElement(
+                    url="https://example.com/2022/",
+                    search_filter="exclude",
+                ),
             ],
             initial_dataset_filters=[
                 [
@@ -3362,6 +3406,10 @@ try:
                         "answer",
                     ],
                 ),
+                AiOptimizationLLmMentionsUrlElement(
+                    url="https://example.com/2022/",
+                    search_filter="exclude",
+                ),
             ],
         )]
         )
@@ -3432,10 +3480,14 @@ try:
                         "answer",
                     ],
                 ),
+                AiOptimizationLLmMentionsUrlElement(
+                    url="https://example.com/2022/",
+                    search_filter="exclude",
+                ),
             ],
             platform="google",
-            date_from="2026-08-22",
-            date_to="2026-10-22",
+            date_from="2026-09-16",
+            date_to="2026-11-16",
             group_range="month",
         )]
         )
@@ -3506,10 +3558,14 @@ try:
                         "answer",
                     ],
                 ),
+                AiOptimizationLLmMentionsUrlElement(
+                    url="https://example.com/2022/",
+                    search_filter="exclude",
+                ),
             ],
             platform="google",
-            date_from="2026-08-22",
-            date_to="2026-10-22",
+            date_from="2026-09-16",
+            date_to="2026-11-16",
             group_range="month",
         )]
         )

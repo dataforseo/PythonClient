@@ -16,11 +16,11 @@ class KeywordsDataBingSearchVolumeHistoryTaskGetResultInfo(BaseModel):
     """
     KeywordsDataBingSearchVolumeHistoryTaskGetResultInfo
     """ # noqa: E501
-    keyword: Optional[StrictStr] = Field(default=None, description=r"*keyword in a POST array*")
+    keyword: Optional[str] = Field(default=None, description=r"*keyword in a POST array*")
     location_code: Optional[StrictInt] = Field(default=None, description=r"*location code in a POST array*. if there is no data, then the value is_`null`n")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"*language code in a POST array*. if there is no data, then the value is_`null`n")
-    device: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"")
-    period: Optional[StrictStr] = Field(default=None, description=r"")
+    language_code: Optional[str] = Field(default=None, description=r"*language code in a POST array*. if there is no data, then the value is_`null`n")
+    device: Optional[List[Optional[str]]] = Field(default=None, description=r"")
+    period: Optional[str] = Field(default=None, description=r"")
     searches: Optional[SearchVolumeHistorySearchInfo] = Field(default=None, description=r"")
     __properties: ClassVar[List[str]] = [
         "keyword", 
@@ -37,6 +37,7 @@ class KeywordsDataBingSearchVolumeHistoryTaskGetResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

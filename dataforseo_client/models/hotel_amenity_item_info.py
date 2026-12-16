@@ -15,10 +15,10 @@ class HotelAmenityItemInfo(BaseModel):
     """
     HotelAmenityItemInfo
     """ # noqa: E501
-    amenity: Optional[StrictStr] = Field(default=None, description=r"*standardised amenity name*")
-    amenity_label: Optional[StrictStr] = Field(default=None, description=r"*displayed amenity name*")
-    hint: Optional[StrictStr] = Field(default=None, description=r"*standardised details about the amenity*")
-    hint_label: Optional[StrictStr] = Field(default=None, description=r"*displayed details about the amenity*")
+    amenity: Optional[str] = Field(default=None, description=r"*standardised amenity name*")
+    amenity_label: Optional[str] = Field(default=None, description=r"*displayed amenity name*")
+    hint: Optional[str] = Field(default=None, description=r"*standardised details about the amenity*")
+    hint_label: Optional[str] = Field(default=None, description=r"*displayed details about the amenity*")
     is_available: Optional[StrictBool] = Field(default=None, description=r"*indicates whether the `amenity` is available in the hotel*")
     __properties: ClassVar[List[str]] = [
         "amenity", 
@@ -34,6 +34,7 @@ class HotelAmenityItemInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

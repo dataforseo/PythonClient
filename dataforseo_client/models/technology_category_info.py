@@ -15,10 +15,10 @@ class TechnologyCategoryInfo(BaseModel):
     """
     TechnologyCategoryInfo
     """ # noqa: E501
-    id: Optional[StrictStr] = Field(default=None, description=r"*id of the technology category*. example:. `crm`, `cart_abandonment`")
-    path: Optional[StrictStr] = Field(default=None, description=r"*path to the technology category*. example:. `user_generated_content.content_curation`")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the technology category*")
-    technologies: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*list of technologies in this category*. example:. `'Salesforce'`, `'CareCart'`")
+    id: Optional[str] = Field(default=None, description=r"*id of the technology category*. example:. `crm`, `cart_abandonment`")
+    path: Optional[str] = Field(default=None, description=r"*path to the technology category*. example:. `user_generated_content.content_curation`")
+    title: Optional[str] = Field(default=None, description=r"*title of the technology category*")
+    technologies: Optional[List[Optional[str]]] = Field(default=None, description=r"*list of technologies in this category*. example:. `'Salesforce'`, `'CareCart'`")
     __properties: ClassVar[List[str]] = [
         "id", 
         "path", 
@@ -32,6 +32,7 @@ class TechnologyCategoryInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

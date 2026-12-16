@@ -15,8 +15,8 @@ class Contacts(BaseModel):
     """
     Contacts
     """ # noqa: E501
-    telephones: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*array of telephone numbers*")
-    emails: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*array of emails*")
+    telephones: Optional[List[Optional[str]]] = Field(default=None, description=r"*array of telephone numbers*")
+    emails: Optional[List[Optional[str]]] = Field(default=None, description=r"*array of emails*")
     __properties: ClassVar[List[str]] = [
         "telephones", 
         "emails", 
@@ -28,6 +28,7 @@ class Contacts(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

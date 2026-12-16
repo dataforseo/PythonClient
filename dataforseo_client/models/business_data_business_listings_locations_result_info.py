@@ -15,8 +15,8 @@ class BusinessDataBusinessListingsLocationsResultInfo(BaseModel):
     """
     BusinessDataBusinessListingsLocationsResultInfo
     """ # noqa: E501
-    location_name: Optional[StrictStr] = Field(default=None, description=r"*full name of the location*")
-    country_iso_code: Optional[StrictStr] = Field(default=None, description=r"*ISO country code of the location*")
+    location_name: Optional[str] = Field(default=None, description=r"*full name of the location*")
+    country_iso_code: Optional[str] = Field(default=None, description=r"*ISO country code of the location*")
     business_count: Optional[StrictInt] = Field(default=None, description=r"*number of businesses in this location in our database*")
     __properties: ClassVar[List[str]] = [
         "location_name", 
@@ -30,6 +30,7 @@ class BusinessDataBusinessListingsLocationsResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -16,7 +16,7 @@ class KeywordsDataBingAudienceEstimationIndustriesResultInfo(BaseModel):
     KeywordsDataBingAudienceEstimationIndustriesResultInfo
     """ # noqa: E501
     industry_id: Optional[StrictInt] = Field(default=None, description=r"*ID of the industry*")
-    industry_name: Optional[StrictStr] = Field(default=None, description=r"*name of the industry*")
+    industry_name: Optional[str] = Field(default=None, description=r"*name of the industry*")
     __properties: ClassVar[List[str]] = [
         "industry_id", 
         "industry_name", 
@@ -28,6 +28,7 @@ class KeywordsDataBingAudienceEstimationIndustriesResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

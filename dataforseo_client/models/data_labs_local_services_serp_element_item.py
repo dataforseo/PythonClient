@@ -8,6 +8,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set, Any, Dict, List
 from typing_extensions import Self
 
+from dataforseo_client.models.local_services_element import LocalServicesElement
 from dataforseo_client.models.base_dataforseo_labs_api_element_item import BaseDataforseoLabsApiElementItem
 
 
@@ -16,16 +17,16 @@ class DataLabsLocalServicesSerpElementItem(BaseDataforseoLabsApiElementItem):
     """
     DataLabsLocalServicesSerpElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*position within a group of elements with identical `type` values*.             positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in SERP*.             absolute position among all the elements in SERP")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in SERP*.             can take the following values:.             `left`, `right`")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of the result in SERP*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*relevant URL in SERP*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain in SERP*")
-    items: Optional[Any] = Field(default=None, description=r"*historical SERPs and related data found in the database*")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in SERP*.             can take the following values:.             `left`, `right`")
+    xpath: Optional[str] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    title: Optional[str] = Field(default=None, description=r"*title of the result in SERP*")
+    url: Optional[str] = Field(default=None, description=r"*relevant URL in SERP*")
+    domain: Optional[str] = Field(default=None, description=r"*domain in SERP*")
+    items: Optional[List[Optional[LocalServicesElement]]] = Field(default=None, description=r"*historical SERPs and related data found in the database*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "se_type", 
@@ -45,6 +46,7 @@ class DataLabsLocalServicesSerpElementItem(BaseDataforseoLabsApiElementItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:
@@ -72,7 +74,12 @@ class DataLabsLocalServicesSerpElementItem(BaseDataforseoLabsApiElementItem):
         _dict['title'] = self.title
         _dict['url'] = self.url
         _dict['domain'] = self.domain
-        _dict['items'] = self.items
+        items_items = []
+        if self.items:
+            for _item in self.items:
+                if _item:
+                    items_items.append(_item.to_dict())
+            _dict['items'] = items_items
         return _dict
 
 
@@ -94,7 +101,7 @@ class DataLabsLocalServicesSerpElementItem(BaseDataforseoLabsApiElementItem):
             "title": obj.get("title"),
             "url": obj.get("url"),
             "domain": obj.get("domain"),
-            "items": obj.get("items"),
+            "items": [LocalServicesElement.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None,
         })
 
         additional_properties = {k: v for k, v in obj.items() if k not in cls.__properties}

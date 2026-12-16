@@ -16,7 +16,7 @@ class KeywordsDataClickstreamDataSearchVolumeLiveItem(BaseModel):
     """
     KeywordsDataClickstreamDataSearchVolumeLiveItem
     """ # noqa: E501
-    keyword: Optional[StrictStr] = Field(default=None, description=r"*keyword provided in the POST array*")
+    keyword: Optional[str] = Field(default=None, description=r"*keyword provided in the POST array*")
     search_volume: Optional[StrictInt] = Field(default=None, description=r"*current search volume rate of a keyword*")
     monthly_searches: Optional[List[Optional[MonthlySearchesInfo]]] = Field(default=None, description=r"*monthly search volume rates*. array of objects with search volume rates in a certain month of a year")
     __properties: ClassVar[List[str]] = [
@@ -31,6 +31,7 @@ class KeywordsDataClickstreamDataSearchVolumeLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

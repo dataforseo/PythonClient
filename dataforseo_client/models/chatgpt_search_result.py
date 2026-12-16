@@ -15,12 +15,12 @@ class ChatgptSearchResult(BaseModel):
     """
     ChatgptSearchResult
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    url: Optional[StrictStr] = Field(default=None, description=r"*result URL*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*result domain*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*result title*")
-    description: Optional[StrictStr] = Field(default=None, description=r"*result description*")
-    breadcrumb: Optional[StrictStr] = Field(default=None, description=r"*breadcrumb*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    url: Optional[str] = Field(default=None, description=r"*result URL*")
+    domain: Optional[str] = Field(default=None, description=r"*result domain*")
+    title: Optional[str] = Field(default=None, description=r"*result title*")
+    description: Optional[str] = Field(default=None, description=r"*result description*")
+    breadcrumb: Optional[str] = Field(default=None, description=r"*breadcrumb*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "url", 
@@ -36,6 +36,7 @@ class ChatgptSearchResult(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

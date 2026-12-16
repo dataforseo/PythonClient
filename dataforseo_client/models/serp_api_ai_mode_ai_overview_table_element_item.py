@@ -17,9 +17,9 @@ class SerpApiAiModeAiOverviewTableElementItem(BaseSerpApiAiModeAiOverviewElement
     """
     SerpApiAiModeAiOverviewTableElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    position: Optional[StrictStr] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
-    markdown: Optional[StrictStr] = Field(default=None, description=r"*text of the component in the markdown format*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    position: Optional[str] = Field(default=None, description=r"*the alignment of the element in SERP*. can take the following values:. `left`, `right`")
+    markdown: Optional[str] = Field(default=None, description=r"*text of the component in the markdown format*")
     table: Optional[AiModeTableInfo] = Field(default=None, description=r"*table present in the element*. the header and content of the table present in the element")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -34,6 +34,7 @@ class SerpApiAiModeAiOverviewTableElementItem(BaseSerpApiAiModeAiOverviewElement
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

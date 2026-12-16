@@ -15,11 +15,11 @@ class TwitterElement(BaseModel):
     """
     TwitterElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    tweet: Optional[StrictStr] = Field(default=None, description=r"*tweet message*")
-    date: Optional[StrictStr] = Field(default=None, description=r"*the date when the page source of the element was published*")
-    timestamp: Optional[StrictStr] = Field(default=None, description=r"*date and time when the result was published*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. `2019-11-15 12:57:46 +00:00`")
-    url: Optional[StrictStr] = Field(default=None, description=r"*source URL*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    tweet: Optional[str] = Field(default=None, description=r"*tweet message*")
+    date: Optional[str] = Field(default=None, description=r"*the date when the page source of the element was published*")
+    timestamp: Optional[str] = Field(default=None, description=r"*date and time when the result was published*. in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'. example:. `2019-11-15 12:57:46 +00:00`")
+    url: Optional[str] = Field(default=None, description=r"*source URL*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "tweet", 
@@ -34,6 +34,7 @@ class TwitterElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

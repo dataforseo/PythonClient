@@ -9,6 +9,7 @@ from typing import Optional, Set, Any, Dict, List
 from typing_extensions import Self
 
 from dataforseo_client.models.ai_optimization_l_lm_mentions_multi_target_metrics_request_info import AiOptimizationLLmMentionsMultiTargetMetricsRequestInfo
+from dataforseo_client.models.base_ai_optimization_l_lm_mentions_target_element import BaseAiOptimizationLLmMentionsTargetElement
 
 
 
@@ -17,20 +18,24 @@ class AiOptimizationLlmMentionsMultiTargetMetricsLiveRequestInfo(BaseModel):
     AiOptimizationLlmMentionsMultiTargetMetricsLiveRequestInfo
     """ # noqa: E501
     targets: Optional[List[Optional[AiOptimizationLLmMentionsMultiTargetMetricsRequestInfo]]] = Field(default=None, description=r"")
-    location_name: Optional[StrictStr] = Field(default=None, description=r"*full name of search location*. optional field. if you use this field, you don't need to specify `location_code`. if you don't specify this field, the `location_code` with `2840` value will be used by default;. you can receive the list of available locations of the search engine with their `location_name` by making a separate request to the `https://api.dataforseo.com/v3/ai_optimization/llm_mentions/locations_and_languages`. Note: `chat_gpt` data is available for `United States` only")
-    location_code: Optional[StrictInt] = Field(default=None, description=r"*search location code*. optional field. if you use this field, you don't need to specify `location_name`. you can receive the list of available locations of the search engine with their `location_code` by making a separate request to the `https://api.dataforseo.com/v3/ai_optimization/llm_mentions/locations_and_languages`. default value: `2840`. Note: `chat_gpt` data is available for `2840` only")
-    language_name: Optional[StrictStr] = Field(default=None, description=r"*full name of search language*. optional field. if you use this field, you don't need to specify `language_code`;. if you don't specify this field, the `language_code` with `en` value will be used by default;. you can receive the list of available languages of the search engine with their `language_name` by making a separate request to the `https://api.dataforseo.com/v3/ai_optimization/llm_mentions/locations_and_languages`. Note: `chat_gpt` data is available for `English` only")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"*search language code*. optional field. if you use this field, you don't need to specify `language_name`;. you can receive the list of available languages of the search engine with their `language_code` by making a separate request to the `https://api.dataforseo.com/v3/ai_optimization/llm_mentions/locations_and_languages`. default value: `en`. Note: `chat_gpt` data is available for `en` only")
-    platform: Optional[StrictStr] = Field(default=None, description=r"*target platform*. optional field. possible values:. `chat_gpt`, `google`. default value: `google`. **Note:** if the `platform` is not specified, the data is returned for both platforms. **Note #2:**`chat_gpt` data is available for the `United States` and `English` only")
-    filters: Optional[List[Optional[Any]]] = Field(default=None, description=r"*array of results filtering parameters*. optional field. **you can add several filters at once (8 filters maximum)**. you should set a logical operator `and`, `or` between the conditions. the following operators are supported:. `=`, `<>`, `in`, `not_in`, `like`, `not_like`, `ilike`, `not_ilike`, `match`, `not_match`. you can use the `%` operator with `like` and `not_like` to match any string of zero or more characters. example:. `['ai_search_volume','>',1000]`. The full list of possible filters is available [here.](/v3/ai_optimization/llm_mentions/filters/)")
-    initial_dataset_filters: Optional[List[Optional[Any]]] = Field(default=None, description=r"*array of filter expressions applied before aggregation*. optional field. you can use this array to filter expressions applied to the raw mentions database before aggregation to limit the rows contributing to the result;. **you can add several filters at once (8 filters maximum)**. you should set a logical operator `and`, `or` between the conditions. the following operators are supported:. `=`, `<>`, `in`, `not_in`, `like`, `not_like`, `ilike`, `not_ilike`, `match`, `not_match`. you can use the `%` operator with `like` and `not_like` to match any string of zero or more characters. example:. `['ai_search_volume','>',1000]`. the full list of possible filters is available [here.](/v3/ai_optimization/llm_mentions/filters). learn more about the initial dataset filters in [this help center article.](https://dataforseo.com/help-center/what-are-the-initial-dataset-filters-and-how-do-they-work)")
-    order_by: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*results sorting rules*. optional field. you can use the same values as in the `filters` array to sort the results. possible sorting types:. `asc` - results will be sorted in the ascending order. `desc` - results will be sorted in the descending order. you should use a comma to set up a sorting type. example:. `['ai_search_volume,desc']`. **Note:** you can set no more than three sorting rules in a single request. you should use a comma to separate several sorting rules")
-    limit: Optional[StrictInt] = Field(default=None, description=r"*the maximum number of returned objects*. optional field. default value: `100`. maximum value: `1000`")
-    offset: Optional[StrictInt] = Field(default=None, description=r"*offset in the results array of the returned mentions data*. optional field. default value: `0`. example: if you specify the `10` value, the first ten mentions objects in the results array will be omitted and the data will be provided for the successive objects;. **Note:** the maximum value is `1000000`, use the `search_after_token` if you would like to offset more results")
-    internal_list_limit: Optional[StrictInt] = Field(default=None, description=r"*maximum number of elements within internal arrays*. optional field. you can use this field to limit the number of elements within the following arrays:. `sources_domain`. `search_results_domain`. minimum value: `1`. maximum value: `10`. default value: `5`")
-    tag: Optional[StrictStr] = Field(default=None, description=r"*user-defined task identifier*. optional field. *the character limit is 255*. you can use this parameter to identify the task and match it with the result. you will find the specified `tag` value in the `data` object of the response")
+    key: Optional[str] = Field(default=None, description=r"key for grouping the resultsrequired fieldgroups results for comparison and serves as a label for the group;you can specify up to 250 characters in the key field")
+    target: Optional[List[Optional[BaseAiOptimizationLLmMentionsTargetElement]]] = Field(default=None, description=r"array of objects containing target entities. required field. you can specify up to 10 entities (objects) in the target field. one target entity can contain either one domain or one keyword and related parameters. examples:. target array with a domain entity")
+    location_name: Optional[str] = Field(default=None, description=r"full name of search locationoptional fieldif you use this field, you don't need to specify location_codeyou can receive the list of available locations of the search engine with their location_name by making a separate request to the https://api.dataforseo.com/v3/ai_optimization/llm_mentions/locations_and_languages")
+    location_code: Optional[StrictInt] = Field(default=None, description=r"search location codeoptional fieldif you use this field, you don't need to specify location_nameyou can receive the list of available locations of the search engine with their location_code by making a separate request to the https://api.dataforseo.com/v3/ai_optimization/llm_mentions/locations_and_languages")
+    language_name: Optional[str] = Field(default=None, description=r"full name of search languageoptional fieldif you use this field, you don't need to specify language_code;you can receive the list of available languages of the search engine with their language_name by making a separate request to the https://api.dataforseo.com/v3/ai_optimization/llm_mentions/locations_and_languages")
+    language_code: Optional[str] = Field(default=None, description=r"'search language codeoptional fieldif you use this field, you don't need to specify language_name;you can receive the list of available languages of the search engine with their language_code by making a separate request to the https://api.dataforseo.com/v3/ai_optimization/llm_mentions/locations_and_languages")
+    platform: Optional[str] = Field(default=None, description=r"target platformoptional fieldpossible values:chat_gpt, googleNote: if the platform is not specified, the data is returned for both platforms")
+    filters: Optional[List[Optional[Any]]] = Field(default=None, description=r"array of results filtering parametersoptional fieldyou can add several filters at once (8 filters maximum)you should set a logical operator and, or between the conditionsthe following operators are supported:=, <>, in, not_in, like, not_like, ilike, not_ilike, match, not_matchyou can use the % operator with like and not_like to match any string of zero or more charactersexample:['ai_search_volume','>',1000]The full list of possible filters is available here.")
+    initial_dataset_filters: Optional[List[Optional[Any]]] = Field(default=None, description=r"array of filter expressions applied before aggregationoptional fieldyou can use this array to filter expressions applied to the raw mentions database before aggregation to limit the rows contributing to the result;you can add several filters at once (8 filters maximum)you should set a logical operator and, or between the conditionsthe following operators are supported:=, <>, in, not_in, like, not_like, ilike, not_ilike, match, not_matchyou can use the % operator with like and not_like to match any string of zero or more charactersexample:['ai_search_volume','>',1000]the full list of possible filters is available here.learn more about the initial dataset filters in this help center article.")
+    order_by: Optional[List[Optional[str]]] = Field(default=None, description=r"results sorting rulesoptional fieldyou can use the same values as in the filters array to sort the resultspossible sorting types:asc - results will be sorted in the ascending orderdesc - results will be sorted in the descending orderyou should use a comma to set up a sorting typeexample:['ai_search_volume,desc']Note: you can set no more than three sorting rules in a single requestyou should use a comma to separate several sorting rules")
+    limit: Optional[StrictInt] = Field(default=None, description=r"the maximum number of returned objectsoptional fielddefault value: 100maximum value: 1000")
+    offset: Optional[StrictInt] = Field(default=None, description=r"offset in the results array of the returned mentions dataoptional fielddefault value: 0example: if you specify the 10 value, the first ten mentions objects in the results array will be omitted and the data will be provided for the successive objects;Note: the maximum value is 1000000, use the search_after_token if you would like to offset more results")
+    internal_list_limit: Optional[StrictInt] = Field(default=None, description=r"maximum number of elements within internal arraysoptional fieldyou can use this field to limit the number of elements within the following arrays:sources_domainsearch_results_domainminimum value: 1maximum value: 10default value: 5")
+    tag: Optional[str] = Field(default=None, description=r"user-defined task identifieroptional fieldthe character limit is 255you can use this parameter to identify the task and match it with the resultyou will find the specified tag value in the data object of the response")
     __properties: ClassVar[List[str]] = [
         "targets", 
+        "key", 
+        "target", 
         "location_name", 
         "location_code", 
         "language_name", 
@@ -51,6 +56,7 @@ class AiOptimizationLlmMentionsMultiTargetMetricsLiveRequestInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:
@@ -75,6 +81,13 @@ class AiOptimizationLlmMentionsMultiTargetMetricsLiveRequestInfo(BaseModel):
                 if _item:
                     targets_items.append(_item.to_dict())
             _dict['targets'] = targets_items
+        _dict['key'] = self.key
+        target_items = []
+        if self.target:
+            for _item in self.target:
+                if _item:
+                    target_items.append(_item.to_dict())
+            _dict['target'] = target_items
         _dict['location_name'] = self.location_name
         _dict['location_code'] = self.location_code
         _dict['language_name'] = self.language_name
@@ -100,6 +113,8 @@ class AiOptimizationLlmMentionsMultiTargetMetricsLiveRequestInfo(BaseModel):
 
         _obj = cls.model_validate({
             "targets": [AiOptimizationLLmMentionsMultiTargetMetricsRequestInfo.from_dict(_item) for _item in obj["targets"]] if obj.get("targets") is not None else None,
+            "key": obj.get("key"),
+            "target": [BaseAiOptimizationLLmMentionsTargetElement.from_dict(_item) for _item in obj["target"]] if obj.get("target") is not None else None,
             "location_name": obj.get("location_name"),
             "location_code": obj.get("location_code"),
             "language_name": obj.get("language_name"),

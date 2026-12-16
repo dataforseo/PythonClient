@@ -15,8 +15,8 @@ class GoogleFinanceMetricsBundleInfo(BaseModel):
     """
     GoogleFinanceMetricsBundleInfo
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    timestamp: Optional[StrictStr] = Field(default=None, description=r"*date and time of the value readout*. in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'. example:. `2025-02-10 09:40:00 +00:00`")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    timestamp: Optional[str] = Field(default=None, description=r"*date and time of the value readout*. in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'. example:. `2025-02-10 09:40:00 +00:00`")
     revenue: Optional[StrictFloat] = Field(default=None, description=r"*revenue value*")
     revenue_delta: Optional[StrictFloat] = Field(default=None, description=r"*change in revenue*")
     operating_expense: Optional[StrictFloat] = Field(default=None, description=r"*operating expense value*")
@@ -96,6 +96,7 @@ class GoogleFinanceMetricsBundleInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

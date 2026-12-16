@@ -15,7 +15,7 @@ class AppendixPriorityTasksReadyKeywordsDataPriceDataInfo(BaseModel):
     """
     AppendixPriorityTasksReadyKeywordsDataPriceDataInfo
     """ # noqa: E501
-    cost_type: Optional[StrictStr] = Field(default=None, description=r"*charge type*. can take the following values:. `per_result`_- charge for every row in the `result` array. `per_request`_- charge for a GET or POST requestn")
+    cost_type: Optional[str] = Field(default=None, description=r"*charge type*. can take the following values:. `per_result`_- charge for every row in the `result` array. `per_request`_- charge for a GET or POST requestn")
     cost: Optional[StrictFloat] = Field(default=None, description=r"*cost, USD*")
     __properties: ClassVar[List[str]] = [
         "cost_type", 
@@ -28,6 +28,7 @@ class AppendixPriorityTasksReadyKeywordsDataPriceDataInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -19,20 +19,20 @@ class MerchantAmazonSerpSerpElementItem(BaseMerchantAmazonElementItem):
     """
     MerchantAmazonSerpSerpElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*position within a group of elements with identical `type` values*. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in SERP*. absolute position among all the elements found in Amazon SERP")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*Amazon domain*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*product title*")
-    url: Optional[StrictStr] = Field(default=None, description=r"*the URL of the product page*")
-    image_url: Optional[StrictStr] = Field(default=None, description=r"*URL of the product image featured in the results*")
+    xpath: Optional[str] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    domain: Optional[str] = Field(default=None, description=r"*Amazon domain*")
+    title: Optional[str] = Field(default=None, description=r"*product title*")
+    url: Optional[str] = Field(default=None, description=r"*the URL of the product page*")
+    image_url: Optional[str] = Field(default=None, description=r"*URL of the product image featured in the results*")
     bought_past_month: Optional[StrictInt] = Field(default=None, description=r"*number of product purchases in the past month*")
     price_from: Optional[StrictFloat] = Field(default=None, description=r"*the regular price of a product*. example:. `49.98`")
     price_to: Optional[StrictFloat] = Field(default=None, description=r"*the upper limit of the product price range*. example:. `384.99`")
-    currency: Optional[StrictStr] = Field(default=None, description=r"*currency in the [ISO](https://en.wikipedia.org/wiki/ISO_4217) format*. example:. `USD`")
-    special_offers: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*special offer details*. contains special offer details, including coupon and Subscribe & Save discounts")
-    data_asin: Optional[StrictStr] = Field(default=None, description=r"*unique product identifier on Amazon*. note that there is no full list of possible values as the `data_asin` is a dynamic value assigned by Amazon. example:. `B07G82D89J`")
+    currency: Optional[str] = Field(default=None, description=r"*currency in the [ISO](https://en.wikipedia.org/wiki/ISO_4217) format*. example:. `USD`")
+    special_offers: Optional[List[Optional[str]]] = Field(default=None, description=r"*special offer details*. contains special offer details, including coupon and Subscribe & Save discounts")
+    data_asin: Optional[str] = Field(default=None, description=r"*unique product identifier on Amazon*. note that there is no full list of possible values as the `data_asin` is a dynamic value assigned by Amazon. example:. `B07G82D89J`")
     rating: Optional[RatingElement] = Field(default=None, description=r"*product rating info*")
     is_amazon_choice: Optional[StrictBool] = Field(default=None, description=r"*'Amazon's choice' label*. if the value is `true`, the product is marked with the 'Amazon's choice' label")
     is_best_seller: Optional[StrictBool] = Field(default=None, description=r"*'Best Seller' label*. if the value is `true`, the product is marked with the 'Best Seller' label")
@@ -66,6 +66,7 @@ class MerchantAmazonSerpSerpElementItem(BaseMerchantAmazonElementItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

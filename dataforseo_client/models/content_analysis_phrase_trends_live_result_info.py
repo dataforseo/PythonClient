@@ -17,8 +17,8 @@ class ContentAnalysisPhraseTrendsLiveResultInfo(BaseModel):
     """
     ContentAnalysisPhraseTrendsLiveResultInfo
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    date: Optional[StrictStr] = Field(default=None, description=r"*date for which the data is provided*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    date: Optional[str] = Field(default=None, description=r"*date for which the data is provided*")
     total_count: Optional[StrictInt] = Field(default=None, description=r"*total number of results in our database relevant to your request*")
     rank: Optional[StrictInt] = Field(default=None, description=r"*rank of all URLs citing the `keyword`*. normalized sum of ranks of all URLs citing the target `keyword` for the given date")
     top_domains: Optional[List[Optional[TopDomainInfo]]] = Field(default=None, description=r"*top domains citing the target keyword*. contains objects with top domains citing the target keyword and citation count per each domain")
@@ -50,6 +50,7 @@ class ContentAnalysisPhraseTrendsLiveResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

@@ -16,8 +16,8 @@ class ProductInformationRows(BaseModel):
     """
     ProductInformationRows
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title under which related product information appears on the Amazon product page*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title under which related product information appears on the Amazon product page*")
     rows: Optional[List[Optional[BaseMerchantAmazonProductInformationRowElementItem]]] = Field(default=None, description=r"*rows containing related product information*")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -31,6 +31,7 @@ class ProductInformationRows(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

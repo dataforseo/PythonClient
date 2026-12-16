@@ -15,9 +15,9 @@ class BrandEntities(BaseModel):
     """
     BrandEntities
     """ # noqa: E501
-    rank: Optional[StrictInt] = Field(default=None, description=r"*rank in the results*")
-    title: Optional[StrictStr] = Field(default=None, description=r"*source title*")
-    category: Optional[StrictStr] = Field(default=None, description=r"*category of the brand*")
+    rank: Optional[StrictInt] = Field(default=None, description=r"rank in the results")
+    title: Optional[str] = Field(default=None, description=r"source title")
+    category: Optional[str] = Field(default=None, description=r"category of the brand")
     __properties: ClassVar[List[str]] = [
         "rank", 
         "title", 
@@ -30,6 +30,7 @@ class BrandEntities(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

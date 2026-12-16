@@ -22,10 +22,10 @@ class KeywordDataInfo(BaseModel):
     """
     KeywordDataInfo
     """ # noqa: E501
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
-    keyword: Optional[StrictStr] = Field(default=None, description=r"*returned keyword idea*")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
+    keyword: Optional[str] = Field(default=None, description=r"*returned keyword idea*")
     location_code: Optional[StrictInt] = Field(default=None, description=r"*location code in a POST array*")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"*language code in a POST array*")
+    language_code: Optional[str] = Field(default=None, description=r"*language code in a POST array*")
     keyword_info: Optional[KeywordInfo] = Field(default=None, description=r"*keyword data for the returned keyword idea*")
     keyword_info_normalized_with_bing: Optional[KeywordInfoNormalizedWithInfo] = Field(default=None, description=r"*contains keyword search volume normalized with Bing search volume*")
     keyword_info_normalized_with_clickstream: Optional[KeywordInfoNormalizedWithInfo] = Field(default=None, description=r"*contains keyword search volume normalized with clickstream data*")
@@ -55,6 +55,7 @@ class KeywordDataInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

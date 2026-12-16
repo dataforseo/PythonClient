@@ -15,8 +15,8 @@ class LlmMessageChainItem(BaseModel):
     """
     LlmMessageChainItem
     """ # noqa: E501
-    role: Optional[StrictStr] = Field(default=None, description=r"role of the user from whom the message originates")
-    message: Optional[StrictStr] = Field(default=None, description=r"message text")
+    role: Optional[str] = Field(default=None, description=r"role of the user from whom the message originates")
+    message: Optional[str] = Field(default=None, description=r"message text")
     __properties: ClassVar[List[str]] = [
         "role", 
         "message", 
@@ -28,6 +28,7 @@ class LlmMessageChainItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

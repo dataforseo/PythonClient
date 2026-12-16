@@ -5,5 +5,5 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-**title** | **StrictStr** | <em>name of the brand</em> |[optional]|
+**title** | **str** | <em>name of the brand</em> |[optional]|
 **sources** | **List[Optional[SourceInfo]]** | <em>array of sources</em> |[optional]|

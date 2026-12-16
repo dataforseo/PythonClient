@@ -16,10 +16,10 @@ class PeopleAlsoAskElement(BaseModel):
     """
     PeopleAlsoAskElement
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
-    title: Optional[StrictStr] = Field(default=None, description=r"*title of a given link element*")
-    seed_question: Optional[StrictStr] = Field(default=None, description=r"*question that triggered additional expanded elements*")
-    xpath: Optional[StrictStr] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
+    type: Optional[str] = Field(default=None, description=r"type of element")
+    title: Optional[str] = Field(default=None, description=r"*title of a given link element*")
+    seed_question: Optional[str] = Field(default=None, description=r"*question that triggered additional expanded elements*")
+    xpath: Optional[str] = Field(default=None, description=r"*the [XPath](https://en.wikipedia.org/wiki/XPath) of the element*")
     expanded_element: Optional[List[Optional[BaseSerpApiPeopleAlsoAskExpandedElementItem]]] = Field(default=None, description=r"*expanded element*")
     __properties: ClassVar[List[str]] = [
         "type", 
@@ -35,6 +35,7 @@ class PeopleAlsoAskElement(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

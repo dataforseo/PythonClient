@@ -19,7 +19,7 @@ class BusinessDataBusinessListingsSearchLiveResultInfo(BaseModel):
     total_count: Optional[StrictInt] = Field(default=None, description=r"*total number of results in our database relevant to your request*")
     count: Optional[StrictInt] = Field(default=None, description=r"*item types*. the number of items in the `items` array")
     offset: Optional[StrictInt] = Field(default=None, description=r"")
-    offset_token: Optional[StrictStr] = Field(default=None, description=r"")
+    offset_token: Optional[str] = Field(default=None, description=r"")
     items: Optional[List[Optional[BusinessDataBusinessListingsSearchLiveItem]]] = Field(default=None, description=r"*encountered item types*. types of search engine results encountered in the `items` array;. possible item types: `business_listing`")
     __properties: ClassVar[List[str]] = [
         "total_count", 
@@ -35,6 +35,7 @@ class BusinessDataBusinessListingsSearchLiveResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

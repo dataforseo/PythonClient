@@ -15,7 +15,7 @@ class DomainAnalyticsTechnologiesDomainTechnologiesLiveRequestInfo(BaseModel):
     """
     DomainAnalyticsTechnologiesDomainTechnologiesLiveRequestInfo
     """ # noqa: E501
-    target: Optional[StrictStr] = Field(default=None, description=r"*target domain*. **required field**. domain name of the website to analyze. **Note:** results will be returned for the specified domain only")
+    target: Optional[str] = Field(default=None, description=r"*target domain*. **required field**. domain name of the website to analyze. **Note:** results will be returned for the specified domain only")
     __properties: ClassVar[List[str]] = [
         "target", 
         ]
@@ -26,6 +26,7 @@ class DomainAnalyticsTechnologiesDomainTechnologiesLiveRequestInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

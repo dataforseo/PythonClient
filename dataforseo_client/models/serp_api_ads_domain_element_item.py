@@ -16,10 +16,10 @@ class SerpApiAdsDomainElementItem(BaseSerpApiAdsAdvertiserElementItem):
     """
     SerpApiAdsDomainElementItem
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description=r"type of element")
+    type: Optional[str] = Field(default=None, description=r"type of element")
     rank_group: Optional[StrictInt] = Field(default=None, description=r"*group rank in SERP*. position within a group of elements with identical `type` values. positions of elements with different `type` values are omitted from `rank_group`")
     rank_absolute: Optional[StrictInt] = Field(default=None, description=r"*absolute rank in SERP*. absolute position among all the elements in SERP")
-    domain: Optional[StrictStr] = Field(default=None, description=r"*domain in SERP*")
+    domain: Optional[str] = Field(default=None, description=r"*domain in SERP*")
     __properties: ClassVar[List[str]] = [
         "type", 
         "rank_group", 
@@ -33,6 +33,7 @@ class SerpApiAdsDomainElementItem(BaseSerpApiAdsAdvertiserElementItem):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

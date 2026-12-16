@@ -16,7 +16,7 @@ class BacklinksDomainPagesSummaryLiveResultInfo(BaseModel):
     """
     BacklinksDomainPagesSummaryLiveResultInfo
     """ # noqa: E501
-    target: Optional[StrictStr] = Field(default=None, description=r"*target in the post array*")
+    target: Optional[str] = Field(default=None, description=r"*target in the post array*")
     total_count: Optional[StrictInt] = Field(default=None, description=r"*total number of relevant items in the database*")
     items_count: Optional[StrictInt] = Field(default=None, description=r"*number of items in the results array*")
     items: Optional[List[Optional[BacklinksDomainPagesSummaryLiveItem]]] = Field(default=None, description=r"*items array*")
@@ -33,6 +33,7 @@ class BacklinksDomainPagesSummaryLiveResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

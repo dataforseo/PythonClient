@@ -30,4 +30,4 @@
 **total_content_analysis** | **StrictFloat** |  |[optional]|
 **ai_optimization** | **AppendixAiOptimizationLimitsRatesDataInfo** |  |[optional]|
 **total_ai_optimization** | **StrictFloat** |  |[optional]|
-**value** | **StrictStr** | <em>time period for grouping</em><br><code>day</code>_in the yyyy-MM-dd format<br><code>minute</code>_in the yyyy-MM-dd HH:mm formatn |[optional]|
+**value** | **str** | <em>time period for grouping</em><br><code>day</code>_in the yyyy-MM-dd format<br><code>minute</code>_in the yyyy-MM-dd HH:mm formatn |[optional]|

@@ -16,7 +16,7 @@ class DataforseoLabsGoogleCategoriesForDomainLiveItem(BaseModel):
     """
     DataforseoLabsGoogleCategoriesForDomainLiveItem
     """ # noqa: E501
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
     categories: Optional[List[Optional[StrictInt]]] = Field(default=None, description=r"*product and service categories*. you can download [the full list of possible categories](https://cdn.dataforseo.com/v3/categories/categories_dataforseo_labs_2023_10_25.csv)")
     metrics: Optional[Dict[str, Optional[DataforseoLabsMetricsInfo]]] = Field(default=None, description=r"*ranking data relevant to the specified domain or subdomain*")
     __properties: ClassVar[List[str]] = [
@@ -31,6 +31,7 @@ class DataforseoLabsGoogleCategoriesForDomainLiveItem(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:

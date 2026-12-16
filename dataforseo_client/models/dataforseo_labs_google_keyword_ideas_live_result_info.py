@@ -16,14 +16,14 @@ class DataforseoLabsGoogleKeywordIdeasLiveResultInfo(BaseModel):
     """
     DataforseoLabsGoogleKeywordIdeasLiveResultInfo
     """ # noqa: E501
-    se_type: Optional[StrictStr] = Field(default=None, description=r"*search engine type*")
-    seed_keywords: Optional[List[Optional[StrictStr]]] = Field(default=None, description=r"*keywords in a POST array*. **keywords are returned with decoded %## (plus character '+' will be decoded to a space character)**")
+    se_type: Optional[str] = Field(default=None, description=r"*search engine type*")
+    seed_keywords: Optional[List[Optional[str]]] = Field(default=None, description=r"*keywords in a POST array*. **keywords are returned with decoded %## (plus character '+' will be decoded to a space character)**")
     location_code: Optional[StrictInt] = Field(default=None, description=r"*location code in a POST array*")
-    language_code: Optional[StrictStr] = Field(default=None, description=r"*language code in a POST array*")
+    language_code: Optional[str] = Field(default=None, description=r"*language code in a POST array*")
     total_count: Optional[StrictInt] = Field(default=None, description=r"*total number of results relevant to your request in our database*")
     items_count: Optional[StrictInt] = Field(default=None, description=r"*number of results returned in the `items` array*")
     offset: Optional[StrictInt] = Field(default=None, description=r"*current offset value*")
-    offset_token: Optional[StrictStr] = Field(default=None, description=r"*offset token for subsequent requests*. you can use the string provided in this field to get the subsequent results of the initial task;. **note:** `offset_token` values are unique for each subsequent task")
+    offset_token: Optional[str] = Field(default=None, description=r"*offset token for subsequent requests*. you can use the string provided in this field to get the subsequent results of the initial task;. **note:** `offset_token` values are unique for each subsequent task")
     items: Optional[List[Optional[KeywordDataInfo]]] = Field(default=None, description=r"*contains keyword ideas and related data*")
     __properties: ClassVar[List[str]] = [
         "se_type", 
@@ -43,6 +43,7 @@ class DataforseoLabsGoogleKeywordIdeasLiveResultInfo(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        coerce_numbers_to_str=True,
     )
 
     def to_str(self) -> str:
